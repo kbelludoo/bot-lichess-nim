@@ -3,7 +3,7 @@ import config, telemetry, engine, server, bot
 
 proc main() =
   echo "=================================================================="
-  echo "  ♟️  LICHESS BOT 100% NIM — MODO BERSERK + MBVM-DB AUTO-LEARN ♟️   "
+  echo " ♟️ LICHESS BOT HÍBRIDO NIM + ODIN — MODO BERSERK + MBVM-DB ♟️ "
   echo "=================================================================="
 
   var configPath = "bot-config.json"
@@ -22,7 +22,10 @@ proc main() =
   let port = try: parseInt(portStr) except CatchableError: cfg.port
 
   let state = newTelemetryState(port, cfg.mode)
-  let eng = newChessEngine(cfg.engine_path)
+  let eng = newChessEngine(cfg.engine_path, "chess.mbvmdb")
+  if eng.hybridCore != nil and eng.hybridCore.isInitialized:
+    state.dbSymbols = eng.hybridCore.symbolsCount
+    echo "⚡ [Status] Símbolos reais do MBVM-DB vinculados à telemetria: ", state.dbSymbols
 
   # 1. Fetch Account
   asyncCheck fetchAccount(state, token)

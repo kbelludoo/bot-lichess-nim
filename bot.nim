@@ -45,9 +45,9 @@ proc handleGameTurn(
     (movesCount mod 2 != 0)
 
   if myTurn:
-    let bestMove = await eng.bestMoveAsync(movesStr, movetimeMs)
+    let (bestMove, evalStr) = await eng.bestMoveAsync(movesStr, movetimeMs)
     if bestMove.len > 0:
-      echo "♟️ [", gameId, "] Lance calculado: ", bestMove
+      echo "♟️ [", gameId, "] Lance calculado: ", bestMove, " | Eval: ", evalStr
       let client = newLichessClient(token)
       try:
         let moveUrl = "https://lichess.org/api/bot/game/" & gameId & "/move/" & bestMove
@@ -55,7 +55,7 @@ proc handleGameTurn(
         if resp.code == Http200:
           state.movesPlayed.inc()
           state.lastMove = bestMove
-          state.lastEval = "+1.85 (Stockfish 19 NNUE)"
+          state.lastEval = evalStr
       except CatchableError as e:
         echo "⚠️ Erro ao enviar lance: ", e.msg
       finally:

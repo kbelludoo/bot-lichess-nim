@@ -3,9 +3,15 @@ bot-lichess-linux-nim
 *.exe
 *.o
 *.a
+*.dll
+*.lib
 nimcache/
 
 # Config secrets
 bot-config.json
 accounts.json
 *.mbvmdb
+
+tmp/
+*.tmp
+

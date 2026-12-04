@@ -77,7 +77,7 @@ proc toJson*(s: TelemetryState): JsonNode =
     "online": true,
     "key": "lichess",
     "name": "Lichess Bot (Berserk)",
-    "game": "Lichess.org • Nim + Stockfish NNUE",
+    "game": "Lichess.org • Híbrido Nim + Odin (MBVM-DB)",
     "port": s.port,
     "bot_user": s.botUser,
     "title": "BOT",
