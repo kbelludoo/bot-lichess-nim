@@ -61,3 +61,56 @@ suite "log persistente mini IA bot-lichess-nim":
     writeFile(caminho, "lixo sem pesos\npesos=zz\npesos=\n")
     check novaMiniIaLichess(caminho).pesos == novaMiniIaLichess("").pesos
     removeFile(caminho)
+
+suite "loop principal alimenta aprendizado bot-lichess-nim":
+  test "ciclos de stream ok/erro gravam log e retomam pesos":
+    # Replica o padrao do runEventStream: medidas do ciclo geram a espera
+    # e ficam pendentes; o ciclo seguinte julga bom (stream ok) ou ruim.
+    let caminho = getTempDir() / "mini_ia_loop_teste_bot-lichess-nim.log"
+    removeFile(caminho)
+    var ia = novaMiniIaLichess(caminho)
+    var pendente = MedidasLichess()
+    var temPendente = false
+    var errosRecentes = 0
+    var estaveis = 0
+    var registros = 0
+    let ciclos = [(true, 350.0, 1), (false, 2500.0, 0),
+                  (false, 2900.0, 2), (true, 500.0, 1)]
+    for _ in 1 .. 10:
+      for (streamOk, latencia, partidas) in ciclos:
+        if temPendente:
+          ia.registrarResultado(pendente, funcionou = streamOk)
+          inc registros
+        if streamOk:
+          inc estaveis
+          errosRecentes = 0
+        else:
+          inc errosRecentes
+          estaveis = 0
+        pendente = MedidasLichess(errosStream: errosRecentes.float,
+          latenciaApiMs: latencia, partidasAtivas: partidas.float,
+          conexoesEstaveis: estaveis.float)
+        temPendente = true
+        let ajuste = ia.esperaReconexaoStreamMs(pendente)
+        check ajuste >= AjusteMinimo and ajuste <= AjusteMaximo
+    check registros == 39
+    let conteudo = readFile(caminho)
+    check conteudo.count("resultado=bom") == 19
+    check conteudo.count("resultado=ruim") == 20
+    check "entradas=0.000,0.000,0.000,0.000" notin conteudo
+    var ia2 = novaMiniIaLichess(caminho)
+    check ia2.pesos == ia.pesos
+    check ia2.esperaReconexaoStreamMs(pendente) ==
+          ia.esperaReconexaoStreamMs(pendente)
+    echo "  loop: registros=", registros, " bom=19 ruim=20 pesos=", ia.pesos,
+         " ajuste=", ia.esperaReconexaoStreamMs(pendente)
+    removeFile(caminho)
+
+  test "falha de log nao derruba registrarResultado":
+    var ia = novaMiniIaLichess(
+      getTempDir() / "mini_ia_pasta_inexistente_xyz" / "mini_ia.log")
+    var m = MedidasLichess()
+    m.errosStream = 2.0
+    ia.registrarResultado(m, funcionou = false)  # nao pode levantar
+    let ajuste = ia.esperaReconexaoStreamMs(m)
+    check ajuste >= AjusteMinimo and ajuste <= AjusteMaximo

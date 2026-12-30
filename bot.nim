@@ -1,4 +1,4 @@
-import std/[httpclient, asyncdispatch, json, strutils, sets]
+import std/[httpclient, asyncdispatch, json, monotimes, strutils, sets, times]
 import telemetry, engine
 import mini_ia
 
@@ -150,13 +150,36 @@ proc runEventStream*(
   movetimeMs: int,
   token: string
 ) {.async.} =
+  # Mini IA persistente entre reconexoes: retoma pesos do mini_ia.log.
+  # `pendente` guarda as medidas que geraram a espera dormida; o ciclo
+  # seguinte do stream e quem julga esse ajuste (bom/ruim). So mede a
+  # conexao do stream: nao mexe em forca de jogo nem em lance.
+  var ia = novaMiniIaLichess()
+  var pendente = MedidasLichess()
+  var temPendente = false
+  var errosRecentes = 0
+  var conexoesEstaveis = 0
   while true:
     echo "📡 Conectando ao stream de eventos do Lichess (/api/stream/event)..."
     var client = newLichessClient(token)
+    var cicloOk = false
+    var latenciaConexaoMs = 0.0
+    let inicioConexao = getMonoTime()
     try:
       let resp = await client.request("https://lichess.org/api/stream/event", httpMethod = HttpGet)
+      latenciaConexaoMs = (getMonoTime() - inicioConexao).inMilliseconds.float
       if resp.code != Http200:
         echo "⚠️ [Lichess API] Status HTTP stream: ", resp.code, ". Aguardando 15s..."
+        # HTTP de erro julga a espera anterior como ruim; a espera fixa de
+        # 15s deste ramo nao e ajuste da mini IA, entao nao fica pendente.
+        if temPendente:
+          try:
+            ia.registrarResultado(pendente, funcionou = false)
+          except CatchableError:
+            discard  # aprendizado/log nunca derruba o loop
+          temPendente = false
+        inc errosRecentes
+        conexoesEstaveis = 0
         client.close()
         await sleepAsync(15000)
         continue
@@ -166,6 +189,7 @@ proc runEventStream*(
         let (hasVal, chunk) = await resp.bodyStream.read()
         if not hasVal:
           break
+        cicloOk = true  # stream respondeu 200 e entregou dados
         buffer.add(chunk)
 
         while true:
@@ -203,13 +227,34 @@ proc runEventStream*(
               state.activeGames.incl(gId)
               asyncCheck playGameStream(gId, token, state, eng, movetimeMs)
     except CatchableError as e:
+      cicloOk = false
+      if latenciaConexaoMs == 0.0:
+        latenciaConexaoMs = (getMonoTime() - inicioConexao).inMilliseconds.float
       echo "⚠️ [Lichess Stream] Erro no stream: ", e.msg, ". Reconectando em 10s..."
     finally:
       client.close()
 
-    # Mini IA deste programa ajusta a reconexao do stream (sem dados: 10s).
-    await sleepAsync(novaMiniIaLichess().esperaReconexaoStreamMs(
-      MedidasLichess(partidasAtivas: state.activeGames.len.float)))
+    # Sinal real do ciclo: stream ok (200 + dados, sem excecao) vs erro
+    # (excecao ou fechamento sem dados). Julga a espera anterior e gera
+    # as medidas reais da proxima espera.
+    if temPendente:
+      try:
+        ia.registrarResultado(pendente, funcionou = cicloOk)
+      except CatchableError:
+        discard  # aprendizado/log nunca derruba o loop
+    if cicloOk:
+      inc conexoesEstaveis
+      errosRecentes = 0
+    else:
+      inc errosRecentes
+      conexoesEstaveis = 0
+    pendente = MedidasLichess(
+      errosStream: errosRecentes.float,
+      latenciaApiMs: latenciaConexaoMs,
+      partidasAtivas: state.activeGames.len.float,
+      conexoesEstaveis: conexoesEstaveis.float)
+    temPendente = true
+    await sleepAsync(ia.esperaReconexaoStreamMs(pendente))
 
 proc runAutoMatchmaker*(state: TelemetryState, token: string) {.async.} =
   var idx = 0

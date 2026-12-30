@@ -42,3 +42,4 @@ Este programa tem uma mini IA dentro dele (`mini_ia.nim`), especialista somente 
 `ts=<epoch> entradas=<csv> ajuste=<saida> resultado=bom|ruim pesos=<hex ternário>`.
 Ao abrir, a mini IA relê o log e retoma os pesos da última linha
 válida, sem perder o que coletou; apagar o arquivo zera o aprendizado.
+**Aprendizado ligado no loop:** a cada reconexão do stream de eventos, o resultado real da conexão (bom = HTTP 200 com dados e sem exceção, ruim = erro HTTP, exceção ou fechamento sem dados) alimenta `registrarResultado` com as medidas do ciclo anterior (erros recentes, latência monotônica da conexão, partidas ativas, conexões estáveis), gravando no `mini_ia.log` em produção — sem tocar força de jogo.
