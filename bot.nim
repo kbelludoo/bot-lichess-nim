@@ -1,5 +1,6 @@
 import std/[httpclient, asyncdispatch, json, strutils, sets]
 import telemetry, engine
+import mini_ia
 
 const OPPONENTS = [
   "LeelaAlien", "SybAIBot", "Maia1", "Maia5", "StockfishLevel1", "StockfishLevel3", "BerserkBot"
@@ -206,7 +207,9 @@ proc runEventStream*(
     finally:
       client.close()
 
-    await sleepAsync(10000)
+    # Mini IA deste programa ajusta a reconexao do stream (sem dados: 10s).
+    await sleepAsync(novaMiniIaLichess().esperaReconexaoStreamMs(
+      MedidasLichess(partidasAtivas: state.activeGames.len.float)))
 
 proc runAutoMatchmaker*(state: TelemetryState, token: string) {.async.} =
   var idx = 0
