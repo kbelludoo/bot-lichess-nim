@@ -1,45 +1,78 @@
-# bot-lichess-hibrido ♟️
+# bot-lichess-nim ♟️
 
-Lichess Autonomous Bot com Arquitetura **Híbrida de Alta Performance (Nim 2.2 + Odin Core)** com aceleração por banco binário **MBVM-DB**.
+Bot de xadrez do Lichess escrito em **Nim puro**, jogando com uma
+inteligência artificial **ternária** própria: os pesos dela valem só
+-1, 0 ou +1 (1,58 bit por peso), ela nasceu ternária no treino e
+nunca foi uma rede comum convertida.
 
-## Por que a Arquitetura Híbrida?
-- **Nim na Borda (I/O, Rede e Telemetria):** Gerencia conexões persistentes HTTPS com a API do Lichess (`/api/stream/event`), streaming assíncrono NDJSON, matchmaker e servidor web na porta 3016 sem dependências externas complexas de rede.
-- **Odin no Núcleo (Engine, MBVM-DB e Bitboards):** Gerencia o parsing e consultas ao banco binário `chess.mbvmdb` em tempo de CPU ultra-baixo (13.4 ns/op), com layout de memória contíguo e zero pausas de Garbage Collector.
+## O que joga hoje
 
-## Resultados do Benchmark Real (chess.mbvmdb - 4.2 MB)
-Executado em Windows amd64 com `Nim 2.2.12` e `Odin dev-2026-11-nightly`:
+- **Conjunto de 4 redes ternárias G512** votando pela média simples,
+  erro de **91,95 cp** no teste separado por partida.
+- Motor forte em Nim com acumulador incremental, livro dos mestres,
+  cache de melhores jogadas e 50 mil nós pensados por lance.
+- Banco binário **MBVM-DB** lido em Nim puro (`mbvm_pure_nim.nim`),
+  sem biblioteca externa.
+- Mini IA especialista dentro do programa (`mini_ia.nim`), que só
+  ajusta o próprio bot e guarda o que aprendeu em log legível.
 
-| Métrica | Nim Puro | Odin Puro | Híbrido (Nim + FFI + Odin) |
-| :--- | :--- | :--- | :--- |
-| **Tempo de Carga do MBVM-DB** | 30.73 ms | **12.54 ms** | **12.54 ms** (zero heap no Nim) |
-| **Memória Heap Alocada no Nim** | 3.76 MB | 0.00 MB | **0.00 MB** |
-| **Latência Média de Lookup** | 57.9 ns/op | **13.4 ns/op** | 408.4 ns/op |
-| **Throughput de Decisão** | 17.27 M ops/s | **74.48 M ops/s** | **2.45 M ops/s** |
-| **Complexidade de Rede HTTPS** | Baixa (`std/httpclient`) | Altíssima (manual/libcurl) | **Baixa (`std/httpclient`)** |
-| **GC Jitter em Partidas Rápidas** | Risco de pausa no cálculo | Zero GC | **Zero GC no motor** |
+Os pesos atuais estão na release
+[v0.2.0](https://github.com/kbelludoo/bot-lichess-nim/releases/tag/v0.2.0).
+Pesos, dataset e binários não entram no histórico do Git.
 
-## Como Compilar
+## Ciclo diário de aprendizado
+
+Todo dia de madrugada o bot estuda: baixa as partidas novas dele no
+Lichess, uma amostra pública grande de jogadores fortes, partidas
+contra o Stockfish limitado em escada (hoje perto de Elo 2000) e
+auto-jogo de cada rede contra si mesma. Meta de pelo menos 100 mil
+posições novas por rodada, rotuladas pela NNUE pura do Stockfish
+como professor externo. As candidatas retreinam nascendo ternárias
+e só entram no bot se passarem nas duas provas combinadas: erro
+menor que o conjunto atual e pelo menos 50% em 40 partidas pareadas
+contra ele, zero lances ilegais.
+
+O Stockfish entra só como professor e oponente externo, via UCI, em
+processo separado. Nenhum código nem peso dele entra na nossa rede.
+
+## Experimento quântico
+
+Na branch `quantum-anf` fica o experimento de rodar uma operação da
+rede ternária em computador quântico real da IBM: 94,53% de precisão
+em 3 qubits, caindo com o tamanho do circuito (0% em 16 qubits).
+Resultado negativo registrado com o mesmo cuidado que o positivo:
+a arquitetura atual ainda não é competitiva nesse hardware.
+
+## Onde fica cada coisa
+
+- `xadrez-ternario/` — a IA ternária: código, relatórios de cada
+  fase, teste de formatos de conta e o estado atual em linguagem
+  simples (`xadrez-ternario/ESTADO-ATUAL.md`).
+- `bot.nim`, `main.nim`, `engine.nim` — o bot que fala com o Lichess.
+- `mini_ia.nim` — a mini IA especialista deste programa.
+
+## Como compilar
+
 ```powershell
 .\build.bat
 ```
 
-## Como Rodar o Benchmark Comparativo
-```powershell
-.\benchmark_comparison.exe
-```
+## Como iniciar o bot
 
-## Como Iniciar o Bot
 ```powershell
 .\bot-lichess.exe
 ```
 
+O token do Lichess nunca vai para o repositório: ele é lido do
+ambiente ou de configuração local fora do Git.
+
 ## Mini IA especialista neste programa
 
-Este programa tem uma mini IA dentro dele (`mini_ia.nim`), especialista somente nele: nao conversa, nao sabe do mundo e nao muda nenhuma regra do programa. Ela le medidas internas e ajusta a espera antes de reconectar o stream de eventos (nao mexe em forca de jogo), dentro do limite 5000..60000 ms (padrao 10000 sem dados, comportamento atual preservado). Pesos ternarios -1/0/+1 (1,58 bit, empacotados 5 por byte), inferencia por soma/subtracao e aprendizado com o resultado do ajuste (`registrarResultado`). Teste: `nim c --mm:orc -d:release -r testar_mini_ia.nim`.
-
-**Log da mini IA:** cada aprendizado anexa uma linha legível em
-`mini_ia.log` (caminho parametrizável em `novaMiniIa*(caminhoLog)`):
-`ts=<epoch> entradas=<csv> ajuste=<saida> resultado=bom|ruim pesos=<hex ternário>`.
-Ao abrir, a mini IA relê o log e retoma os pesos da última linha
-válida, sem perder o que coletou; apagar o arquivo zera o aprendizado.
-**Aprendizado ligado no loop:** a cada reconexão do stream de eventos, o resultado real da conexão (bom = HTTP 200 com dados e sem exceção, ruim = erro HTTP, exceção ou fechamento sem dados) alimenta `registrarResultado` com as medidas do ciclo anterior (erros recentes, latência monotônica da conexão, partidas ativas, conexões estáveis), gravando no `mini_ia.log` em produção — sem tocar força de jogo.
+Este programa tem uma mini IA dentro dele (`mini_ia.nim`),
+especialista somente nele: não conversa, não sabe do mundo e não
+muda nenhuma regra do programa. Ela lê medidas internas e ajusta a
+espera antes de reconectar o stream de eventos (não mexe em força
+de jogo), dentro do limite 5000..60000 ms. Pesos ternários -1/0/+1,
+inferência por soma/subtração e aprendizado com o resultado do
+ajuste. Cada aprendizado anexa uma linha legível em `mini_ia.log`;
+ao abrir, a mini IA relê o log e retoma os pesos.

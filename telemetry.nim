@@ -77,7 +77,7 @@ proc toJson*(s: TelemetryState): JsonNode =
     "online": true,
     "key": "lichess",
     "name": "Lichess Bot (Berserk)",
-    "game": "Lichess.org • Híbrido Nim + Odin (MBVM-DB)",
+    "game": "Lichess.org • Nim puro, IA ternária 4xG512 (MBVM-DB)",
     "port": s.port,
     "bot_user": s.botUser,
     "title": "BOT",
@@ -96,3 +96,4 @@ proc toJson*(s: TelemetryState): JsonNode =
     "ram_mb": getRamUsageMb(),
     "dashboard": "https://lichess.org/@/" & s.botUser
   }
+

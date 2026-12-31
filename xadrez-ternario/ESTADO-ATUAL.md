@@ -31,9 +31,9 @@ Teste com os pesos reais, checksum idêntico nos três formatos
 ## Pesos
 
 Pesos, dataset e binários não entram no histórico do Git. Os pesos
-atuais do conjunto (erro 91,95 cp) vão para a próxima release, quando
-o dono decidir publicar; a v0.1.0 ainda traz os pesos antigos
-(G512 sozinha, erro 99,1 cp).
+atuais do conjunto (erro 91,95 cp) estão publicados na release
+v0.2.0, junto com as 4 redes separadas.
 
 O Stockfish entra só como professor e oponente externo, via UCI, em
 processo separado. Nenhum código nem peso dele entra na nossa rede.
+

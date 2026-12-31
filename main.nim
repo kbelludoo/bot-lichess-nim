@@ -3,7 +3,7 @@ import config, telemetry, engine, server, bot
 
 proc main() =
   echo "=================================================================="
-  echo " ♟️ LICHESS BOT HÍBRIDO NIM + ODIN — MODO BERSERK + MBVM-DB ♟️ "
+  echo " ♟️ LICHESS BOT NIM PURO — IA TERNÁRIA 4xG512 + MBVM-DB ♟️ "
   echo "=================================================================="
 
   var configPath = "bot-config.json"
@@ -23,8 +23,8 @@ proc main() =
 
   let state = newTelemetryState(port, cfg.mode)
   let eng = newChessEngine(cfg.engine_path, "chess.mbvmdb")
-  if eng.hybridCore != nil and eng.hybridCore.isInitialized:
-    state.dbSymbols = eng.hybridCore.symbolsCount
+  if eng.dbSymbols > 0:
+    state.dbSymbols = eng.dbSymbols
     echo "⚡ [Status] Símbolos reais do MBVM-DB vinculados à telemetria: ", state.dbSymbols
 
   # 1. Fetch Account
@@ -48,3 +48,4 @@ proc main() =
 
 when isMainModule:
   main()
+

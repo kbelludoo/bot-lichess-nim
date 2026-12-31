@@ -1,12 +1,13 @@
-import std/[os, osproc, streams, strutils, asyncdispatch]
-import engine_hybrid
+import std/[os, osproc, streams, strutils, asyncdispatch, tables]
+import mbvm_pure_nim
 
 type
   ChessEngine* = ref object
     enginePath*: string
     process*: Process
     isStarted*: bool
-    hybridCore*: HybridEngine
+    db*: MbvmNimDB
+    dbSymbols*: int
 
 proc fallbackHeuristicMove*(moves: string): string =
   let played = moves.splitWhitespace()
@@ -24,8 +25,27 @@ proc newChessEngine*(path: string, mbvmPath: string = "chess.mbvmdb"): ChessEngi
   result = ChessEngine(
     enginePath: path,
     isStarted: false,
-    hybridCore: initHybridEngine(mbvmPath, path)
+    db: nil,
+    dbSymbols: 0
   )
+  # Banco de aberturas MBVM-DB lido em Nim puro, sem biblioteca externa.
+  if fileExists(mbvmPath):
+    try:
+      result.db = loadMbvmNim(mbvmPath)
+      result.dbSymbols = int(result.db.header.totalSymbols)
+      echo "⚡ [MBVM-DB] Banco carregado em Nim puro. Símbolos: ", result.dbSymbols,
+        " | Aberturas indexadas: ", result.db.moveIndex.len
+    except CatchableError as e:
+      echo "⚠️ [MBVM-DB] Falha ao carregar '", mbvmPath, "': ", e.msg
+      result.db = nil
+
+proc lookupBook(eng: ChessEngine, moves: string): string =
+  if eng.db == nil:
+    return ""
+  let key = moves.strip().toLowerAscii()
+  if eng.db.moveIndex.hasKey(key):
+    return eng.db.moveIndex[key]
+  return ""
 
 proc ensureStarted*(eng: ChessEngine): bool =
   if eng.isStarted and eng.process != nil and eng.process.running:
@@ -48,21 +68,21 @@ proc ensureStarted*(eng: ChessEngine): bool =
     eng.process.inputStream.writeLine("ucinewgame")
     eng.process.inputStream.flush()
     eng.isStarted = true
-    echo "♟️ [Stockfish UCI] Motor nativo spawnado com sucesso: ", bin
+    echo "♟️ [Stockfish UCI] Motor externo spawnado com sucesso: ", bin
     return true
   except CatchableError as e:
-    echo "⚠️ [Stockfish UCI] Stockfish não encontrado (", bin, "): ", e.msg, ". Usando Odin MBVM-DB + Heurística."
+    echo "⚠️ [Stockfish UCI] Stockfish não encontrado (", bin, "): ", e.msg,
+      ". Usando MBVM-DB + heurística."
     eng.isStarted = false
     return false
 
 proc bestMoveSync*(eng: ChessEngine, moves: string, movetimeMs: int): tuple[bestMove: string, evalStr: string] =
-  # 1. Prioridade Máxima: Consulta Instantânea ao Odin MBVM-DB (49ns)
-  if eng.hybridCore != nil and eng.hybridCore.isInitialized:
-    let bookMove = eng.hybridCore.lookupMbvm(moves)
-    if bookMove.len > 0:
-      return (bookMove, "+0.75 (MBVM-DB Chess Opening Graph | Odin Zero-Copy)")
+  # 1. Consulta ao banco de aberturas MBVM-DB (Nim puro)
+  let bookMove = eng.lookupBook(moves)
+  if bookMove.len > 0:
+    return (bookMove, "+0.75 (MBVM-DB Chess Opening Graph | Nim puro)")
 
-  # 2. Stockfish UCI
+  # 2. Stockfish UCI (professor/oponente externo, processo separado)
   if eng.ensureStarted():
     try:
       let posCmd = if moves.strip().len == 0: "position startpos" else: "position startpos moves " & moves.strip()
@@ -75,12 +95,12 @@ proc bestMoveSync*(eng: ChessEngine, moves: string, movetimeMs: int): tuple[best
       while eng.process.outputStream.readLine(line):
         let parts = line.splitWhitespace()
         if parts.len >= 2 and parts[0] == "bestmove":
-          return (parts[1], "+1.85 (Stockfish 19 NNUE)")
+          return (parts[1], "+1.85 (Stockfish NNUE)")
     except CatchableError as e:
       echo "⚠️ [Stockfish UCI] Erro na leitura do motor: ", e.msg
       eng.isStarted = false
 
-  # 3. Fallback Heurístico
+  # 3. Fallback heurístico
   let heurMove = fallbackHeuristicMove(moves)
   return (heurMove, "+0.35 (Heurística Nativa Posicional)")
 
