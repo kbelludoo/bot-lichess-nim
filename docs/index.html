@@ -143,10 +143,10 @@
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    background: #769656;
-    border: 1px solid rgba(28, 48, 34, .14);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(37, 49, 39, .11);
+    background: #263a2d;
+    border: 7px solid #263a2d;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(37, 49, 39, .16), inset 0 0 0 1px rgba(255,255,255,.16);
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
@@ -160,24 +160,24 @@
     min-height: 0;
     overflow: hidden;
     aspect-ratio: 1;
-    font-size: 10cqw;
     line-height: 1;
     cursor: pointer;
   }
-  .casa > span:not(.coord) {
+  .clara { background: #efe6d3; }
+  .escura { background: #718863; }
+  .peca {
+    position: relative;
+    z-index: 1;
     display: block;
-    font-family: "Segoe UI Symbol", "Arial Unicode MS", "Noto Sans Symbols 2", serif;
-    line-height: 1;
-    transform: translateY(-2%);
+    width: 82%;
+    height: 82%;
+    pointer-events: none;
+    transform: translateY(-1%);
+    filter: drop-shadow(0 3px 1.5px rgba(23, 31, 24, .24));
   }
-  .clara { background: #eeeed2; }
-  .escura { background: #769656; }
-  .peca-branca {
-    color: #fffdf5;
-    -webkit-text-stroke: 1.4px #3c342a;
-    text-shadow: 0 1px 2px rgba(0,0,0,.3);
-  }
-  .peca-preta { color: #30372e; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+  .peca svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .peca-branca { color: #f7efdc; --peca-contorno: #4b3a28; --peca-detalhe: #806748; }
+  .peca-preta { color: #202a24; --peca-contorno: #efe5ce; --peca-detalhe: #d0c5a9; }
   .coord {
     position: absolute;
     z-index: 1;
@@ -188,8 +188,8 @@
   }
   .coord-num { top: 4%; left: 5%; }
   .coord-letra { right: 5%; bottom: 4%; }
-  .clara .coord { color: #769656; }
-  .escura .coord { color: #eeeed2; }
+  .clara .coord { color: #657b59; }
+  .escura .coord { color: #f3ead7; }
   .selecionada { box-shadow: inset 0 0 0 4px #e7b84b; }
   .ultimo { box-shadow: inset 0 0 0 100px rgba(240, 196, 83, .38); }
   .selecionada.ultimo {
@@ -535,8 +535,29 @@
 <script src="vitrine.js?v=20261231c"></script>
 <script>
 "use strict";
-var GLIFOS_B = {k:"♔", q:"♕", r:"♖", b:"♗", n:"♘", p:"♙"};
-var GLIFOS_P = {k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"};
+function svgPeca(corpo, detalhes) {
+  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+    '<g fill="currentColor" stroke="var(--peca-contorno)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">' +
+    corpo +
+    '<path d="M25 75h50l7 9H18zM21 84h58v9H21z"/>' +
+    '</g><g fill="none" stroke="var(--peca-detalhe)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+    detalhes + '</g></svg>';
+}
+var SVG_PECAS = {
+  p: svgPeca('<circle cx="50" cy="25" r="11"/><path d="M41 39c0 5-3 9-8 12l-5 13c-2 6 2 11 10 12h24c8-1 12-6 10-12l-5-13c-5-3-8-7-8-12z"/>',
+    '<path d="M39 53h22M35 66h30M27 82h46"/>'),
+  r: svgPeca('<path d="M24 17h13v11h8V17h10v11h8V17h13v23H24zM30 40h40l-4 34H34z"/>',
+    '<path d="M39 46v20M50 46v20M61 46v20M29 36h42M27 82h46"/>'),
+  n: svgPeca('<path d="M26 74c7-7 10-14 8-22-2-8-7-16-3-23 4-6 12-7 20-3l10-14 14 5 7 13-11 4c1 8-2 14-9 18 0 9 5 16 12 22z"/>',
+    '<circle cx="67" cy="34" r="2.4" fill="var(--peca-detalhe)" stroke="none"/><path d="M39 37c6 1 10 5 12 10M38 48c4 5 5 10 4 15M28 82h44"/>'),
+  b: svgPeca('<path d="M50 13c-13 8-19 18-18 30 1 8 6 13 13 18l-3 13h16l-3-13c7-5 12-10 13-18 1-12-5-22-18-30z"/>',
+    '<path d="M58 25L42 42M38 54h24M42 68h16M27 82h46"/>'),
+  q: svgPeca('<path d="M25 47l7 25h36l7-25-13 11-12-19-12 19z"/><circle cx="25" cy="38" r="5"/><circle cx="50" cy="29" r="5"/><circle cx="75" cy="38" r="5"/>',
+    '<path d="M36 64h28M27 82h46"/>'),
+  k: svgPeca('<path d="M30 41c0-9 9-15 20-15s20 6 20 15l-5 7 4 26H31l4-26z"/><path d="M42 19h8V7h8v12h8v7h-8v8h-8v-8h-8z"/>',
+    '<path d="M38 50h24M38 64h24M27 82h46"/>')
+};
+var NOMES_PECAS = {k:"rei", q:"dama", r:"torre", b:"bispo", n:"cavalo", p:"peão"};
 var tabuleiroEl = document.getElementById("tabuleiro");
 var statusEl = document.getElementById("status");
 var quemEl = document.getElementById("quem-melhor");
@@ -597,9 +618,13 @@ function desenhar() {
       }
       var p = pecas[sq];
       if (p) {
+        var tipo = p.toLowerCase();
+        var branca = p === p.toUpperCase();
         var span = document.createElement("span");
-        span.textContent = (p === p.toUpperCase() ? GLIFOS_B : GLIFOS_P)[p.toLowerCase()];
-        span.className = (p === p.toUpperCase()) ? "peca-branca" : "peca-preta";
+        span.className = "peca " + (branca ? "peca-branca" : "peca-preta");
+        span.innerHTML = SVG_PECAS[tipo];
+        span.setAttribute("role", "img");
+        span.setAttribute("aria-label", (branca ? "branca " : "preta ") + NOMES_PECAS[tipo]);
         div.appendChild(span);
       }
       div.dataset.sq = sq;
