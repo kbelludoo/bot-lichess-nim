@@ -1,0 +1,59 @@
+== rodada diaria 2026-12-31 do ciclo do xadrez ternario ==
+Amostra publica: pulada nesta rodada (declarado; maioria do
+dataset acumulado ja e jogo real/banco, e a fatia nova veio do
+bot + escada + auto-jogo).
+
+1. Lichess (so partidas terminadas, sem token, estudo pos-jogo):
+   baixadas 1000 recentes do bot kbelludoo, 918 ja conhecidas
+   (sem buraco desde a ultima rodada), 82 partidas novas,
+   2465 posicoes extraidas (meio-lance >=12, a cada 2, teto 40,
+   fora de xeque, 0 SAN nao resolvidos).
+2. Escada Stockfish 2000 (5000 nos/lance, 20 aberturas pareadas,
+   fora da conta): conjunto atual 9V 9E 22D = 13,5/40 (33,8%),
+   Elo -114 (-229 a -25), 0 ilegais. Dentro da faixa alvo
+   30-50%: nivel 2000 mantido. 1308 posicoes coletadas.
+3. Auto-jogo por rede (70% contra si mesma, 30% cruzado,
+   500 nos/lance, 10% aleatorio): seed0 15023, seed1 15026,
+   seed2 15028, seed3 15037 posicoes unicas.
+4. Rotulagem: NNUE pura do Stockfish em lote no Daytona para
+   todas as posicoes novas. Amostra profunda de medicao (fora
+   do treino): 300 posicoes do Lichess novo, busca profundidade
+   12, diferenca media contra NNUE pura 144,7 cp.
+5. Montagem por candidato (dataset fase4 original intacto,
+   teste split=1 intocado, novas so no ajuste split=0):
+   candidato0 +18600, candidato1 +18638, candidato2 +18626,
+   candidato3 +18617 posicoes novas aceitas apos deduplicacao
+   (75 FEN repetidas entre fontes e 86-121 assinaturas de
+   features ja presentes no original fora, por candidato).
+   Mistura das novas por candidato: Lichess novo 2358 (12,7%),
+   escada Stockfish2000 1297 (7,0%), auto-jogo da propria rede
+   ~14970 (80,4% das novas; 1,7% do dataset total de ~898,6 mil,
+   cuja maioria segue jogo real acumulado).
+6. Retreino: 4 redes G512 nascendo ternarias do zero, metodo
+   por votos, 25 epocas, sementes novas +1000/+1017/+1034/+1051,
+   em paralelo no Daytona (162-220 s de treino cada).
+   Erro individual no teste fase4: 100,37 / 101,12 / 99,78 /
+   101,51 cp.
+7. Prova de promocao:
+   erro do conjunto candidato 91,95 cp (sinal 90,2%) contra
+   92,17 cp (89,9%) do atual no mesmo teste separado por
+   partida (40000 posicoes, n=35094 com sinal): MENOR.
+   Sparring candidato x atual, 40 partidas pareadas,
+   5000 nos/lance: 16V 8E 16D = 20,0/40 (50,0%), 0 ilegais:
+   PELO MENOS 50%.
+   DECISAO: candidato APROVADO nos dois criterios, sem
+   afrouxar nenhum. Instalacao no bot da Oracle NAO feita
+   nesta rodada: pacote pronto em pacote-promocao/ (pesos_C2.bin
+   concatenado das 4 redes candidatas, sha256
+   45294c16c5739ca9876bfaa746025853112e9ed14a1f7be14641d4acc50914f1,
+   mesmo formato/nome do atual). Falta instalar fora de partida,
+   com backup unico do pesos_C2.bin atual, mesmo nome, restart
+   so do lichess-bot.service, teto de CPU e vigia mantidos,
+   token nunca lido. Bot segue jogando com o conjunto atual
+   ate la.
+8. Custo Daytona: 14 caixinhas (1 escada + 1 rotulagem Lichess
+   + 4 auto-jogo + 4 treinos + 4 fatias de sparring), todas com
+   prazo de auto-apagar, 2 nucleos/8 GiB; tempo de parede total
+   da rodada ~25 min, caixinhas somando ~30 min. Listagem
+   conferida zerada no fim (0 sandboxes). Orcamento da conta
+   sem limite mensal reportado pela API.

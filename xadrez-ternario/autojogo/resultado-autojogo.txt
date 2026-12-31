@@ -1,0 +1,43 @@
+== auto-jogo de cada rede contra ela mesma ==
+Criterio previo (CRITERIO.md): so vale se erro cair >= 1,5 cp
+OU placar subir >= 5 pontos numa regua sem cair 5 na outra.
+Desenho: cada G512 do conjunto jogou 70% contra si mesma e
+30% cruzado contra outra rede do conjunto, 500 nos/lance,
+10% lance aleatorio, ~100 mil posicoes por rede fora de xeque,
+rotulo NNUE pura do Stockfish, retreino nascendo ternario
+(votos, 25 epocas) com dado real fase 4 (755.503 ajuste) +
+auto-jogo dela (~99,5 mil, 11,6% do ajuste), semente de
+treino nova. Controle: mesma semente nova, so dado real.
+Teste fase 4 intocado; auto-jogo so no ajuste.
+
+ERRO NO TESTE FASE 4 (n=35094 com sinal)
+4xG512 atual      92,17 cp  89,9%  desvio entre redes 42,7 cp
+                                     correlacao erros 0,840
+4xG512auto novo   91,72 cp  89,9%  desvio entre redes 47,1 cp
+                                     correlacao erros 0,808
+Redes sozinhas: originais 99,12/101,26/100,96/100,75 cp;
+auto-jogo 102,33/102,46/101,40/101,20 cp;
+controle (semente nova sem auto-jogo) 101,60 cp.
+
+Leitura: diversidade subiu de verdade (erros menos
+correlacionados, notas mais espalhadas) e o conjunto novo
+erra 0,45 cp menos, mesmo com cada rede sozinha pior. Mas
+0,45 < 1,5 do criterio. O controle mostra que rede sozinha
+pior e em boa parte efeito de semente nova, nao do auto-jogo.
+
+PARTIDAS 5000 nos/lance, 40 por condicao, 0 ilegais
+contra Stockfish 1600:
+  atual  28V 2E 10D  72,5%  Elo +164 (+64 a +314)
+  novo   22V 7E 11D  63,8%  Elo +96 (+2 a +212)
+contra Stockfish 2000:
+  atual  11V 9E 20D  38,8%  Elo -78 (-186 a +13)
+  novo    9V 11E 20D 36,2%  Elo -96 (-203 a -9)
+
+VEREDITO: nao passou no criterio. Erro caiu pouco (0,45 cp)
+e placar nao subiu (caiu dentro do ruido nas duas reguas;
+40 partidas tem intervalo largo). Auto-jogo nesta receita
+gera diversidade, mas 100 mil posicoes por rede (11,6% do
+ajuste) nao compram forca provada. Nada promovido ao bot.
+Proximo passo se quiser insistir: muito mais posicoes por
+rede ou posicoes mais fundas (mais nos/lance), porque a
+geracao no Daytona foi rapida (~5 min por rede inteira).

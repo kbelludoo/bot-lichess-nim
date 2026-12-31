@@ -1,0 +1,34 @@
+Teste de formatos na IA do xadrez ternario — 2026-12-31
+Pesos reais: conjunto 4xG512 promovido (ciclo-2026-12-31/pacote-promocao/pesos_C2.bin)
+2.000 posicoes reais (amostra da fase 4, media 22,5 pecas), Nim puro,
+binario unico -march=x86-64-v3 rodado aqui e no Daytona.
+Checksum identico nos tres formatos: cheia 57720, incremental 55898.
+
+Pesos diferentes de zero: camada 1 = 76,5% (1.203.489/1.572.864),
+camada 2 = 67,1%. Rede densa, ainda mais que a julgadora do TFT (64,6%).
+
+Tamanho de trabalho (4 redes):
+  float : pesos 6.152 KB, total 6.176 KB
+  int8  : pesos 1.538 KB, total 2.082 KB (inclui tabela de contribuicao 520 KB)
+  planos: pesos   384 KB, total   929 KB (idem tabela)
+Arquivo empacotado atual (5 pesos/byte): 340 KB.
+
+Avaliacoes por segundo (mediana de 3):
+  Daytona, cheia      : float 58.274 | int8 70.389 | planos 36.172
+  Daytona, incremental: float 187.327 | int8 752.143 | planos 302.625
+  Aqui, incremental   : float ~11-17 mil | int8 ~60-64 mil | planos ~28-53 mil
+  Aqui, cheia (CPU compartilhada, ruidoso): float a frente do int8,
+  planos atras nos dois lugares.
+
+Incremental = copia do acumulador + 2 linhas (lance sem captura) +
+cabeca; e o caminho quente do bot (50 mil nos/lance). Float paga
+tanh em 2.048 neuronios por avaliacao e copia acumulador 2x maior;
+int8/planos usam a tabela de contribuicao do motor atual. Planos
+pagam por bit ligado: com 76,5% de pesos nao-zero sao ~3.100 somas
+com desvio por lance, contra soma em vetor do int8.
+
+Veredito: manter int8 + tabela de contribuicao, que e o formato que
+o bot ja usa. Planos de bits sao o menor em memoria de trabalho,
+mas 2,5x mais lentos que int8 no caminho incremental; so viraria
+com rede esparsa ou expansao em vetor dos planos. Float e o maior
+e o mais lento no incremental (4x atras do int8 no Daytona).

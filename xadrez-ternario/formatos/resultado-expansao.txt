@@ -1,0 +1,49 @@
+Expansao em vetor dos planos de bits na IA do xadrez ternario — 2026-12-31
+Mesmo conjunto 4xG512 promovido, mesmas 2.000 posicoes da bancada de
+formatos, modo incremental (copia do acumulador + 2 linhas + cabeca
+com tabela de contribuicao), Nim puro. Checksum identico ao int8 em
+todas as variantes: 55898. Pesos camada1 nao-zero: 76,5%.
+
+Variantes de expansao (sem visitar bit ligado um por um):
+  - PDEP (BMI2+AVX2): cada byte do plano vira 8 bytes 0/1 numa
+    instrucao; mesmo truque da julgadora do TFT.
+  - AVX-512BW: a palavra de 64 bits do plano ja e a mascara;
+    vpmovm2b expande 64 bits em 64 bytes 0/1 numa instrucao
+    (32 instrucoes de expansao por rede, contra 256 PDEP).
+
+Avaliacoes por segundo, incremental (mediana de 3):
+  Daytona (Xeon, AVX2+BMI2+AVX-512BW), build x86-64-v3:
+    int8 758.793 | planos bit a bit 317.064 | planos PDEP 651.234
+    planos PDEP32 656.443
+  Daytona, build x86-64-v4 (AVX-512):
+    int8 771.986 | planos bit a bit 331.895 | planos PDEP 700.325
+    planos AVX-512 777.165
+  Aqui (EPYC 9D64, CPU compartilhada, ruidoso), build v4:
+    int8 ~121 mil | planos bit a bit ~65 mil | planos PDEP ~79 mil
+    planos AVX-512 ~120 mil
+
+Tamanho de trabalho (4 redes, com tabela de contribuicao):
+  int8 2.082 KB | planos 929 KB (expansao em vetor nao pede tabela
+  extra; o formato guardado continua sendo os dois planos de bits)
+
+Leitura:
+  - PDEP dobrou o plano de bits antigo (317 mil -> 651 mil no
+    Daytona) e chegou a 86-91% do int8. Nao empatou no xadrez.
+  - AVX-512 empatou e passou por margem fina: 777 mil contra
+    772 mil do int8 no Daytona (+0,7%), empate aqui (~120 mil
+    contra ~121 mil), ocupando menos da metade da memoria.
+  - Por que nao disparou como no TFT: no incremental do xadrez so
+    2 linhas mudam por lance; o custo comum (copiar acumulador +
+    512 consultas a tabela por rede) domina e dilui a diferenca
+    de formato. Na julgadora do TFT a avaliacao e cheia (40
+    caracteristicas ativas), a expansao e quase todo o trabalho,
+    e o PDEP fez 311.715/s contra 110.659/s do int8 no Daytona
+    (2,8x; bench em ~/workspace/ia-ternaria-tft/bench-formatos-v2/).
+  - Ressalva pro bot: PDEP e AVX-512 sao instrucoes x86; antes de
+    trocar o formato no bot e preciso conferir a CPU da Oracle.
+    PDEP tambem e lento em Zen 1/2 antigos. Int8 segue o formato
+    seguro e portavel; planos com expansao em vetor vencem em
+    memoria e empatam em velocidade onde a instrucao existe.
+
+Codigo: bancada_expansao.nim (builds bancada_expansao_v3/v4).
+Daytona conferido zerado depois (0 sandboxes).

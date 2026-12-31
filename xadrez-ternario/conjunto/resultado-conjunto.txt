@@ -1,0 +1,83 @@
+== conjunto de redes ternarias: media, quantidade, coordenadora ==
+Criterio previo: conjunto so vale se erro cair >= 2 cp OU placar
+contra Stockfish 1600 (5000 nos/lance, 40 partidas, 20 aberturas
+pareadas) subir >= 5 pontos sobre a G2048 sozinha, declarando
+custo. Dataset/teste fase 4 intocados. Treinos e partidas no
+Daytona, sem limite de poder no teste; custo declarado abaixo.
+Sementes novas treinadas na mesma receita (votos, 25 epocas):
+G512 seed2-7, G1024 seed2-3, G2048 seed2-7.
+
+ERRO NO TESTE FASE 4 (n=35094 com sinal)
+G512 sozinha        99,12 cp  88,1%    85 KB  119960 aval/s
+2xG512              94,46 cp  89,2%   170 KB   60031 aval/s
+4xG512              92,17 cp  89,9%   340 KB   30010 aval/s
+8xG512              90,42 cp  90,6%   679 KB   15005 aval/s
+G1024 sozinha       97,79 cp  87,7%   170 KB   60708 aval/s
+2xG1024             92,92 cp  89,6%   340 KB   30366 aval/s
+4xG1024             90,51 cp  90,6%   679 KB   15195 aval/s
+G2048 sozinha       99,04 cp  87,9%   340 KB   30692 aval/s
+2xG2048             93,59 cp  89,6%   679 KB   15356 aval/s
+4xG2048             90,80 cp  90,4%  1358 KB    7671 aval/s
+8xG2048             89,35 cp  90,8%  2717 KB    3833 aval/s
+G512+G2048          94,98 cp  89,3%   424 KB   24439 aval/s
+G512+G1024+G2048    91,87 cp  89,9%   594 KB   17425 aval/s
+2xG512+2xG2048      91,24 cp  90,3%   849 KB   12228 aval/s
+4xG512+4xG2048      89,90 cp  90,8%  1698 KB    6109 aval/s
+G4096 sozinha       99,92 cp  88,0%   679 KB   15415 aval/s
+  (mesmo total de neuronios/tamanho/velocidade que
+   2xG2048, 4xG1024 e 8xG512)
+
+Leitura do erro: conjunto melhora muito, e quantidade rende
+mais que largura. No mesmo custo total, 8xG512 erra 90,42 cp
+contra 99,92 da G4096 sozinha. Ate o par mais barato, 2xG512,
+cai 4,7 cp sobre a G512 sozinha e 4,6 cp sobre a G2048
+sozinha, com metade do tamanho dela e o dobro da velocidade.
+Custo: avaliacao divide pela quantidade de redes; no mesmo
+relogio, nos por lance caem na mesma proporcao. 8xG2048 e o
+menor erro (89,35) mas avalia 8x mais devagar que a G2048.
+
+PARTIDAS 5000 nos/lance, 40 por condicao, 0 ilegais
+contra Stockfish 1600:
+  G2048 sozinha   11V 11E 18D  41,2%  Elo -60 (-161 a +29)
+  2xG512          23V  6E 11D  65,0%  Elo +105 (+10 a +225)
+  8xG512          23V  4E 13D  62,5%  Elo +86 (-12 a +207)
+  2xG2048         17V  5E 18D  48,8%  Elo -8 (-113 a +94)
+  4xG2048         16V  9E 15D  51,2%  Elo +8 (-88 a +107)
+  8xG2048         27V  2E 11D  70,0%  Elo +143 (+43 a +285)
+contra Stockfish 2000:
+  G2048 sozinha    1V 16E 23D  22,5%  Elo -208 (-315 a -139)
+  2xG512           6V 12E 22D  30,0%  Elo -143 (-256 a -60)
+  8xG2048         13V  7E 20D  41,2%  Elo -60 (-169 a +35)
+contra Stockfish 2300:
+  G2048 sozinha    3V  7E 30D  16,2%  Elo -275 (-454 a -185)
+  8xG2048          5V 14E 21D  30,0%  Elo -143 (-250 a -64)
+  Abaixo de 40% no 2300: degrau seguinte nao testado.
+
+Ressalva de variancia: a G2048 sozinha tinha feito 65,0%
+contra o 1600 na fase 6 e refeita fez 41,2%; o Stockfish com
+Elo limitado tem aleatoriedade e 40 partidas tem intervalo
+largo. A comparacao forte e o erro em 40 mil posicoes; o
+placar confirma a direcao em todas as reguas (1600, 2000 e
+2300 o conjunto pontua bem acima da rede sozinha).
+
+COORDENADORA (768->128->K ternaria QAT/STE, especialistas
+congeladas, comeca perto da media, checkpoint pela validacao)
+  4xG512+coord        95,58 cp  (media 92,17)
+  8xG512+coord        93,80 cp  (media 90,42)
+  4xG2048+coord       92,84 cp  (media 90,80)
+  2xG512+2xG2048+coord 96,09 cp (media 91,24)
+  Partidas 4xG2048+coord x 1600: 17V 9E 14D, 53,8%,
+  Elo +25 (-69 a +126), contra 51,2% da media do mesmo
+  conjunto: empate dentro do ruido, com erro pior.
+  Veredito: coordenar nao ganhou da media nesta receita;
+  a media simples ja captura o ganho. Custo extra da
+  coordenadora: ~21 KB e uma avaliacao pequena por posicao.
+
+VEREDITO GERAL: duas redes juntas melhoram, e mais redes
+melhoram mais, com retorno decrescente. Criterio passou com
+folga no erro e no placar. Para uso real, o ponto doce
+parece 2xG512 ou 4xG512 (erro 94,5/92,2, 170/340 KB,
+60/30 mil aval/s) ou 8xG512; 8xG2048 e o teto de forca
+deste teste (70% no 1600, 41% no 2000, 30% no 2300) ao
+custo de avaliar 8x mais devagar que a G2048 atual do bot.
+Nada foi promovido ao bot; decisao do usuario.
