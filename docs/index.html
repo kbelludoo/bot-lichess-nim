@@ -8,75 +8,107 @@
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { background:#070b14; color:#f8fafc; font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
-         margin:0; padding:24px 16px 48px; }
-  main { max-width:980px; margin:0 auto; }
-  h1 { color:#38bdf8; font-size:1.9rem; margin:0 0 4px; }
-  .sub { color:#94a3b8; line-height:1.55; margin:0 0 18px; max-width:720px; }
-  .tag { background:rgba(34,197,94,.15); color:#4ade80; padding:3px 10px; border-radius:999px;
-         font-weight:700; font-size:.78rem; border:1px solid rgba(74,222,128,.3); white-space:nowrap; }
-  .layout { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
-  #tabuleiro { display:grid; grid-template-columns:repeat(8,1fr); width:min(92vw,480px);
-               aspect-ratio:1; border:3px solid #1e293b; border-radius:8px; overflow:hidden;
-               user-select:none; }
-  .casa { display:flex; align-items:center; justify-content:center; font-size:clamp(26px,7vw,44px);
-          cursor:pointer; position:relative; line-height:1; }
-  .clara { background:#e8edf5; } .escura { background:#7d94b8; }
-  .casa .peca-branca { color:#ffffff; text-shadow:0 0 3px #111,0 1px 2px #111; }
-  .casa .peca-preta { color:#111827; text-shadow:0 0 2px #e5e7eb; }
-  .selecionada { outline:3px solid #facc15; outline-offset:-3px; }
-  .destino::after { content:""; position:absolute; width:28%; height:28%; border-radius:50%;
-                    background:rgba(21,128,61,.55); }
-  .ultimo { box-shadow:inset 0 0 0 4px rgba(250,204,21,.65); }
-  .painel { flex:1 1 300px; min-width:280px; }
-  .card { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:18px 20px;
-          margin-bottom:16px; }
+         margin:0; padding:28px 16px 48px; }
+  main { max-width:1080px; margin:0 auto; }
+  h1 { color:#38bdf8; font-size:clamp(1.6rem,4vw,2.1rem); margin:0 0 6px; }
+  .tag { display:inline-block; background:rgba(34,197,94,.15); color:#4ade80;
+         padding:3px 10px; border-radius:999px; font-weight:700; font-size:.78rem;
+         border:1px solid rgba(74,222,128,.3); margin-bottom:14px; }
+  .sub { color:#a8b6c8; line-height:1.6; margin:0 0 22px; max-width:760px; font-size:1rem; }
+  .layout { display:grid; grid-template-columns:minmax(300px,540px) minmax(300px,1fr);
+            gap:24px; align-items:start; }
+  @media (max-width:820px) { .layout { grid-template-columns:1fr; } }
+  .tabuleiro-wrap { width:100%; max-width:540px; margin:0 auto; }
+  #tabuleiro { display:grid; grid-template-columns:repeat(8,1fr); width:100%;
+               aspect-ratio:1; border:4px solid #24334d; border-radius:10px;
+               overflow:hidden; user-select:none; -webkit-user-select:none;
+               touch-action:manipulation; }
+  .casa { display:flex; align-items:center; justify-content:center;
+          font-size:clamp(30px,8.5vw,52px); cursor:pointer; position:relative; line-height:1; }
+  .clara { background:#ece0d1; } .escura { background:#8a6d4f; }
+  .peca-branca { color:#ffffff;
+                 text-shadow:0 0 2px #000, 1px 1px 2px #000, -1px -1px 2px #000,
+                             1px -1px 2px #000, -1px 1px 2px #000, 0 2px 3px rgba(0,0,0,.6); }
+  .peca-preta { color:#14100c;
+                text-shadow:0 0 2px rgba(255,255,255,.55), 0 2px 3px rgba(0,0,0,.45); }
+  .coord { position:absolute; font-size:11px; font-weight:700; line-height:1;
+           pointer-events:none; }
+  .coord-num { top:3px; left:4px; }
+  .coord-letra { bottom:3px; right:4px; }
+  .clara .coord { color:#8a6d4f; } .escura .coord { color:#ece0d1; }
+  .selecionada { box-shadow:inset 0 0 0 4px #facc15; }
+  .ultimo { box-shadow:inset 0 0 0 100px rgba(250,204,21,.38); }
+  .selecionada.ultimo { box-shadow:inset 0 0 0 4px #facc15, inset 0 0 0 100px rgba(250,204,21,.38); }
+  .destino::after { content:""; position:absolute; width:30%; height:30%; border-radius:50%;
+                    background:rgba(22,101,52,.65); pointer-events:none; }
+  .destino-captura::after { content:""; position:absolute; inset:3%; border-radius:50%;
+                    border:5px solid rgba(185,28,28,.75); pointer-events:none; }
+  .painel { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .card { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:18px 20px; }
   .card h2 { margin:0 0 10px; font-size:1.05rem; color:#e2e8f0; }
-  .card p, .card li { color:#94a3b8; line-height:1.55; font-size:.95rem; }
+  .card p, .card li { color:#a8b6c8; line-height:1.6; font-size:.95rem; }
   .card ul { margin:6px 0; padding-left:18px; }
-  #status { font-weight:700; color:#e2e8f0; min-height:1.4em; }
-  #avaliacao { font-size:1.5rem; font-weight:800; color:#38bdf8; }
-  .barra { height:14px; background:#111827; border:1px solid #1e293b; border-radius:7px;
-           overflow:hidden; margin:8px 0 4px; }
+  #status { font-weight:700; color:#f1f5f9; font-size:1.05rem; margin:0 0 12px; min-height:1.4em; }
+  #quem-melhor { font-size:1.35rem; font-weight:800; color:#38bdf8; margin:0; }
+  #avaliacao-detalhe { color:#a8b6c8; margin:2px 0 10px; font-size:.95rem; }
+  .barra { height:16px; background:#14100c; border:1px solid #334155; border-radius:8px;
+           overflow:hidden; margin:6px 0 4px; }
   #barra-brancas { height:100%; background:#f8fafc; width:50%; transition:width .4s; }
-  .legenda { display:flex; justify-content:space-between; color:#64748b; font-size:.78rem; }
-  button { background:#0284c7; color:#fff; border:0; border-radius:8px; padding:10px 18px;
+  .legenda { display:flex; justify-content:space-between; color:#94a3b8; font-size:.8rem;
+             margin-bottom:14px; }
+  .botoes { display:flex; gap:10px; flex-wrap:wrap; }
+  button { background:#0284c7; color:#fff; border:0; border-radius:8px; padding:11px 18px;
            font-weight:700; cursor:pointer; font-size:.95rem; }
   button:hover { background:#0369a1; }
+  button.secundario { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+  button.secundario:hover { background:#273549; }
+  button:disabled { opacity:.45; cursor:default; }
   a { color:#38bdf8; font-weight:600; text-decoration:none; }
   a:hover { text-decoration:underline; }
-  .numeros { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .numeros { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
   .numero { background:#111c30; border:1px solid #1e293b; border-radius:10px; padding:12px; }
   .numero b { display:block; font-size:1.25rem; color:#4ade80; }
-  .numero span { color:#94a3b8; font-size:.8rem; line-height:1.35; display:block; margin-top:2px; }
-  #lances { color:#94a3b8; font-size:.9rem; line-height:1.6; word-break:break-word; }
-  footer { color:#64748b; font-size:.85rem; margin-top:8px; line-height:1.55; }
+  .numero span { color:#a8b6c8; font-size:.8rem; line-height:1.4; display:block; margin-top:2px; }
+  #lances-card { margin-top:14px; }
+  #lances { color:#cbd5e1; font-size:.95rem; line-height:1.9; margin:0;
+            max-height:180px; overflow-y:auto; }
+  #lances .num { color:#64748b; font-weight:700; }
+  #lances .par { white-space:nowrap; margin-right:14px; }
+  #lances .vazio { color:#64748b; }
+  footer { color:#7c8da6; font-size:.88rem; margin-top:20px; line-height:1.6; }
 </style>
 </head>
 <body>
 <main>
   <h1>♞ Xadrez Ternário</h1>
-  <p class="sub"><span class="tag">NIM 2.4.4 · RODA NO SEU NAVEGADOR</span></p>
+  <span class="tag">NIM 2.4.4 · RODA NO SEU NAVEGADOR</span>
   <p class="sub">Jogue contra a IA ternária de verdade: são os mesmos pesos da
   release v0.2.0 que jogam no bot do Lichess — 4 redes cujos pesos só valem
   <b>-1, 0 ou +1</b>, nascidas ternárias e votando pela média. Nada sai do seu
-  aparelho: sem servidor, sem conta e sem coleta de dados. Você joga de brancas;
-  clique numa peça e depois na casa de destino.</p>
+  aparelho: sem servidor, sem conta e sem coleta de dados.<br>
+  <b>Você joga de brancas</b> (peças claras). Clique numa peça sua e depois na
+  casa de destino — os pontos verdes mostram para onde ela pode ir.</p>
 
   <div class="layout">
-    <div>
+    <div class="tabuleiro-wrap">
       <div id="tabuleiro" aria-label="Tabuleiro de xadrez"></div>
-      <p id="lances"></p>
+      <div class="card" id="lances-card">
+        <h2>Lances da partida</h2>
+        <p id="lances"><span class="vazio">Nenhum lance ainda. Você começa.</span></p>
+      </div>
     </div>
 
     <div class="painel">
       <div class="card">
         <p id="status">Carregando a rede…</p>
-        <div id="avaliacao">—</div>
+        <p id="quem-melhor">—</p>
+        <p id="avaliacao-detalhe"></p>
         <div class="barra"><div id="barra-brancas"></div></div>
-        <div class="legenda"><span>pretas melhor</span><span>brancas melhor</span></div>
-        <p>Avaliação da posição pela própria rede, em centipeões
-        (100 = um peão de vantagem).</p>
-        <button id="novo" type="button">Novo jogo</button>
+        <div class="legenda"><span>⬛ pretas (IA) melhor</span><span>brancas (você) melhor ⬜</span></div>
+        <div class="botoes">
+          <button id="novo" type="button">Novo jogo</button>
+          <button id="desfazer" type="button" class="secundario" disabled>Desfazer lance</button>
+        </div>
       </div>
 
       <div class="card">
@@ -116,9 +148,11 @@
 var GLIFOS = {k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"};
 var tabuleiroEl = document.getElementById("tabuleiro");
 var statusEl = document.getElementById("status");
-var avaliacaoEl = document.getElementById("avaliacao");
+var quemEl = document.getElementById("quem-melhor");
+var detalheEl = document.getElementById("avaliacao-detalhe");
 var barraEl = document.getElementById("barra-brancas");
 var lancesEl = document.getElementById("lances");
+var desfazerEl = document.getElementById("desfazer");
 var fen = "";
 var selecionada = -1;
 var destinos = {};   // casa destino -> uci
@@ -151,11 +185,21 @@ function desenhar() {
       var sq = rank * 8 + file;
       var div = document.createElement("div");
       div.className = "casa " + (((file + rank) % 2 === 1) ? "clara" : "escura");
-      if (sq === selecionada) div.classList.add("selecionada");
-      if (destinos[sq]) div.classList.add("destino");
       if (ultimoLance && (casaNome(sq) === ultimoLance.slice(0, 2) ||
                           casaNome(sq) === ultimoLance.slice(2, 4)))
         div.classList.add("ultimo");
+      if (sq === selecionada) div.classList.add("selecionada");
+      if (destinos[sq]) div.classList.add(pecas[sq] ? "destino-captura" : "destino");
+      if (file === 0) {
+        var num = document.createElement("span");
+        num.className = "coord coord-num"; num.textContent = rank + 1;
+        div.appendChild(num);
+      }
+      if (rank === 0) {
+        var letra = document.createElement("span");
+        letra.className = "coord coord-letra"; letra.textContent = "abcdefgh"[file];
+        div.appendChild(letra);
+      }
       var p = pecas[sq];
       if (p) {
         var span = document.createElement("span");
@@ -168,23 +212,42 @@ function desenhar() {
       tabuleiroEl.appendChild(div);
     }
   }
+  desfazerEl.disabled = pensando || historico.length === 0;
 }
 
 function mostrarAvaliacao(cp) {
-  var peoes = (cp / 100).toFixed(2).replace(".", ",");
-  avaliacaoEl.textContent = (cp > 0 ? "+" : "") + peoes;
+  var peoes = Math.abs(cp / 100).toFixed(2).replace(".", ",");
+  if (Math.abs(cp) < 30) {
+    quemEl.textContent = "Posição equilibrada";
+    detalheEl.textContent = "A rede não vê vantagem clara pra nenhum lado (" +
+      (cp > 0 ? "+" : "") + (cp / 100).toFixed(2).replace(".", ",") + " peão).";
+  } else if (cp > 0) {
+    quemEl.textContent = "Você está melhor";
+    detalheEl.textContent = "Vantagem de " + peoes + (peoes === "1,00" ? " peão" : " peões") +
+      " pras brancas, segundo a rede.";
+  } else {
+    quemEl.textContent = "A IA está melhor";
+    detalheEl.textContent = "Vantagem de " + peoes + (peoes === "1,00" ? " peão" : " peões") +
+      " pras pretas, segundo a rede.";
+  }
   var pct = 50 + 50 * (2 / (1 + Math.exp(-cp / 300)) - 1);
   barraEl.style.width = Math.max(2, Math.min(98, pct)) + "%";
 }
 
 function atualizarLances() {
-  var texto = "";
-  for (var i = 0; i < historico.length; i += 2) {
-    texto += (i / 2 + 1) + ". " + historico[i];
-    if (historico[i + 1]) texto += " " + historico[i + 1];
-    texto += "  ";
+  if (historico.length === 0) {
+    lancesEl.innerHTML = '<span class="vazio">Nenhum lance ainda. Você começa.</span>';
+    return;
   }
-  lancesEl.textContent = texto;
+  var html = "";
+  for (var i = 0; i < historico.length; i += 2) {
+    html += '<span class="par"><span class="num">' + (i / 2 + 1) + '.</span> ' +
+            historico[i];
+    if (historico[i + 1]) html += " " + historico[i + 1];
+    html += "</span>";
+  }
+  lancesEl.innerHTML = html;
+  lancesEl.scrollTop = lancesEl.scrollHeight;
 }
 
 function clicar(ev) {
@@ -207,7 +270,7 @@ function clicar(ev) {
       }
       mostrarAvaliacao(cp);
       pensando = false;
-      if (estado === "mate-visita") { fimDeJogo = true; statusEl.textContent = "Xeque-mate — você venceu a rede!"; }
+      if (estado === "mate-visita") { fimDeJogo = true; statusEl.textContent = "Xeque-mate — você venceu a rede! 🎉"; }
       else if (estado === "mate-ia") { fimDeJogo = true; statusEl.textContent = "Xeque-mate da IA. Novo jogo?"; }
       else if (estado === "empate") { fimDeJogo = true; statusEl.textContent = "Empate."; }
       else statusEl.textContent = "Sua vez. A IA jogou " + resposta + ".";
@@ -242,7 +305,24 @@ function comecar() {
   desenhar(); atualizarLances();
 }
 
+function desfazerLance() {
+  if (pensando || historico.length === 0) return;
+  var partes = desfazer().split("|");
+  if (partes[0] !== "ok") return;
+  fen = partes[2];
+  // remove o par (seu lance + resposta da IA); se o jogo acabou no seu
+  // lance, remove so ele
+  historico.pop();
+  if (historico.length % 2 === 1) historico.pop();
+  ultimoLance = historico.length ? historico[historico.length - 1] : "";
+  selecionada = -1; destinos = {}; fimDeJogo = false;
+  mostrarAvaliacao(parseInt(partes[1], 10));
+  statusEl.textContent = "Lance desfeito. Sua vez, de brancas.";
+  desenhar(); atualizarLances();
+}
+
 document.getElementById("novo").addEventListener("click", comecar);
+desfazerEl.addEventListener("click", desfazerLance);
 
 var resultado = iniciar(PESOS_BASE64);
 if (resultado === "ok") {

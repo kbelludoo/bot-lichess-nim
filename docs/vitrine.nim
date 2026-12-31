@@ -287,6 +287,7 @@ type Net = object
 var nets: seq[Net] = @[]
 var pos = parseFen(StartFen)
 var carregado = false
+var pilhaDesfazer: seq[State] = @[]
 
 proc fastTanh(x: float): float =
   let c = clamp(x, -4.0, 4.0)
@@ -477,7 +478,16 @@ proc iniciar(pesosBase64: cstring): cstring {.exportc.} =
 
 proc novoJogo(): cstring {.exportc.} =
   pos = parseFen(StartFen)
+  pilhaDesfazer = @[]
   toFen(pos).cstring
+
+proc desfazer(): cstring {.exportc.} =
+  ## Volta a posicao de antes do ultimo lance da visita (desfaz o par).
+  if pilhaDesfazer.len == 0:
+    return ("|" & $evalWhite(pos) & "|" & toFen(pos)).cstring
+  pos = pilhaDesfazer[^1]
+  pilhaDesfazer.setLen(pilhaDesfazer.len - 1)
+  ("ok|" & $evalWhite(pos) & "|" & toFen(pos)).cstring
 
 proc fenAtual(): cstring {.exportc.} =
   toFen(pos).cstring
@@ -508,6 +518,7 @@ proc jogar(uci: cstring): cstring {.exportc.} =
   var achou = false
   for m in legalMoves(pos):
     if moveToUci(m) == alvo:
+      pilhaDesfazer.add pos
       pos = makeMove(pos, m)
       achou = true
       break
