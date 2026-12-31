@@ -288,6 +288,7 @@ var nets: seq[Net] = @[]
 var pos = parseFen(StartFen)
 var carregado = false
 var pilhaDesfazer: seq[State] = @[]
+var visitaBrancas = true
 
 proc fastTanh(x: float): float =
   let c = clamp(x, -4.0, 4.0)
@@ -479,7 +480,22 @@ proc iniciar(pesosBase64: cstring): cstring {.exportc.} =
 proc novoJogo(): cstring {.exportc.} =
   pos = parseFen(StartFen)
   pilhaDesfazer = @[]
+  visitaBrancas = true
   toFen(pos).cstring
+
+proc comecarComo(brancas: int): cstring {.exportc.} =
+  ## Novo jogo escolhendo a cor da visita: 1 = brancas (comeca),
+  ## 0 = pretas (a IA comeca). Retorna "resposta|cp|fen|estado";
+  ## resposta vazia quando a visita comeca.
+  pos = parseFen(StartFen)
+  pilhaDesfazer = @[]
+  visitaBrancas = brancas != 0
+  if visitaBrancas:
+    return ("|" & $evalWhite(pos) & "|" & toFen(pos) & "|jogando").cstring
+  let resposta = bestMove(pos, 2)
+  pos = makeMove(pos, resposta)
+  (moveToUci(resposta) & "|" & $evalWhite(pos) & "|" & toFen(pos) &
+   "|jogando").cstring
 
 proc desfazer(): cstring {.exportc.} =
   ## Volta a posicao de antes do ultimo lance da visita (desfaz o par).
@@ -511,7 +527,7 @@ proc estadoAtual(visitaBrancas: bool): string =
   "empate"
 
 proc jogar(uci: cstring): cstring {.exportc.} =
-  ## Visita joga de brancas; a IA responde de pretas.
+  ## Visita joga da cor escolhida; a IA responde da outra.
   if not carregado:
     return "erro|0||jogando".cstring
   let alvo = $uci
@@ -525,13 +541,13 @@ proc jogar(uci: cstring): cstring {.exportc.} =
   if not achou:
     return ("ilegal|" & $evalWhite(pos) & "|" & toFen(pos) &
             "|jogando").cstring
-  var estado = estadoAtual(true)
+  var estado = estadoAtual(visitaBrancas)
   if estado != "jogando":
     return ("|" & $evalWhite(pos) & "|" & toFen(pos) & "|" &
             estado).cstring
   let resposta = bestMove(pos, 2)
   pos = makeMove(pos, resposta)
-  estado = estadoAtual(true)
+  estado = estadoAtual(visitaBrancas)
   (moveToUci(resposta) & "|" & $evalWhite(pos) & "|" & toFen(pos) &
    "|" & estado).cstring
 

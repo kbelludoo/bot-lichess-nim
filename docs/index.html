@@ -26,10 +26,10 @@
   .casa { display:flex; align-items:center; justify-content:center;
           font-size:clamp(30px,8.5vw,52px); cursor:pointer; position:relative; line-height:1; }
   .clara { background:#ece0d1; } .escura { background:#8a6d4f; }
-  .peca-branca { color:#ffffff;
-                 text-shadow:0 0 2px #000, 1px 1px 2px #000, -1px -1px 2px #000,
-                             1px -1px 2px #000, -1px 1px 2px #000, 0 2px 3px rgba(0,0,0,.6); }
-  .peca-preta { color:#14100c;
+  .peca-branca { color:#ffffff; -webkit-text-stroke:2px #1a120b;
+                 text-shadow:0 0 3px #000, 1px 1px 2px #000, -1px -1px 2px #000,
+                             1px -1px 2px #000, -1px 1px 2px #000, 0 2px 3px rgba(0,0,0,.7); }
+  .peca-preta { color:#14100c; -webkit-text-stroke:1px rgba(255,255,255,.35);
                 text-shadow:0 0 2px rgba(255,255,255,.55), 0 2px 3px rgba(0,0,0,.45); }
   .coord { position:absolute; font-size:11px; font-weight:700; line-height:1;
            pointer-events:none; }
@@ -86,7 +86,7 @@
   release v0.2.0 que jogam no bot do Lichess — 4 redes cujos pesos só valem
   <b>-1, 0 ou +1</b>, nascidas ternárias e votando pela média. Nada sai do seu
   aparelho: sem servidor, sem conta e sem coleta de dados.<br>
-  <b>Você joga de brancas</b> (peças claras). Clique numa peça sua e depois na
+  <b>Escolha sua cor</b> nos botões: de brancas você começa, de pretas a IA começa. Clique numa peça sua e depois na
   casa de destino — os pontos verdes mostram para onde ela pode ir.</p>
 
   <div class="layout">
@@ -104,9 +104,11 @@
         <p id="quem-melhor">—</p>
         <p id="avaliacao-detalhe"></p>
         <div class="barra"><div id="barra-brancas"></div></div>
-        <div class="legenda"><span>⬛ pretas (IA) melhor</span><span>brancas (você) melhor ⬜</span></div>
+        <div class="legenda"><span id="legenda-pretas">⬛ pretas melhor</span><span id="legenda-brancas">brancas melhor ⬜</span></div>
         <div class="botoes">
-          <button id="novo" type="button">Novo jogo</button>
+          <button id="novo" type="button">Novo jogo de brancas</button>
+          <button id="novo-pretas" type="button" class="secundario">Jogar de pretas</button>
+          <button id="novo-sorteio" type="button" class="secundario">Sortear cor</button>
           <button id="desfazer" type="button" class="secundario" disabled>Desfazer lance</button>
         </div>
       </div>
@@ -141,11 +143,12 @@
   os pesos uma vez e joga offline no seu navegador.</footer>
 </main>
 
-<script src="pesos.js"></script>
-<script src="vitrine.js"></script>
+<script src="pesos.js?v=20261231c"></script>
+<script src="vitrine.js?v=20261231c"></script>
 <script>
 "use strict";
-var GLIFOS = {k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"};
+var GLIFOS_B = {k:"♔", q:"♕", r:"♖", b:"♗", n:"♘", p:"♙"};
+var GLIFOS_P = {k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"};
 var tabuleiroEl = document.getElementById("tabuleiro");
 var statusEl = document.getElementById("status");
 var quemEl = document.getElementById("quem-melhor");
@@ -160,6 +163,8 @@ var ultimoLance = "";
 var pensando = false;
 var fimDeJogo = false;
 var historico = [];
+var euBrancas = true;
+var pilhaHistorico = [];
 
 function casaNome(sq) { return "abcdefgh"[sq % 8] + (Math.floor(sq / 8) + 1); }
 
@@ -180,8 +185,10 @@ function pecasDaFen(f) {
 function desenhar() {
   var pecas = pecasDaFen(fen);
   tabuleiroEl.innerHTML = "";
-  for (var rank = 7; rank >= 0; rank--) {
-    for (var file = 0; file < 8; file++) {
+  var ranks = euBrancas ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+  var files = euBrancas ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+  for (var ri = 0; ri < 8; ri++) { var rank = ranks[ri];
+    for (var fi = 0; fi < 8; fi++) { var file = files[fi];
       var sq = rank * 8 + file;
       var div = document.createElement("div");
       div.className = "casa " + (((file + rank) % 2 === 1) ? "clara" : "escura");
@@ -190,12 +197,12 @@ function desenhar() {
         div.classList.add("ultimo");
       if (sq === selecionada) div.classList.add("selecionada");
       if (destinos[sq]) div.classList.add(pecas[sq] ? "destino-captura" : "destino");
-      if (file === 0) {
+      if (fi === 0) {
         var num = document.createElement("span");
         num.className = "coord coord-num"; num.textContent = rank + 1;
         div.appendChild(num);
       }
-      if (rank === 0) {
+      if (ri === 7) {
         var letra = document.createElement("span");
         letra.className = "coord coord-letra"; letra.textContent = "abcdefgh"[file];
         div.appendChild(letra);
@@ -203,7 +210,7 @@ function desenhar() {
       var p = pecas[sq];
       if (p) {
         var span = document.createElement("span");
-        span.textContent = GLIFOS[p.toLowerCase()];
+        span.textContent = (p === p.toUpperCase() ? GLIFOS_B : GLIFOS_P)[p.toLowerCase()];
         span.className = (p === p.toUpperCase()) ? "peca-branca" : "peca-preta";
         div.appendChild(span);
       }
@@ -221,14 +228,12 @@ function mostrarAvaliacao(cp) {
     quemEl.textContent = "Posição equilibrada";
     detalheEl.textContent = "A rede não vê vantagem clara pra nenhum lado (" +
       (cp > 0 ? "+" : "") + (cp / 100).toFixed(2).replace(".", ",") + " peão).";
-  } else if (cp > 0) {
-    quemEl.textContent = "Você está melhor";
-    detalheEl.textContent = "Vantagem de " + peoes + (peoes === "1,00" ? " peão" : " peões") +
-      " pras brancas, segundo a rede.";
   } else {
-    quemEl.textContent = "A IA está melhor";
+    var brancasMelhor = cp > 0;
+    var euMelhor = brancasMelhor === euBrancas;
+    quemEl.textContent = euMelhor ? "Você está melhor" : "A IA está melhor";
     detalheEl.textContent = "Vantagem de " + peoes + (peoes === "1,00" ? " peão" : " peões") +
-      " pras pretas, segundo a rede.";
+      (brancasMelhor ? " pras brancas" : " pras pretas") + ", segundo a rede.";
   }
   var pct = 50 + 50 * (2 / (1 + Math.exp(-cp / 300)) - 1);
   barraEl.style.width = Math.max(2, Math.min(98, pct)) + "%";
@@ -256,6 +261,7 @@ function clicar(ev) {
   if (selecionada >= 0 && destinos[sq]) {
     var uci = destinos[sq];
     selecionada = -1; destinos = {};
+    pilhaHistorico.push(historico.length);
     historico.push(uci); ultimoLance = uci;
     pensando = true;
     statusEl.textContent = "A IA está pensando…";
@@ -281,7 +287,7 @@ function clicar(ev) {
   var pecas = pecasDaFen(fen);
   var p = pecas[sq];
   selecionada = -1; destinos = {};
-  if (p && p === p.toUpperCase()) {
+  if (p && ((p === p.toUpperCase()) === euBrancas)) {
     var legais = lancesLegais().split(" ");
     for (var i = 0; i < legais.length; i++) {
       var u = legais[i];
@@ -296,13 +302,34 @@ function clicar(ev) {
   desenhar();
 }
 
-function comecar() {
-  fen = novoJogo();
+function comecar(brancas) {
+  euBrancas = brancas !== false;
   selecionada = -1; destinos = {}; ultimoLance = "";
-  pensando = false; fimDeJogo = false; historico = [];
-  mostrarAvaliacao(avaliar());
-  statusEl.textContent = "Sua vez, de brancas.";
-  desenhar(); atualizarLances();
+  pensando = false; fimDeJogo = false; historico = []; pilhaHistorico = [];
+  document.getElementById("legenda-pretas").textContent =
+    "⬛ pretas (" + (euBrancas ? "IA" : "você") + ") melhor";
+  document.getElementById("legenda-brancas").textContent =
+    "brancas (" + (euBrancas ? "você" : "IA") + ") melhor ⬜";
+  if (euBrancas) {
+    fen = novoJogo();
+    mostrarAvaliacao(avaliar());
+    statusEl.textContent = "Sua vez, de brancas. Você começa.";
+    desenhar(); atualizarLances();
+  } else {
+    fen = novoJogo();
+    desenhar(); atualizarLances();
+    pensando = true;
+    statusEl.textContent = "Você joga de pretas. A IA começa…";
+    setTimeout(function () {
+      var partes = comecarComo(0).split("|");
+      fen = partes[2];
+      if (partes[0]) { historico.push(partes[0]); ultimoLance = partes[0]; }
+      mostrarAvaliacao(parseInt(partes[1], 10));
+      pensando = false;
+      statusEl.textContent = "Sua vez, de pretas. A IA jogou " + partes[0] + ".";
+      desenhar(); atualizarLances();
+    }, 30);
+  }
 }
 
 function desfazerLance() {
@@ -310,18 +337,18 @@ function desfazerLance() {
   var partes = desfazer().split("|");
   if (partes[0] !== "ok") return;
   fen = partes[2];
-  // remove o par (seu lance + resposta da IA); se o jogo acabou no seu
-  // lance, remove so ele
-  historico.pop();
-  if (historico.length % 2 === 1) historico.pop();
+  var antes = pilhaHistorico.length ? pilhaHistorico.pop() : 0;
+  historico.length = antes;
   ultimoLance = historico.length ? historico[historico.length - 1] : "";
   selecionada = -1; destinos = {}; fimDeJogo = false;
   mostrarAvaliacao(parseInt(partes[1], 10));
-  statusEl.textContent = "Lance desfeito. Sua vez, de brancas.";
+  statusEl.textContent = "Lance desfeito. Sua vez, de " + (euBrancas ? "brancas" : "pretas") + ".";
   desenhar(); atualizarLances();
 }
 
-document.getElementById("novo").addEventListener("click", comecar);
+document.getElementById("novo").addEventListener("click", function () { comecar(true); });
+document.getElementById("novo-pretas").addEventListener("click", function () { comecar(false); });
+document.getElementById("novo-sorteio").addEventListener("click", function () { comecar(Math.random() < 0.5); });
 desfazerEl.addEventListener("click", desfazerLance);
 
 var resultado = iniciar(PESOS_BASE64);
