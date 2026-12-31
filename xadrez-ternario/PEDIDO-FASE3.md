@@ -118,7 +118,7 @@ tamanho e ganha força de partida contra o Stockfish limitado?
   (engine.nim, /usr/games/stockfish, lê bestmove; a nota exibida lá é
   texto fixo, então o rotulador adiciona a leitura real de info score
   cp) e traz a casca Lichess em bot.nim para partidas reais futuras,
-  sem usar o núcleo Odin nem o chess.mbvmdb ausente do repo;
+  sem usar o chess.mbvmdb ausente do repo;
   kbelludoo/poe2-stockfish-ai traz o padrão julgadora treinada por
   professor com holdout e a experiência da julgadora ternária que
   nasceu ternária, que alimenta o método de C3.
@@ -128,3 +128,4 @@ tamanho e ganha força de partida contra o Stockfish limitado?
 - Rodar depois da fase 2 fechar, para não disputar CPU com as
   partidas dela e para reaproveitar motor e corredor prontos.
 - Sem GPU, sem rede além do apt se precisar, sem credencial.
+
