@@ -1,0 +1,70 @@
+== checagens ==
+perft posicao inicial: d1=20 (20) d2=400 (400) d3=8902 (8902)
+professora na posicao inicial: 0. cp (0)
+empacotar/desempacotar ternario 5/byte: OK (1000 pesos)
+fastTanh erro maximo em [-6,6]: 0.0006
+
+== dados (semente fixa 20261230) ==
+treino: 60000 posicoes de 2018 partidas; teste: 10000 posicoes de 337 partidas (outras)
+media |nota professora| no treino: 527. cp; pecas por posicao: 23.9
+modo: teste; treina em 60000 posicoes, mede em 10000
+config: epocas=60 lote=128 lrA=0.004 lrEscalas=0.002 votoK=4.5 limiarVotos=35 s1Init=0.08 s2Init=0.2 huber=0.4
+
+== A float32 768->128->1 ==
+  epoca 5: MAE treino(4k) 42.3 cp
+  epoca 10: MAE treino(4k) 30.5 cp
+  epoca 15: MAE treino(4k) 25.6 cp
+  epoca 20: MAE treino(4k) 21.4 cp
+  epoca 25: MAE treino(4k) 21.2 cp
+  epoca 30: MAE treino(4k) 18.2 cp
+  epoca 35: MAE treino(4k) 13.9 cp
+  epoca 40: MAE treino(4k) 11.7 cp
+  epoca 45: MAE treino(4k) 9.8 cp
+  epoca 50: MAE treino(4k) 9.4 cp
+  epoca 55: MAE treino(4k) 8.0 cp
+  epoca 60: MAE treino(4k) 7.6 cp
+  teste: MAE 35.6 cp, sinal 99.5% (n=9626), treino 33.6s
+== B = A convertida pra ternario (sem retreinar) ==
+  teste: MAE 295.0 cp, sinal 89.8% (n=9626)
+== C ternaria 128 (de nascenca, votos int8) ==
+  epoca 5: MAE treino(4k) 129.4 cp, s1 medio 0.073, s2 medio 0.207, zeros t1 24.%
+  epoca 10: MAE treino(4k) 132.0 cp, s1 medio 0.074, s2 medio 0.178, zeros t1 24.%
+  epoca 15: MAE treino(4k) 102.1 cp, s1 medio 0.072, s2 medio 0.157, zeros t1 25.%
+  epoca 20: MAE treino(4k) 112.4 cp, s1 medio 0.075, s2 medio 0.145, zeros t1 25.%
+  epoca 25: MAE treino(4k) 84.3 cp, s1 medio 0.077, s2 medio 0.142, zeros t1 25.%
+  epoca 30: MAE treino(4k) 66.2 cp, s1 medio 0.079, s2 medio 0.138, zeros t1 25.%
+  epoca 35: MAE treino(4k) 59.0 cp, s1 medio 0.080, s2 medio 0.140, zeros t1 25.%
+  epoca 40: MAE treino(4k) 45.6 cp, s1 medio 0.083, s2 medio 0.143, zeros t1 25.%
+  epoca 45: MAE treino(4k) 46.2 cp, s1 medio 0.082, s2 medio 0.144, zeros t1 25.%
+  epoca 50: MAE treino(4k) 61.7 cp, s1 medio 0.083, s2 medio 0.147, zeros t1 25.%
+  epoca 55: MAE treino(4k) 41.8 cp, s1 medio 0.083, s2 medio 0.150, zeros t1 25.%
+  epoca 60: MAE treino(4k) 52.1 cp, s1 medio 0.081, s2 medio 0.149, zeros t1 25.%
+  teste: MAE 60.2 cp, sinal 97.5% (n=9626), treino 15.4s
+== D ternaria 512 (de nascenca, votos int8) ==
+  epoca 5: MAE treino(4k) 98.9 cp, s1 medio 0.047, s2 medio 0.182, zeros t1 23.%
+  epoca 10: MAE treino(4k) 67.0 cp, s1 medio 0.048, s2 medio 0.142, zeros t1 23.%
+  epoca 15: MAE treino(4k) 65.8 cp, s1 medio 0.049, s2 medio 0.121, zeros t1 23.%
+  epoca 20: MAE treino(4k) 112.8 cp, s1 medio 0.053, s2 medio 0.111, zeros t1 24.%
+  epoca 25: MAE treino(4k) 53.7 cp, s1 medio 0.054, s2 medio 0.104, zeros t1 24.%
+  epoca 30: MAE treino(4k) 49.8 cp, s1 medio 0.055, s2 medio 0.101, zeros t1 24.%
+  epoca 35: MAE treino(4k) 48.5 cp, s1 medio 0.056, s2 medio 0.100, zeros t1 24.%
+  epoca 40: MAE treino(4k) 56.4 cp, s1 medio 0.058, s2 medio 0.103, zeros t1 24.%
+  epoca 45: MAE treino(4k) 47.0 cp, s1 medio 0.059, s2 medio 0.105, zeros t1 24.%
+  epoca 50: MAE treino(4k) 53.4 cp, s1 medio 0.061, s2 medio 0.109, zeros t1 24.%
+  epoca 55: MAE treino(4k) 50.9 cp, s1 medio 0.061, s2 medio 0.111, zeros t1 24.%
+  epoca 60: MAE treino(4k) 44.2 cp, s1 medio 0.061, s2 medio 0.111, zeros t1 24.%
+  teste: MAE 58.6 cp, sinal 98.1% (n=9626), treino 54.0s
+
+== tabela final (teste) ==
+| variante | MAE (cp) | acerto de sinal | arquivo pesos (bytes) | avaliacoes/s | estado treino (B/peso) |
+|---|---|---|---|---|---|
+| A float 128 | 35.6 | 99.5% | 394256 | 517978 | 12.02 |
+| B convertida | 295.0 | 89.8% | 20223 | 535736 | 0 (derivado de A) |
+| C ternaria 128 | 60.2 | 97.5% | 21239 | 506983 | 1.25 |
+| D ternaria 512 | 58.6 | 98.1% | 84907 | 127469 | 1.25 |
+
+criterio previo (PEDIDO.md):
+  C interessa se MAE <= 44.5 cp (A+25%): C=60.2 -> NAO PASSA
+  C sinal ate 3 pp pior que A (99.5%): C=97.5% -> PASSA
+  C arquivo >=10x menor que A: 394256 -> 21239 (18.6x) -> PASSA
+  D empatar/ganhar de A em MAE (resultado forte): D=58.6 vs A=35.6 -> NAO PASSA

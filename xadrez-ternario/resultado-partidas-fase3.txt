@@ -1,0 +1,3 @@
+| nossa-C3 x Stockfish1320 | 14V 4E 22D | 16.0/40 (40.0%) | Elo -69 (intervalo aprox. -185 a +30) |
+| nossa-C2 x Stockfish1320 | 19V 7E 14D | 22.5/40 (56.2%) | Elo +43 (intervalo aprox. -54 a +149) |
+| nossa-D2 x Stockfish1320 | 18V 9E 13D | 22.5/40 (56.2%) | Elo +43 (intervalo aprox. -51 a +145) |

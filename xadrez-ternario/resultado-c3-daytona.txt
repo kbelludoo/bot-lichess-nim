@@ -1,0 +1,6 @@
+== fase 3: treino ternario (professor NNUE pura, eval; float cortada por ordem do usuario) ==
+
+| variante | MAE teste (cp) | sinal | arquivo (bytes) | aval/s | treino (s) | melhor epoca (val) |
+|---|---|---|---|---|---|---|
+| C3-daytona | 173.8 | 85.9% (n=28837) | 21239 | 450343. | 181. | 20 (172.3 cp) |
+variante complementar Daytona: mesma config da C3 local, semente 20261231; professor NNUE pura, dataset 330k

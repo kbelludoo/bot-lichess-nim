@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[12] Pirc nossa de brancas: 0-1 (xeque-mate, 44 meios) | 0V 0E 1D
+[12] Pirc nossa de pretas: 1-0 (xeque-mate, 55 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=11..11 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=49 nossaTempoS=49.06 nossaMsPorLance=1001.2 nossaProfMedia=10.22 nossaProfMediana=9 nossaNosPorLance=964440 nossaNosPorSegundo=963283 sfLances=50 sfTempoS=44.22 sfMsPorLance=884.5 sfProfMedia=53.42 sfProfMediana=22 sfNosPorLance=860266 sfNosPorSegundo=972654 paredeS=93.3 ilegais=0
+exit=0

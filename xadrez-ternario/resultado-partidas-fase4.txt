@@ -1,0 +1,3 @@
+| nossa-C4v x Stockfish1320 | 25V 5E 10D | 27.5/40 (68.8%) | Elo +133 (intervalo aprox. +38 a +264) |
+| nossa-C4v x Stockfish1600 (escada) | 10V 9E 21D | 14.5/40 (36.2%) | Elo -96 (intervalo aprox. -207 a -6) |
+| nossa-C4v x nossa-C2 (sparring) | 25V 4E 11D | 27.0/40 (67.5%) |

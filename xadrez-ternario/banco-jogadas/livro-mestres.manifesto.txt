@@ -1,0 +1,10 @@
+livro dos mestres (offline)
+fonte: explorador de aberturas do Lichess, base de mestres, API publica sem token, ~1 pedido/s, cache em livro-cache/
+profundidade maxima: 20 meios-lances
+amostra minima: 50 partidas para guardar, 100 para aprofundar, ate 10 continuacoes por posicao, fila por maior amostra
+posicoes: 1794
+lances: 6462
+arquivo: livro-mestres.mbvmdb (206793 bytes)
+cobertura 20 aberturas de prova: 14/20
+pedidos reais: 1
+uso: so offline construindo o livro; motor consulta o arquivo local, nenhuma consulta ao vivo em partida

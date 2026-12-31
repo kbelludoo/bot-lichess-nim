@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[13] Eslava nossa de brancas: 0-1 (xeque-mate, 118 meios) | 0V 0E 1D
+[13] Eslava nossa de pretas: 1-0 (xeque-mate, 65 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=12..12 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=91 nossaTempoS=91.06 nossaMsPorLance=1000.6 nossaProfMedia=10.88 nossaProfMediana=11 nossaNosPorLance=1386507 nossaNosPorSegundo=1385628 sfLances=92 sfTempoS=86.28 sfMsPorLance=937.8 sfProfMedia=43.58 sfProfMediana=23 sfNosPorLance=1481215 sfNosPorSegundo=1579470 paredeS=177.4 ilegais=0
+exit=0

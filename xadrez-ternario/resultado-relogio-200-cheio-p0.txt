@@ -1,0 +1,13 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[1] inicial nossa de brancas: 0-1 (xeque-mate, 48 meios) | 0V 0E 1D
+[1] inicial nossa de pretas: 1-0 (xeque-mate, 131 meios) | 0V 0E 2D
+[2] Ruy Lopez nossa de brancas: 0-1 (xeque-mate, 86 meios) | 0V 0E 3D
+[2] Ruy Lopez nossa de pretas: 1-0 (xeque-mate, 85 meios) | 0V 0E 4D
+[3] Siciliana Najdorf nossa de brancas: 0-1 (xeque-mate, 82 meios) | 0V 0E 5D
+[3] Siciliana Najdorf nossa de pretas: 1-0 (xeque-mate, 125 meios) | 0V 0E 6D
+[4] Francesa nossa de brancas: 0-1 (xeque-mate, 94 meios) | 0V 0E 7D
+[4] Francesa nossa de pretas: 1-0 (xeque-mate, 43 meios) | 0V 0E 8D
+[5] Caro-Kann nossa de brancas: 0-1 (xeque-mate, 68 meios) | 0V 0E 9D
+[5] Caro-Kann nossa de pretas: 1-0 (xeque-mate, 63 meios) | 0V 0E 10D
+RESUMO movetimeMs=200 sfElo=0 aberturas=0..4 jogos=10 V=0 E=0 D=10 pct=0.0 nossaLances=410 nossaTempoS=82.43 nossaMsPorLance=201.0 nossaProfMedia=8.75 nossaProfMediana=8 nossaNosPorLance=225045 nossaNosPorSegundo=1119373 sfLances=415 sfTempoS=77.79 sfMsPorLance=187.4 sfProfMedia=39.67 sfProfMediana=18 sfNosPorLance=239141 sfNosPorSegundo=1275778 paredeS=160.3 ilegais=0
+exit=0

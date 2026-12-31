@@ -1,0 +1,13 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[16] Holandesa nossa de brancas: 0-1 (xeque-mate, 100 meios) | 0V 0E 1D
+[16] Holandesa nossa de pretas: 1-0 (xeque-mate, 89 meios) | 0V 0E 2D
+[17] Benoni nossa de brancas: 0-1 (xeque-mate, 44 meios) | 0V 0E 3D
+[17] Benoni nossa de pretas: 1-0 (xeque-mate, 73 meios) | 0V 0E 4D
+[18] Gambito do Rei aceito nossa de brancas: 0-1 (xeque-mate, 66 meios) | 0V 0E 5D
+[18] Gambito do Rei aceito nossa de pretas: 1-0 (xeque-mate, 55 meios) | 0V 0E 6D
+[19] Catala nossa de brancas: 0-1 (xeque-mate, 64 meios) | 0V 0E 7D
+[19] Catala nossa de pretas: 1-0 (xeque-mate, 91 meios) | 0V 0E 8D
+[20] Grunfeld nossa de brancas: 0-1 (xeque-mate, 88 meios) | 0V 0E 9D
+[20] Grunfeld nossa de pretas: 1-0 (xeque-mate, 71 meios) | 0V 0E 10D
+RESUMO movetimeMs=200 sfElo=0 aberturas=15..19 jogos=10 V=0 E=0 D=10 pct=0.0 nossaLances=368 nossaTempoS=73.78 nossaMsPorLance=200.5 nossaProfMedia=8.48 nossaProfMediana=8 nossaNosPorLance=212176 nossaNosPorSegundo=1058329 sfLances=373 sfTempoS=69.51 sfMsPorLance=186.3 sfProfMedia=40.76 sfProfMediana=18 sfNosPorLance=206069 sfNosPorSegundo=1105836 paredeS=143.4 ilegais=0
+exit=0

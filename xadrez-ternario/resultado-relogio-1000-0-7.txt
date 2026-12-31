@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[8] Inglesa nossa de brancas: 0-1 (xeque-mate, 118 meios) | 0V 0E 1D
+[8] Inglesa nossa de pretas: 1-0 (xeque-mate, 53 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=7..7 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=85 nossaTempoS=85.09 nossaMsPorLance=1001.0 nossaProfMedia=11.13 nossaProfMediana=11 nossaNosPorLance=1216680 nossaNosPorSegundo=1215416 sfLances=86 sfTempoS=79.24 sfMsPorLance=921.4 sfProfMedia=50.12 sfProfMediana=23 sfNosPorLance=1370904 sfNosPorSegundo=1487814 paredeS=164.4 ilegais=0
+exit=0

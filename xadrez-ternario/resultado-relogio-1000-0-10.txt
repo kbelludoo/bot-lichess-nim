@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[11] Escandinava nossa de brancas: 0-1 (xeque-mate, 56 meios) | 0V 0E 1D
+[11] Escandinava nossa de pretas: 1-0 (xeque-mate, 43 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=10..10 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=49 nossaTempoS=49.04 nossaMsPorLance=1000.7 nossaProfMedia=10.51 nossaProfMediana=10 nossaNosPorLance=1300688 nossaNosPorSegundo=1299737 sfLances=50 sfTempoS=43.85 sfMsPorLance=877.0 sfProfMedia=60.84 sfProfMediana=22 sfNosPorLance=1264909 sfNosPorSegundo=1442286 paredeS=92.9 ilegais=0
+exit=0

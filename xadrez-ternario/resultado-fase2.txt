@@ -1,0 +1,211 @@
+== fase 2: partidas contra Stockfish limitado ==
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+
+== piloto de velocidade (antes das partidas, so velocidade) ==
+  juiza A em rnbqkbnr/pppp...: 20000 nos, profundidade 6, lance b1c3
+  juiza A em r3k2r/p1ppqpb...: 20000 nos, profundidade 2, lance e2a6
+  juiza A: 0.256 s/lance a 20000 nos
+  juiza C em rnbqkbnr/pppp...: 20000 nos, profundidade 5, lance g1f3
+  juiza C em r3k2r/p1ppqpb...: 20000 nos, profundidade 3, lance e2a6
+  juiza C: 0.092 s/lance a 20000 nos
+  juiza D em rnbqkbnr/pppp...: 20000 nos, profundidade 6, lance d2d4
+  juiza D em r3k2r/p1ppqpb...: 20000 nos, profundidade 2, lance e2a6
+  juiza D: 0.355 s/lance a 20000 nos
+  Stockfish1320: 0.181 s/lance a 20000 nos
+  estimativa com 20000 nos/lance: 65.7 min para os 3 confrontos
+  estimativa com 12000 nos/lance: 39.4 min para os 3 confrontos
+  estimativa com 8000 nos/lance: 26.3 min para os 3 confrontos
+  estimativa com 5000 nos/lance: 16.4 min para os 3 confrontos
+  limite escolhido: 5000 nos/lance (maior da escada com estimativa ate ~20 min; ajuste so por velocidade)
+
+== confronto: nossa-C x nossa-A (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-C de brancas: 0-1 (xeque-mate, 98 meios-lances) | placar 0V 0E 1D (0.0%)
+  [2/40] inicial, nossa-C de pretas: 0-1 (xeque-mate, 146 meios-lances) | placar 1V 0E 1D (50.0%)
+  [3/40] Ruy Lopez, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 1V 1E 1D (50.0%)
+  [4/40] Ruy Lopez, nossa-C de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 1V 2E 1D (50.0%)
+  [5/40] Siciliana Najdorf, nossa-C de brancas: 1-0 (xeque-mate, 83 meios-lances) | placar 2V 2E 1D (60.0%)
+  [6/40] Siciliana Najdorf, nossa-C de pretas: 0-1 (xeque-mate, 152 meios-lances) | placar 3V 2E 1D (66.7%)
+  [7/40] Francesa, nossa-C de brancas: 1-0 (xeque-mate, 139 meios-lances) | placar 4V 2E 1D (71.4%)
+  [8/40] Francesa, nossa-C de pretas: 1-0 (xeque-mate, 107 meios-lances) | placar 4V 2E 2D (62.5%)
+  [9/40] Caro-Kann, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 4V 3E 2D (61.1%)
+  [10/40] Caro-Kann, nossa-C de pretas: 1-0 (xeque-mate, 103 meios-lances) | placar 4V 3E 3D (55.0%)
+  [11/40] Gambito da Dama recusado, nossa-C de brancas: 1-0 (xeque-mate, 107 meios-lances) | placar 5V 3E 3D (59.1%)
+  [12/40] Gambito da Dama recusado, nossa-C de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 5V 4E 3D (58.3%)
+  [13/40] India do Rei, nossa-C de brancas: 0-1 (xeque-mate, 88 meios-lances) | placar 5V 4E 4D (53.8%)
+  [14/40] India do Rei, nossa-C de pretas: 0-1 (xeque-mate, 124 meios-lances) | placar 6V 4E 4D (57.1%)
+  [15/40] Inglesa, nossa-C de brancas: 1-0 (xeque-mate, 69 meios-lances) | placar 7V 4E 4D (60.0%)
+  [16/40] Inglesa, nossa-C de pretas: 0-1 (xeque-mate, 128 meios-lances) | placar 8V 4E 4D (62.5%)
+  [17/40] Londres, nossa-C de brancas: 1-0 (xeque-mate, 119 meios-lances) | placar 9V 4E 4D (64.7%)
+  [18/40] Londres, nossa-C de pretas: 1-0 (xeque-mate, 121 meios-lances) | placar 9V 4E 5D (61.1%)
+  [19/40] Italiana, nossa-C de brancas: 1-0 (xeque-mate, 45 meios-lances) | placar 10V 4E 5D (63.2%)
+  [20/40] Italiana, nossa-C de pretas: 1-0 (xeque-mate, 77 meios-lances) | placar 10V 4E 6D (60.0%)
+  [21/40] Escandinava, nossa-C de brancas: 1-0 (xeque-mate, 181 meios-lances) | placar 11V 4E 6D (61.9%)
+  [22/40] Escandinava, nossa-C de pretas: 0-1 (xeque-mate, 74 meios-lances) | placar 12V 4E 6D (63.6%)
+  [23/40] Pirc, nossa-C de brancas: 1-0 (xeque-mate, 191 meios-lances) | placar 13V 4E 6D (65.2%)
+  [24/40] Pirc, nossa-C de pretas: 1-0 (xeque-mate, 125 meios-lances) | placar 13V 4E 7D (62.5%)
+  [25/40] Eslava, nossa-C de brancas: 0-1 (xeque-mate, 148 meios-lances) | placar 13V 4E 8D (60.0%)
+  [26/40] Eslava, nossa-C de pretas: 1-0 (xeque-mate, 53 meios-lances) | placar 13V 4E 9D (57.7%)
+  [27/40] Nimzo-India, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 13V 5E 9D (57.4%)
+  [28/40] Nimzo-India, nossa-C de pretas: 1-0 (xeque-mate, 169 meios-lances) | placar 13V 5E 10D (55.4%)
+  [29/40] Petroff, nossa-C de brancas: 0-1 (xeque-mate, 68 meios-lances) | placar 13V 5E 11D (53.4%)
+  [30/40] Petroff, nossa-C de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 13V 6E 11D (53.3%)
+  [31/40] Holandesa, nossa-C de brancas: 0-1 (xeque-mate, 90 meios-lances) | placar 13V 6E 12D (51.6%)
+  [32/40] Holandesa, nossa-C de pretas: 1-0 (xeque-mate, 171 meios-lances) | placar 13V 6E 13D (50.0%)
+  [33/40] Benoni, nossa-C de brancas: 1-0 (xeque-mate, 105 meios-lances) | placar 14V 6E 13D (51.5%)
+  [34/40] Benoni, nossa-C de pretas: 0-1 (xeque-mate, 168 meios-lances) | placar 15V 6E 13D (52.9%)
+  [35/40] Gambito do Rei aceito, nossa-C de brancas: 0-1 (xeque-mate, 132 meios-lances) | placar 15V 6E 14D (51.4%)
+  [36/40] Gambito do Rei aceito, nossa-C de pretas: 1-0 (xeque-mate, 43 meios-lances) | placar 15V 6E 15D (50.0%)
+  [37/40] Catala, nossa-C de brancas: 0-1 (xeque-mate, 62 meios-lances) | placar 15V 6E 16D (48.6%)
+  [38/40] Catala, nossa-C de pretas: 0-1 (xeque-mate, 124 meios-lances) | placar 16V 6E 16D (50.0%)
+  [39/40] Grunfeld, nossa-C de brancas: 0-1 (xeque-mate, 184 meios-lances) | placar 16V 6E 17D (48.7%)
+  [40/40] Grunfeld, nossa-C de pretas: 0-1 (xeque-mate, 162 meios-lances) | placar 17V 6E 17D (50.0%)
+
+== confronto: nossa-C x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-C de brancas: 1-0 (xeque-mate, 83 meios-lances) | placar 1V 0E 0D (100.0%)
+  [2/40] inicial, nossa-C de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 1V 1E 0D (75.0%)
+  [3/40] Ruy Lopez, nossa-C de brancas: 1-0 (xeque-mate, 69 meios-lances) | placar 2V 1E 0D (83.3%)
+  [4/40] Ruy Lopez, nossa-C de pretas: 1-0 (xeque-mate, 57 meios-lances) | placar 2V 1E 1D (62.5%)
+  [5/40] Siciliana Najdorf, nossa-C de brancas: 1-0 (xeque-mate, 175 meios-lances) | placar 3V 1E 1D (70.0%)
+  [6/40] Siciliana Najdorf, nossa-C de pretas: 0-1 (xeque-mate, 76 meios-lances) | placar 4V 1E 1D (75.0%)
+  [7/40] Francesa, nossa-C de brancas: 1-0 (xeque-mate, 73 meios-lances) | placar 5V 1E 1D (78.6%)
+  [8/40] Francesa, nossa-C de pretas: 0-1 (xeque-mate, 70 meios-lances) | placar 6V 1E 1D (81.2%)
+  [9/40] Caro-Kann, nossa-C de brancas: 1-0 (xeque-mate, 95 meios-lances) | placar 7V 1E 1D (83.3%)
+  [10/40] Caro-Kann, nossa-C de pretas: 0-1 (xeque-mate, 74 meios-lances) | placar 8V 1E 1D (85.0%)
+  [11/40] Gambito da Dama recusado, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 8V 2E 1D (81.8%)
+  [12/40] Gambito da Dama recusado, nossa-C de pretas: 0-1 (xeque-mate, 78 meios-lances) | placar 9V 2E 1D (83.3%)
+  [13/40] India do Rei, nossa-C de brancas: 1-0 (xeque-mate, 63 meios-lances) | placar 10V 2E 1D (84.6%)
+  [14/40] India do Rei, nossa-C de pretas: 1-0 (xeque-mate, 127 meios-lances) | placar 10V 2E 2D (78.6%)
+  [15/40] Inglesa, nossa-C de brancas: 0-1 (xeque-mate, 112 meios-lances) | placar 10V 2E 3D (73.3%)
+  [16/40] Inglesa, nossa-C de pretas: 1-0 (xeque-mate, 61 meios-lances) | placar 10V 2E 4D (68.8%)
+  [17/40] Londres, nossa-C de brancas: 1-0 (xeque-mate, 27 meios-lances) | placar 11V 2E 4D (70.6%)
+  [18/40] Londres, nossa-C de pretas: 0-1 (xeque-mate, 98 meios-lances) | placar 12V 2E 4D (72.2%)
+  [19/40] Italiana, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 12V 3E 4D (71.1%)
+  [20/40] Italiana, nossa-C de pretas: 1-0 (xeque-mate, 57 meios-lances) | placar 12V 3E 5D (67.5%)
+  [21/40] Escandinava, nossa-C de brancas: 1-0 (xeque-mate, 67 meios-lances) | placar 13V 3E 5D (69.0%)
+  [22/40] Escandinava, nossa-C de pretas: 0-1 (xeque-mate, 70 meios-lances) | placar 14V 3E 5D (70.5%)
+  [23/40] Pirc, nossa-C de brancas: 1-0 (xeque-mate, 109 meios-lances) | placar 15V 3E 5D (71.7%)
+  [24/40] Pirc, nossa-C de pretas: 0-1 (xeque-mate, 80 meios-lances) | placar 16V 3E 5D (72.9%)
+  [25/40] Eslava, nossa-C de brancas: 0-1 (xeque-mate, 194 meios-lances) | placar 16V 3E 6D (70.0%)
+  [26/40] Eslava, nossa-C de pretas: 1/2-1/2 (material insuficiente, 171 meios-lances) | placar 16V 4E 6D (69.2%)
+  [27/40] Nimzo-India, nossa-C de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 16V 5E 6D (68.5%)
+  [28/40] Nimzo-India, nossa-C de pretas: 0-1 (xeque-mate, 160 meios-lances) | placar 17V 5E 6D (69.6%)
+  [29/40] Petroff, nossa-C de brancas: 0-1 (xeque-mate, 76 meios-lances) | placar 17V 5E 7D (67.2%)
+  [30/40] Petroff, nossa-C de pretas: 1-0 (xeque-mate, 191 meios-lances) | placar 17V 5E 8D (65.0%)
+  [31/40] Holandesa, nossa-C de brancas: 0-1 (xeque-mate, 64 meios-lances) | placar 17V 5E 9D (62.9%)
+  [32/40] Holandesa, nossa-C de pretas: 1-0 (xeque-mate, 63 meios-lances) | placar 17V 5E 10D (60.9%)
+  [33/40] Benoni, nossa-C de brancas: 1-0 (xeque-mate, 91 meios-lances) | placar 18V 5E 10D (62.1%)
+  [34/40] Benoni, nossa-C de pretas: 0-1 (xeque-mate, 94 meios-lances) | placar 19V 5E 10D (63.2%)
+  [35/40] Gambito do Rei aceito, nossa-C de brancas: 0-1 (xeque-mate, 132 meios-lances) | placar 19V 5E 11D (61.4%)
+  [36/40] Gambito do Rei aceito, nossa-C de pretas: 1-0 (xeque-mate, 27 meios-lances) | placar 19V 5E 12D (59.7%)
+  [37/40] Catala, nossa-C de brancas: 1-0 (xeque-mate, 75 meios-lances) | placar 20V 5E 12D (60.8%)
+  [38/40] Catala, nossa-C de pretas: 0-1 (xeque-mate, 84 meios-lances) | placar 21V 5E 12D (61.8%)
+  [39/40] Grunfeld, nossa-C de brancas: 1/2-1/2 (tripla repeticao, 68 meios-lances) | placar 21V 6E 12D (61.5%)
+  [40/40] Grunfeld, nossa-C de pretas: 0-1 (xeque-mate, 66 meios-lances) | placar 22V 6E 12D (62.5%)
+
+== confronto: nossa-A x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-A de brancas: 1-0 (xeque-mate, 155 meios-lances) | placar 1V 0E 0D (100.0%)
+  [2/40] inicial, nossa-A de pretas: 0-1 (xeque-mate, 94 meios-lances) | placar 2V 0E 0D (100.0%)
+  [3/40] Ruy Lopez, nossa-A de brancas: 0-1 (xeque-mate, 66 meios-lances) | placar 2V 0E 1D (66.7%)
+  [4/40] Ruy Lopez, nossa-A de pretas: 1-0 (xeque-mate, 73 meios-lances) | placar 2V 0E 2D (50.0%)
+  [5/40] Siciliana Najdorf, nossa-A de brancas: 1-0 (xeque-mate, 119 meios-lances) | placar 3V 0E 2D (60.0%)
+  [6/40] Siciliana Najdorf, nossa-A de pretas: 0-1 (xeque-mate, 116 meios-lances) | placar 4V 0E 2D (66.7%)
+  [7/40] Francesa, nossa-A de brancas: 1-0 (xeque-mate, 95 meios-lances) | placar 5V 0E 2D (71.4%)
+  [8/40] Francesa, nossa-A de pretas: 0-1 (xeque-mate, 98 meios-lances) | placar 6V 0E 2D (75.0%)
+  [9/40] Caro-Kann, nossa-A de brancas: 1-0 (xeque-mate, 113 meios-lances) | placar 7V 0E 2D (77.8%)
+  [10/40] Caro-Kann, nossa-A de pretas: 0-1 (xeque-mate, 106 meios-lances) | placar 8V 0E 2D (80.0%)
+  [11/40] Gambito da Dama recusado, nossa-A de brancas: 1-0 (xeque-mate, 75 meios-lances) | placar 9V 0E 2D (81.8%)
+  [12/40] Gambito da Dama recusado, nossa-A de pretas: 0-1 (xeque-mate, 44 meios-lances) | placar 10V 0E 2D (83.3%)
+  [13/40] India do Rei, nossa-A de brancas: 1-0 (xeque-mate, 105 meios-lances) | placar 11V 0E 2D (84.6%)
+  [14/40] India do Rei, nossa-A de pretas: 0-1 (xeque-mate, 58 meios-lances) | placar 12V 0E 2D (85.7%)
+  [15/40] Inglesa, nossa-A de brancas: 1-0 (xeque-mate, 69 meios-lances) | placar 13V 0E 2D (86.7%)
+  [16/40] Inglesa, nossa-A de pretas: 0-1 (xeque-mate, 54 meios-lances) | placar 14V 0E 2D (87.5%)
+  [17/40] Londres, nossa-A de brancas: 0-1 (xeque-mate, 90 meios-lances) | placar 14V 0E 3D (82.4%)
+  [18/40] Londres, nossa-A de pretas: 0-1 (xeque-mate, 64 meios-lances) | placar 15V 0E 3D (83.3%)
+  [19/40] Italiana, nossa-A de brancas: 1-0 (xeque-mate, 99 meios-lances) | placar 16V 0E 3D (84.2%)
+  [20/40] Italiana, nossa-A de pretas: 0-1 (xeque-mate, 136 meios-lances) | placar 17V 0E 3D (85.0%)
+  [21/40] Escandinava, nossa-A de brancas: 1-0 (xeque-mate, 67 meios-lances) | placar 18V 0E 3D (85.7%)
+  [22/40] Escandinava, nossa-A de pretas: 0-1 (xeque-mate, 36 meios-lances) | placar 19V 0E 3D (86.4%)
+  [23/40] Pirc, nossa-A de brancas: 1-0 (xeque-mate, 91 meios-lances) | placar 20V 0E 3D (87.0%)
+  [24/40] Pirc, nossa-A de pretas: 0-1 (xeque-mate, 70 meios-lances) | placar 21V 0E 3D (87.5%)
+  [25/40] Eslava, nossa-A de brancas: 1-0 (xeque-mate, 129 meios-lances) | placar 22V 0E 3D (88.0%)
+  [26/40] Eslava, nossa-A de pretas: 1-0 (xeque-mate, 101 meios-lances) | placar 22V 0E 4D (84.6%)
+  [27/40] Nimzo-India, nossa-A de brancas: 1-0 (xeque-mate, 35 meios-lances) | placar 23V 0E 4D (85.2%)
+  [28/40] Nimzo-India, nossa-A de pretas: 1-0 (xeque-mate, 47 meios-lances) | placar 23V 0E 5D (82.1%)
+  [29/40] Petroff, nossa-A de brancas: 0-1 (xeque-mate, 76 meios-lances) | placar 23V 0E 6D (79.3%)
+  [30/40] Petroff, nossa-A de pretas: 0-1 (xeque-mate, 136 meios-lances) | placar 24V 0E 6D (80.0%)
+  [31/40] Holandesa, nossa-A de brancas: 1-0 (xeque-mate, 65 meios-lances) | placar 25V 0E 6D (80.6%)
+  [32/40] Holandesa, nossa-A de pretas: 1-0 (xeque-mate, 127 meios-lances) | placar 25V 0E 7D (78.1%)
+  [33/40] Benoni, nossa-A de brancas: 1-0 (xeque-mate, 67 meios-lances) | placar 26V 0E 7D (78.8%)
+  [34/40] Benoni, nossa-A de pretas: 0-1 (xeque-mate, 70 meios-lances) | placar 27V 0E 7D (79.4%)
+  [35/40] Gambito do Rei aceito, nossa-A de brancas: 1-0 (xeque-mate, 65 meios-lances) | placar 28V 0E 7D (80.0%)
+  [36/40] Gambito do Rei aceito, nossa-A de pretas: 0-1 (xeque-mate, 78 meios-lances) | placar 29V 0E 7D (80.6%)
+  [37/40] Catala, nossa-A de brancas: 1-0 (xeque-mate, 81 meios-lances) | placar 30V 0E 7D (81.1%)
+  [38/40] Catala, nossa-A de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 30V 1E 7D (80.3%)
+  [39/40] Grunfeld, nossa-A de brancas: 0-1 (xeque-mate, 54 meios-lances) | placar 30V 1E 8D (78.2%)
+  [40/40] Grunfeld, nossa-A de pretas: 0-1 (xeque-mate, 108 meios-lances) | placar 31V 1E 8D (78.8%)
+
+confrontos obrigatorios fecharam em 9.4 min (ate 15): D x Stockfish1320 entra como adicional
+
+== confronto: nossa-D x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-D de brancas: 0-1 (xeque-mate, 68 meios-lances) | placar 0V 0E 1D (0.0%)
+  [2/40] inicial, nossa-D de pretas: 0-1 (xeque-mate, 64 meios-lances) | placar 1V 0E 1D (50.0%)
+  [3/40] Ruy Lopez, nossa-D de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 1V 1E 1D (50.0%)
+  [4/40] Ruy Lopez, nossa-D de pretas: 1-0 (xeque-mate, 95 meios-lances) | placar 1V 1E 2D (37.5%)
+  [5/40] Siciliana Najdorf, nossa-D de brancas: 1-0 (xeque-mate, 71 meios-lances) | placar 2V 1E 2D (50.0%)
+  [6/40] Siciliana Najdorf, nossa-D de pretas: 1-0 (xeque-mate, 59 meios-lances) | placar 2V 1E 3D (41.7%)
+  [7/40] Francesa, nossa-D de brancas: 0-1 (xeque-mate, 112 meios-lances) | placar 2V 1E 4D (35.7%)
+  [8/40] Francesa, nossa-D de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 2V 2E 4D (37.5%)
+  [9/40] Caro-Kann, nossa-D de brancas: 0-1 (xeque-mate, 76 meios-lances) | placar 2V 2E 5D (33.3%)
+  [10/40] Caro-Kann, nossa-D de pretas: 0-1 (xeque-mate, 124 meios-lances) | placar 3V 2E 5D (40.0%)
+  [11/40] Gambito da Dama recusado, nossa-D de brancas: 1-0 (xeque-mate, 77 meios-lances) | placar 4V 2E 5D (45.5%)
+  [12/40] Gambito da Dama recusado, nossa-D de pretas: 1-0 (xeque-mate, 53 meios-lances) | placar 4V 2E 6D (41.7%)
+  [13/40] India do Rei, nossa-D de brancas: 1-0 (xeque-mate, 111 meios-lances) | placar 5V 2E 6D (46.2%)
+  [14/40] India do Rei, nossa-D de pretas: 0-1 (xeque-mate, 88 meios-lances) | placar 6V 2E 6D (50.0%)
+  [15/40] Inglesa, nossa-D de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 6V 3E 6D (50.0%)
+  [16/40] Inglesa, nossa-D de pretas: 0-1 (xeque-mate, 128 meios-lances) | placar 7V 3E 6D (53.1%)
+  [17/40] Londres, nossa-D de brancas: 1-0 (xeque-mate, 99 meios-lances) | placar 8V 3E 6D (55.9%)
+  [18/40] Londres, nossa-D de pretas: 0-1 (xeque-mate, 54 meios-lances) | placar 9V 3E 6D (58.3%)
+  [19/40] Italiana, nossa-D de brancas: 1-0 (xeque-mate, 73 meios-lances) | placar 10V 3E 6D (60.5%)
+  [20/40] Italiana, nossa-D de pretas: 1-0 (xeque-mate, 43 meios-lances) | placar 10V 3E 7D (57.5%)
+  [21/40] Escandinava, nossa-D de brancas: 1-0 (xeque-mate, 41 meios-lances) | placar 11V 3E 7D (59.5%)
+  [22/40] Escandinava, nossa-D de pretas: 0-1 (xeque-mate, 112 meios-lances) | placar 12V 3E 7D (61.4%)
+  [23/40] Pirc, nossa-D de brancas: 1-0 (xeque-mate, 71 meios-lances) | placar 13V 3E 7D (63.0%)
+  [24/40] Pirc, nossa-D de pretas: 0-1 (xeque-mate, 70 meios-lances) | placar 14V 3E 7D (64.6%)
+  [25/40] Eslava, nossa-D de brancas: 1-0 (xeque-mate, 85 meios-lances) | placar 15V 3E 7D (66.0%)
+  [26/40] Eslava, nossa-D de pretas: 0-1 (xeque-mate, 66 meios-lances) | placar 16V 3E 7D (67.3%)
+  [27/40] Nimzo-India, nossa-D de brancas: 1-0 (xeque-mate, 47 meios-lances) | placar 17V 3E 7D (68.5%)
+  [28/40] Nimzo-India, nossa-D de pretas: 1-0 (xeque-mate, 77 meios-lances) | placar 17V 3E 8D (66.1%)
+  [29/40] Petroff, nossa-D de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 17V 4E 8D (65.5%)
+  [30/40] Petroff, nossa-D de pretas: 1-0 (xeque-mate, 27 meios-lances) | placar 17V 4E 9D (63.3%)
+  [31/40] Holandesa, nossa-D de brancas: 0-1 (xeque-mate, 44 meios-lances) | placar 17V 4E 10D (61.3%)
+  [32/40] Holandesa, nossa-D de pretas: 0-1 (xeque-mate, 102 meios-lances) | placar 18V 4E 10D (62.5%)
+  [33/40] Benoni, nossa-D de brancas: 1-0 (xeque-mate, 103 meios-lances) | placar 19V 4E 10D (63.6%)
+  [34/40] Benoni, nossa-D de pretas: 1-0 (xeque-mate, 45 meios-lances) | placar 19V 4E 11D (61.8%)
+  [35/40] Gambito do Rei aceito, nossa-D de brancas: 0-1 (xeque-mate, 144 meios-lances) | placar 19V 4E 12D (60.0%)
+  [36/40] Gambito do Rei aceito, nossa-D de pretas: 1-0 (xeque-mate, 63 meios-lances) | placar 19V 4E 13D (58.3%)
+  [37/40] Catala, nossa-D de brancas: 0-1 (xeque-mate, 42 meios-lances) | placar 19V 4E 14D (56.8%)
+  [38/40] Catala, nossa-D de pretas: 1-0 (xeque-mate, 141 meios-lances) | placar 19V 4E 15D (55.3%)
+  [39/40] Grunfeld, nossa-D de brancas: 0-1 (xeque-mate, 38 meios-lances) | placar 19V 4E 16D (53.8%)
+  [40/40] Grunfeld, nossa-D de pretas: 1-0 (xeque-mate, 51 meios-lances) | placar 19V 4E 17D (52.5%)
+
+== tabela final (placar do primeiro nome) ==
+| confronto | V/E/D | pontos | Elo estimado |
+|---|---|---|---|
+| nossa-C x nossa-A | 17V 6E 17D | 20.0/40 (50.0%) | Elo +0 (intervalo aprox. -102 a +102) |
+| nossa-C x Stockfish1320 | 22V 6E 12D | 25.0/40 (62.5%) | Elo +86 (intervalo aprox. -9 a +203) |
+| nossa-A x Stockfish1320 | 31V 1E 8D | 31.5/40 (78.8%) | Elo +220 (intervalo aprox. +118 a +406) |
+| nossa-D x Stockfish1320 | 19V 4E 17D | 21.0/40 (52.5%) | Elo +17 (intervalo aprox. -86 a +124) |
+
+tempo total das partidas: 13.0 min; registro partida a partida em partidas-fase2.txt
+lances ilegais: 0; travamentos: 0
+
+criterio previo: a busca compensa se C fizer pelo menos 40% contra A
+  C contra A: 50.0% -> PASSA (busca compensa nesta configuracao)
+regua externa contra Stockfish1320: C 62.5% | A 78.8%
+  sanidade OK: A pontuou pelo menos tanto quanto C
+adicional: D contra Stockfish1320: 52.5%

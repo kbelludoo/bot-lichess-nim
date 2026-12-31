@@ -1,0 +1,6 @@
+id: "custom.lichess"
+title: "Lichess"
+description: "Public Lichess API without token, for offline study only: finished games, opening explorer statistics, cloud evaluations already computed, public profile and rating. Never live assistance in a rated game, never play or challenge on the user's account."
+include_in_prompt: true
+require_auth: false
+aliases: ["lichess", "explorador de aberturas", "partidas do bot"]

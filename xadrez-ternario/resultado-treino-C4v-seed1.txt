@@ -1,0 +1,1 @@
+C4v seed+1: teste fase4 MAE 109.6 cp, sinal 85.3% (n=35094), 379903. aval/s, treino 51.s, melhor epoca 22 (val 107.3 cp)

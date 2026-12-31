@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[4] Francesa nossa de brancas: 0-1 (xeque-mate, 120 meios) | 0V 0E 1D
+[4] Francesa nossa de pretas: 1-0 (xeque-mate, 61 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=3..3 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=90 nossaTempoS=90.06 nossaMsPorLance=1000.7 nossaProfMedia=11.50 nossaProfMediana=12 nossaNosPorLance=1426750 nossaNosPorSegundo=1425763 sfLances=91 sfTempoS=84.13 sfMsPorLance=924.5 sfProfMedia=43.92 sfProfMediana=23 sfNosPorLance=1525870 sfNosPorSegundo=1650496 paredeS=174.2 ilegais=0
+exit=0

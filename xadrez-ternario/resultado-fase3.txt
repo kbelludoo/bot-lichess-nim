@@ -1,0 +1,534 @@
+== coleta auto-jogo: 3 workers x 112000 posicoes ==
+  coletar worker 2: 8188 posicoes, 200 partidas
+  coletar worker 0: 8298 posicoes, 200 partidas
+  coletar worker 1: 8184 posicoes, 200 partidas
+  coletar worker 2: 16471 posicoes, 400 partidas
+  coletar worker 0: 16535 posicoes, 400 partidas
+  coletar worker 1: 16401 posicoes, 400 partidas
+  coletar worker 0: 24827 posicoes, 600 partidas
+  coletar worker 2: 24790 posicoes, 600 partidas
+  coletar worker 0: 32897 posicoes, 800 partidas
+  coletar worker 1: 24671 posicoes, 600 partidas
+  coletar worker 2: 32926 posicoes, 800 partidas
+  coletar worker 0: 41066 posicoes, 1000 partidas
+  coletar worker 1: 32809 posicoes, 800 partidas
+  coletar worker 2: 41154 posicoes, 1000 partidas
+  coletar worker 0: 49218 posicoes, 1200 partidas
+  coletar worker 1: 41101 posicoes, 1000 partidas
+  coletar worker 2: 49594 posicoes, 1200 partidas
+  coletar worker 1: 49493 posicoes, 1200 partidas
+  coletar worker 0: 57540 posicoes, 1400 partidas
+  coletar worker 2: 57773 posicoes, 1400 partidas
+  coletar worker 0: 65610 posicoes, 1600 partidas
+  coletar worker 2: 65974 posicoes, 1600 partidas
+  coletar worker 1: 57442 posicoes, 1400 partidas
+  coletar worker 0: 73832 posicoes, 1800 partidas
+  coletar worker 2: 74337 posicoes, 1800 partidas
+  coletar worker 1: 65573 posicoes, 1600 partidas
+  coletar worker 2: 82327 posicoes, 2000 partidas
+  coletar worker 0: 81850 posicoes, 2000 partidas
+  coletar worker 1: 73743 posicoes, 1800 partidas
+  coletar worker 2: 90338 posicoes, 2200 partidas
+  coletar worker 0: 89813 posicoes, 2200 partidas
+  coletar worker 1: 81898 posicoes, 2000 partidas
+  coletar worker 2: 98547 posicoes, 2400 partidas
+  coletar worker 1: 89951 posicoes, 2200 partidas
+  coletar worker 0: 97977 posicoes, 2400 partidas
+  coletar worker 1: 98032 posicoes, 2400 partidas
+  coletar worker 2: 106867 posicoes, 2600 partidas
+  coletar worker 0: 106061 posicoes, 2600 partidas
+  coletar worker 2: fim 112001 posicoes, 2726 partidas
+  coletar worker 0: fim 112037 posicoes, 2747 partidas
+  coletar worker 1: 106275 posicoes, 2600 partidas
+  coletar worker 1: fim 112027 posicoes, 2739 partidas
+== coleta contra Stockfish 1320: 100 partidas ==
+  coleta-sf: 20/100 partidas, 843 posicoes
+  coleta-sf: 40/100 partidas, 1671 posicoes
+  coleta-sf: 60/100 partidas, 2504 posicoes
+  coleta-sf: 80/100 partidas, 3378 posicoes
+  coleta-sf: 100/100 partidas, 4232 posicoes
+  coleta-sf fim: 4232 posicoes de 100 partidas
+posicoes.txt: 340297 posicoes de 8273 partidas
+== piloto de rotulagem (1000 posicoes, so velocidade) ==
+  checagem 'inicial perto de zero': 50 cp (esperado -60..120)
+  checagem 'e4 e5 equilibrada': 50 cp (esperado -80..120)
+  checagem 'dama a mais das brancas, muito positiva': 1500 cp (esperado 600..1500)
+  profundidade 8: 80.8 pos/s (1 professor), estimativa 330k com 4: 17.0 min (soma notas 24696)
+  profundidade 10: 27.6 pos/s (1 professor), estimativa 330k com 4: 49.8 min (soma notas 20610)
+  profundidade 12: 11.1 pos/s (1 professor), estimativa 330k com 4: 123.7 min (soma notas 23545)
+profundidade escolhida pelo piloto: 8 (regra: maior com estimativa ate 45 min com 4 professores)
+== rotulagem oficial: profundidade 8, 4 professores ==
+  rotular worker 0: 5000 posicoes
+  rotular worker 2: 5000 posicoes
+  rotular worker 3: 5000 posicoes
+  rotular worker 1: 5000 posicoes
+  rotular worker 0: 10000 posicoes
+  rotular worker 2: 10000 posicoes
+  rotular worker 3: 10000 posicoes
+  rotular worker 1: 10000 posicoes
+  rotular worker 0: 15000 posicoes
+  rotular worker 2: 15000 posicoes
+  rotular worker 1: 15000 posicoes
+  rotular worker 3: 15000 posicoes
+  rotular worker 0: 20000 posicoes
+  rotular worker 2: 20000 posicoes
+  rotular worker 1: 20000 posicoes
+  rotular worker 3: 20000 posicoes
+  rotular worker 0: 25000 posicoes
+  rotular worker 2: 25000 posicoes
+  rotular worker 3: 25000 posicoes
+  rotular worker 1: 25000 posicoes
+  rotular worker 0: 30000 posicoes
+  rotular worker 2: 30000 posicoes
+  rotular worker 3: 30000 posicoes
+  rotular worker 1: 30000 posicoes
+  rotular worker 0: 35000 posicoes
+  rotular worker 2: 35000 posicoes
+  rotular worker 3: 35000 posicoes
+  rotular worker 1: 35000 posicoes
+  rotular worker 0: 40000 posicoes
+  rotular worker 2: 40000 posicoes
+  rotular worker 3: 40000 posicoes
+  rotular worker 1: 40000 posicoes
+  rotular worker 0: 45000 posicoes
+  rotular worker 2: 45000 posicoes
+  rotular worker 3: 45000 posicoes
+  rotular worker 1: 45000 posicoes
+  rotular worker 0: 50000 posicoes
+  rotular worker 2: 50000 posicoes
+  rotular worker 3: 50000 posicoes
+  rotular worker 1: 50000 posicoes
+  rotular worker 0: 55000 posicoes
+  rotular worker 2: 55000 posicoes
+  rotular worker 3: 55000 posicoes
+  rotular worker 1: 55000 posicoes
+  rotular worker 0: 60000 posicoes
+  rotular worker 2: 60000 posicoes
+  rotular worker 3: 60000 posicoes
+  rotular worker 1: 60000 posicoes
+  rotular worker 0: 65000 posicoes
+  rotular worker 2: 65000 posicoes
+  rotular worker 1: 65000 posicoes
+  rotular worker 3: 65000 posicoes
+  rotular worker 0: 70000 posicoes
+  rotular worker 2: 70000 posicoes
+  rotular worker 1: 70000 posicoes
+  rotular worker 3: 70000 posicoes
+  rotular worker 0: 75000 posicoes
+  rotular worker 2: 75000 posicoes
+  rotular worker 1: 75000 posicoes
+  rotular worker 3: 75000 posicoes
+  rotular worker 0: 80000 posicoes
+  rotular worker 2: 80000 posicoes
+  rotular worker 1: 80000 posicoes
+  rotular worker 3: 80000 posicoes
+  rotular worker 0: 85000 posicoes
+  rotular worker 0: fim 85075 posicoes
+  rotular worker 2: 85000 posicoes
+  rotular worker 2: fim 85074 posicoes
+  rotular worker 1: 85000 posicoes
+  rotular worker 1: fim 85074 posicoes
+  rotular worker 3: 85000 posicoes
+  rotular worker 3: fim 85074 posicoes
+split por partida: treino 300000 pos de 7290 partidas; teste 30000 pos de 726 partidas
+conferencia de vazamento por partida: OK (100% das posicoes)
+dataset fase 3 (destilacao Stockfish 16, UCI)
+profundidade do professor: 8
+semente: 20261230
+origem: auto-jogo nosso (juizas A/C/D, 400 nos, 10% aleatorio) das 20
+  aberturas da fase 2 com variacao inicial + partidas contra
+  Stockfish Elo 1320 (1000 nos); teto 44 posicoes/partida
+treino: 300000 posicoes de 7290 partidas
+teste: 30000 posicoes de 726 partidas (outras)
+nota media absoluta do professor: 488. cp (corte +-1500)
+formato dataset-fase3.bin: magic XDT3, profundidade/treino/teste
+  int32, depois por posicao: partida int32, split int8 (0/1),
+  rotulo int16 cp brancas, nfeat uint8, feats int16[n]
+
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+dataset: 330000 posicoes, professor profundidade 8
+ajuste 269687, validacao 30313 (dentro do treino, por partida), teste 30000
+config: epocas=40 lote=128 lrA=0.004 lrEscalas=0.002 votoK=4.5 limiarVotos=35 huber=0.4 (fase 1; epocas 40 com 5x dados, checkpoint pela validacao)
+== A2 float 768->128->1 ==
+  A2 epoca 2: MAE validacao 191.8 cp
+  A2 epoca 4: MAE validacao 184.4 cp
+  A2 epoca 6: MAE validacao 183.4 cp
+  A2 epoca 8: MAE validacao 185.4 cp
+  A2 epoca 10: MAE validacao 187.9 cp
+  A2 epoca 12: MAE validacao 189.7 cp
+  A2 epoca 14: MAE validacao 193.3 cp
+  A2 epoca 16: MAE validacao 194.9 cp
+  A2 epoca 18: MAE validacao 194.8 cp
+  A2 epoca 20: MAE validacao 197.7 cp
+  A2 epoca 22: MAE validacao 198.6 cp
+  A2 epoca 24: MAE validacao 200.3 cp
+  A2 epoca 26: MAE validacao 202.5 cp
+  A2 epoca 28: MAE validacao 202.1 cp
+  A2 epoca 30: MAE validacao 203.8 cp
+  A2 epoca 32: MAE validacao 205.5 cp
+  A2 epoca 34: MAE validacao 206.3 cp
+  A2 epoca 36: MAE validacao 206.7 cp
+  A2 epoca 38: MAE validacao 207.7 cp
+  A2 epoca 40: MAE validacao 208.6 cp
+A2: teste MAE 181.0 cp, sinal 87.5% (n=29153), arquivo 394256 bytes, 42529. aval/s, treino 349.s, melhor epoca 6 (val 183.4 cp)
+== C2 ternaria 128 por votos int8 ==
+== rotulagem NNUE pura (eval, sem busca), 4 professores ==
+fase3.nim(252)           labelFenNnue
+Error: unhandled exception: eval sem linha NNUE para r3k2r/pbpq1pp1/1pnbpn1p/3p4/P1PP4/2NBPN2/1P1B1PPP/2RQ1KR1 w kq - 4 13 [IOError]
+== rotulagem NNUE pura (eval, sem busca), 4 professores ==
+fase3.nim(256)           labelFenNnue
+Error: unhandled exception: eval sem linha NNUE para 3r4/rpp2p1k/p4bpp/3Pp1N1/q1P1P1b1/3BP3/P2BQPPP/R2R2K1 b - - 6 19 [IOError]
+== rotulagem NNUE pura (eval, sem busca), 4 professores ==
+  rotular worker 3: 5000 posicoes
+  rotular worker 1: 5000 posicoes
+  rotular worker 2: 5000 posicoes
+  rotular worker 0: 5000 posicoes
+  rotular worker 3: 10000 posicoes
+  rotular worker 2: 10000 posicoes
+  rotular worker 1: 10000 posicoes
+  rotular worker 0: 10000 posicoes
+  rotular worker 3: 15000 posicoes
+  rotular worker 1: 15000 posicoes
+  rotular worker 2: 15000 posicoes
+  rotular worker 0: 15000 posicoes
+  rotular worker 3: 20000 posicoes
+  rotular worker 1: 20000 posicoes
+  rotular worker 2: 20000 posicoes
+  rotular worker 0: 20000 posicoes
+  rotular worker 3: 25000 posicoes
+  rotular worker 1: 25000 posicoes
+  rotular worker 2: 25000 posicoes
+  rotular worker 0: 25000 posicoes
+  rotular worker 3: 30000 posicoes
+  rotular worker 1: 30000 posicoes
+  rotular worker 2: 30000 posicoes
+  rotular worker 0: 30000 posicoes
+  rotular worker 3: 35000 posicoes
+  rotular worker 1: 35000 posicoes
+  rotular worker 2: 35000 posicoes
+  rotular worker 0: 35000 posicoes
+  rotular worker 3: 40000 posicoes
+  rotular worker 1: 40000 posicoes
+  rotular worker 2: 40000 posicoes
+  rotular worker 0: 40000 posicoes
+  rotular worker 3: 45000 posicoes
+  rotular worker 1: 45000 posicoes
+  rotular worker 2: 45000 posicoes
+  rotular worker 0: 45000 posicoes
+  rotular worker 1: 50000 posicoes
+  rotular worker 3: 50000 posicoes
+  rotular worker 2: 50000 posicoes
+  rotular worker 0: 50000 posicoes
+  rotular worker 1: 55000 posicoes
+  rotular worker 3: 55000 posicoes
+  rotular worker 0: 55000 posicoes
+  rotular worker 2: 55000 posicoes
+  rotular worker 1: 60000 posicoes
+  rotular worker 3: 60000 posicoes
+  rotular worker 0: 60000 posicoes
+  rotular worker 2: 60000 posicoes
+  rotular worker 1: 65000 posicoes
+  rotular worker 3: 65000 posicoes
+  rotular worker 0: 65000 posicoes
+  rotular worker 2: 65000 posicoes
+  rotular worker 1: 70000 posicoes
+  rotular worker 0: 70000 posicoes
+  rotular worker 3: 70000 posicoes
+  rotular worker 2: 70000 posicoes
+  rotular worker 1: 75000 posicoes
+  rotular worker 0: 75000 posicoes
+  rotular worker 2: 75000 posicoes
+  rotular worker 3: 75000 posicoes
+  rotular worker 1: 80000 posicoes
+  rotular worker 0: 80000 posicoes
+  rotular worker 2: 80000 posicoes
+  rotular worker 3: 80000 posicoes
+  rotular worker 1: 85000 posicoes
+  rotular worker 1: fim 85074 posicoes
+  rotular worker 0: 85000 posicoes
+  rotular worker 0: fim 85075 posicoes
+  rotular worker 2: 85000 posicoes
+  rotular worker 2: fim 85074 posicoes
+  rotular worker 3: 85000 posicoes
+  rotular worker 3: fim 85074 posicoes
+split por partida: treino 300000 pos de 7290 partidas; teste 30000 pos de 726 partidas
+conferencia de vazamento por partida: OK (100% das posicoes)
+dataset fase 3 (destilacao Stockfish 16, UCI)
+professor: NNUE pura (eval, sem busca; ordem do usuario)
+semente: 20261230
+origem: auto-jogo nosso (juizas A/C/D, 400 nos, 10% aleatorio) das 20
+  aberturas da fase 2 com variacao inicial + partidas contra
+  Stockfish Elo 1320 (1000 nos); teto 44 posicoes/partida
+treino: 300000 posicoes de 7290 partidas
+teste: 30000 posicoes de 726 partidas (outras)
+nota media absoluta do professor: 420. cp (corte +-1500)
+formato dataset-fase3-nnue.bin: magic XDT3, professor(-1=NNUE)/treino/teste
+  int32, depois por posicao: partida int32, split int8 (0/1),
+  rotulo int16 cp brancas, nfeat uint8, feats int16[n]
+
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+dataset: 330000 posicoes, professor NNUE pura (eval)
+ajuste 269687, validacao 30313 (dentro do treino, por partida), teste 30000
+config: epocas=40 lote=128 lrA=0.004 lrEscalas=0.002 votoK=4.5 limiarVotos=35 huber=0.4 (fase 1; epocas 40 com 5x dados, checkpoint pela validacao)
+== C3 ternaria 128 BitLinear/QAT absmean por neuronio + STE ==
+  C3 epoca 2: MAE validacao 191.0 cp
+  C3 epoca 4: MAE validacao 187.4 cp
+  C3 epoca 6: MAE validacao 237.4 cp
+  C3 epoca 8: MAE validacao 165.0 cp
+  C3 epoca 10: MAE validacao 177.7 cp
+  C3 epoca 12: MAE validacao 182.9 cp
+== retomada treino apos restart do servico ==
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+dataset: 330000 posicoes, professor NNUE pura (eval)
+ajuste 269687, validacao 30313 (dentro do treino, por partida), teste 30000
+config: epocas=40 lote=128 lrA=0.004 lrEscalas=0.002 votoK=4.5 limiarVotos=35 huber=0.4 (fase 1; epocas 40 com 5x dados, checkpoint pela validacao)
+== C3 ternaria 128 BitLinear/QAT absmean por neuronio + STE ==
+  C3 epoca 2: MAE validacao 191.0 cp
+  C3 epoca 4: MAE validacao 187.4 cp
+  C3 epoca 6: MAE validacao 237.4 cp
+  C3 epoca 8: MAE validacao 165.0 cp
+  C3 epoca 10: MAE validacao 177.7 cp
+  C3 epoca 12: MAE validacao 182.9 cp
+  C3 epoca 14: MAE validacao 199.0 cp
+  C3 epoca 16: MAE validacao 195.7 cp
+  C3 epoca 18: MAE validacao 182.5 cp
+  C3 epoca 20: MAE validacao 203.7 cp
+  C3 epoca 22: MAE validacao 179.0 cp
+  C3 epoca 24: MAE validacao 180.5 cp
+  C3 epoca 26: MAE validacao 174.4 cp
+  C3 epoca 28: MAE validacao 181.0 cp
+  C3 epoca 30: MAE validacao 182.0 cp
+  C3 epoca 32: MAE validacao 179.5 cp
+  C3 epoca 34: MAE validacao 234.2 cp
+  C3 epoca 36: MAE validacao 178.3 cp
+  C3 epoca 38: MAE validacao 212.0 cp
+  C3 epoca 40: MAE validacao 172.5 cp
+C3: teste MAE 159.4 cp, sinal 87.6% (n=28837), arquivo 21239 bytes, 81948. aval/s, treino 1076.s, melhor epoca 8 (val 165.0 cp)
+== C2 ternaria 128 por votos int8 ==
+  C2 epoca 2: MAE validacao 169.1 cp
+  C2 epoca 4: MAE validacao 163.3 cp
+  C2 epoca 6: MAE validacao 150.6 cp
+  C2 epoca 8: MAE validacao 160.3 cp
+  C2 epoca 10: MAE validacao 154.8 cp
+  C2 epoca 12: MAE validacao 176.8 cp
+  C2 epoca 14: MAE validacao 149.8 cp
+  C2 epoca 16: MAE validacao 150.7 cp
+  C2 epoca 18: MAE validacao 153.9 cp
+  C2 epoca 20: MAE validacao 149.9 cp
+  C2 epoca 22: MAE validacao 144.4 cp
+  C2 epoca 24: MAE validacao 143.9 cp
+  C2 epoca 26: MAE validacao 146.8 cp
+  C2 epoca 28: MAE validacao 142.2 cp
+  C2 epoca 30: MAE validacao 144.5 cp
+  C2 epoca 32: MAE validacao 142.9 cp
+  C2 epoca 34: MAE validacao 146.9 cp
+  C2 epoca 36: MAE validacao 145.0 cp
+  C2 epoca 38: MAE validacao 147.1 cp
+  C2 epoca 40: MAE validacao 144.7 cp
+C2: teste MAE 138.1 cp, sinal 90.8% (n=28837), arquivo 21239 bytes, 56440. aval/s, treino 163.s, melhor epoca 28 (val 142.2 cp)
+== D2 ternaria larga 512 por votos int8 ==
+  D2 epoca 2: MAE validacao 152.7 cp
+  D2 epoca 4: MAE validacao 151.4 cp
+  D2 epoca 6: MAE validacao 147.4 cp
+  D2 epoca 8: MAE validacao 144.5 cp
+  D2 epoca 10: MAE validacao 144.5 cp
+  D2 epoca 12: MAE validacao 145.2 cp
+  D2 epoca 14: MAE validacao 145.1 cp
+  D2 epoca 16: MAE validacao 143.5 cp
+  D2 epoca 18: MAE validacao 143.0 cp
+  D2 epoca 20: MAE validacao 146.7 cp
+  D2 epoca 22: MAE validacao 141.2 cp
+  D2 epoca 24: MAE validacao 141.8 cp
+  D2 epoca 26: MAE validacao 142.3 cp
+  D2 epoca 28: MAE validacao 140.2 cp
+  D2 epoca 30: MAE validacao 142.7 cp
+  D2 epoca 32: MAE validacao 141.2 cp
+  D2 epoca 34: MAE validacao 140.8 cp
+  D2 epoca 36: MAE validacao 139.2 cp
+  D2 epoca 38: MAE validacao 141.6 cp
+  D2 epoca 40: MAE validacao 141.6 cp
+D2: teste MAE 134.1 cp, sinal 91.4% (n=28837), arquivo 84907 bytes, 20332. aval/s, treino 687.s, melhor epoca 36 (val 139.2 cp)
+C3 com ativacao int8 (extra BitNet): teste MAE 159.5 cp, sinal 87.6%, 80578. aval/s
+C2 com ativacao int8 (extra BitNet): teste MAE 138.1 cp, sinal 90.8%, 55917. aval/s
+D2 com ativacao int8 (extra BitNet): teste MAE 134.1 cp, sinal 91.4%, 13051. aval/s
+== fase 3: treino ternario (professor NNUE pura, eval; float cortada por ordem do usuario) ==
+C3 ativacao int8: MAE 159.5 cp, sinal 87.6%, 80578. aval/s
+C2 ativacao int8: MAE 138.1 cp, sinal 90.8%, 55917. aval/s
+D2 ativacao int8: MAE 134.1 cp, sinal 91.4%, 13051. aval/s
+
+| variante | MAE teste (cp) | sinal | arquivo (bytes) | aval/s | treino (s) | melhor epoca (val) |
+|---|---|---|---|---|---|---|
+| C3 | 159.4 | 87.6% (n=28837) | 21239 | 81948. | 1076. | 8 (165.0 cp) |
+| C2 | 138.1 | 90.8% (n=28837) | 21239 | 56440. | 163. | 28 (142.2 cp) |
+| D2 | 134.1 | 91.4% (n=28837) | 84907 | 20332. | 687. | 36 (139.2 cp) |
+
+float A2 cortada por ordem do usuario; criterio de erro contra float nao se aplica mais
+criterio previo (metodo): C3 pelo menos 10% abaixo de C2 (124.3 cp): C3=159.4 -> NAO PASSA
+D2 larga contra C2: D2=134.1 cp, C2=138.1 cp
+C3 e C2 entram nas partidas contra Stockfish 1320 (regua fase 2: C fez 62.5%)
+exit=0
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+
+== confronto: nossa-C3 x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+oserrors.nim(92)         raiseOSError
+Error: unhandled exception: No such file or directory
+Additional info: /usr/games/stockfish [OSError]
+exit=1
+hash incremental (roque/en passant/promocao): OK
+perft inicial profundidade 3: 8902 (esperado 8902) OK
+perft Kiwipete (roque) profundidade 3: 97862 (esperado 97862) OK
+perft en passant profundidade 4: 43238 (esperado 43238) OK
+perft promocao/roque profundidade 3: 9467 (esperado 9467) OK
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+
+== confronto: nossa-C3 x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-C3 de brancas: 1-0 (xeque-mate, 31 meios-lances) | placar 1V 0E 0D (100.0%)
+  [2/40] inicial, nossa-C3 de pretas: 0-1 (xeque-mate, 56 meios-lances) | placar 2V 0E 0D (100.0%)
+  [3/40] Ruy Lopez, nossa-C3 de brancas: 1-0 (xeque-mate, 107 meios-lances) | placar 3V 0E 0D (100.0%)
+  [4/40] Ruy Lopez, nossa-C3 de pretas: 0-1 (xeque-mate, 98 meios-lances) | placar 4V 0E 0D (100.0%)
+  [5/40] Siciliana Najdorf, nossa-C3 de brancas: 0-1 (xeque-mate, 166 meios-lances) | placar 4V 0E 1D (80.0%)
+  [6/40] Siciliana Najdorf, nossa-C3 de pretas: 1-0 (xeque-mate, 125 meios-lances) | placar 4V 0E 2D (66.7%)
+  [7/40] Francesa, nossa-C3 de brancas: 1-0 (xeque-mate, 35 meios-lances) | placar 5V 0E 2D (71.4%)
+  [8/40] Francesa, nossa-C3 de pretas: 1-0 (xeque-mate, 77 meios-lances) | placar 5V 0E 3D (62.5%)
+  [9/40] Caro-Kann, nossa-C3 de brancas: 0-1 (xeque-mate, 68 meios-lances) | placar 5V 0E 4D (55.6%)
+  [10/40] Caro-Kann, nossa-C3 de pretas: 1-0 (xeque-mate, 97 meios-lances) | placar 5V 0E 5D (50.0%)
+  [11/40] Gambito da Dama recusado, nossa-C3 de brancas: 1-0 (xeque-mate, 155 meios-lances) | placar 6V 0E 5D (54.5%)
+  [12/40] Gambito da Dama recusado, nossa-C3 de pretas: 1-0 (xeque-mate, 165 meios-lances) | placar 6V 0E 6D (50.0%)
+  [13/40] India do Rei, nossa-C3 de brancas: 0-1 (xeque-mate, 58 meios-lances) | placar 6V 0E 7D (46.2%)
+  [14/40] India do Rei, nossa-C3 de pretas: 1-0 (xeque-mate, 61 meios-lances) | placar 6V 0E 8D (42.9%)
+  [15/40] Inglesa, nossa-C3 de brancas: 0-1 (xeque-mate, 146 meios-lances) | placar 6V 0E 9D (40.0%)
+  [16/40] Inglesa, nossa-C3 de pretas: 1-0 (xeque-mate, 73 meios-lances) | placar 6V 0E 10D (37.5%)
+  [17/40] Londres, nossa-C3 de brancas: 0-1 (xeque-mate, 40 meios-lances) | placar 6V 0E 11D (35.3%)
+  [18/40] Londres, nossa-C3 de pretas: 1-0 (xeque-mate, 35 meios-lances) | placar 6V 0E 12D (33.3%)
+  [19/40] Italiana, nossa-C3 de brancas: 1-0 (xeque-mate, 43 meios-lances) | placar 7V 0E 12D (36.8%)
+  [20/40] Italiana, nossa-C3 de pretas: 1-0 (xeque-mate, 85 meios-lances) | placar 7V 0E 13D (35.0%)
+  [21/40] Escandinava, nossa-C3 de brancas: 0-1 (xeque-mate, 138 meios-lances) | placar 7V 0E 14D (33.3%)
+  [22/40] Escandinava, nossa-C3 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 7V 1E 14D (34.1%)
+  [23/40] Pirc, nossa-C3 de brancas: 0-1 (xeque-mate, 66 meios-lances) | placar 7V 1E 15D (32.6%)
+  [24/40] Pirc, nossa-C3 de pretas: 1-0 (xeque-mate, 115 meios-lances) | placar 7V 1E 16D (31.2%)
+  [25/40] Eslava, nossa-C3 de brancas: 0-1 (xeque-mate, 190 meios-lances) | placar 7V 1E 17D (30.0%)
+  [26/40] Eslava, nossa-C3 de pretas: 0-1 (xeque-mate, 88 meios-lances) | placar 8V 1E 17D (32.7%)
+  [27/40] Nimzo-India, nossa-C3 de brancas: 1-0 (xeque-mate, 91 meios-lances) | placar 9V 1E 17D (35.2%)
+  [28/40] Nimzo-India, nossa-C3 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 9V 2E 17D (35.7%)
+  [29/40] Petroff, nossa-C3 de brancas: 0-1 (xeque-mate, 94 meios-lances) | placar 9V 2E 18D (34.5%)
+  [30/40] Petroff, nossa-C3 de pretas: 1-0 (xeque-mate, 55 meios-lances) | placar 9V 2E 19D (33.3%)
+  [31/40] Holandesa, nossa-C3 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 9V 3E 19D (33.9%)
+  [32/40] Holandesa, nossa-C3 de pretas: 0-1 (xeque-mate, 62 meios-lances) | placar 10V 3E 19D (35.9%)
+  [33/40] Benoni, nossa-C3 de brancas: 0-1 (xeque-mate, 92 meios-lances) | placar 10V 3E 20D (34.8%)
+  [34/40] Benoni, nossa-C3 de pretas: 0-1 (xeque-mate, 106 meios-lances) | placar 11V 3E 20D (36.8%)
+  [35/40] Gambito do Rei aceito, nossa-C3 de brancas: 0-1 (xeque-mate, 54 meios-lances) | placar 11V 3E 21D (35.7%)
+  [36/40] Gambito do Rei aceito, nossa-C3 de pretas: 0-1 (xeque-mate, 60 meios-lances) | placar 12V 3E 21D (37.5%)
+  [37/40] Catala, nossa-C3 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 12V 4E 21D (37.8%)
+  [38/40] Catala, nossa-C3 de pretas: 0-1 (xeque-mate, 110 meios-lances) | placar 13V 4E 21D (39.5%)
+  [39/40] Grunfeld, nossa-C3 de brancas: 0-1 (xeque-mate, 76 meios-lances) | placar 13V 4E 22D (38.5%)
+  [40/40] Grunfeld, nossa-C3 de pretas: 0-1 (xeque-mate, 72 meios-lances) | placar 14V 4E 22D (40.0%)
+
+== confronto: nossa-C2 x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-C2 de brancas: 1-0 (xeque-mate, 75 meios-lances) | placar 1V 0E 0D (100.0%)
+  [2/40] inicial, nossa-C2 de pretas: 1-0 (xeque-mate, 129 meios-lances) | placar 1V 0E 1D (50.0%)
+  [3/40] Ruy Lopez, nossa-C2 de brancas: 1/2-1/2 (afogamento, 122 meios-lances) | placar 1V 1E 1D (50.0%)
+  [4/40] Ruy Lopez, nossa-C2 de pretas: 0-1 (xeque-mate, 52 meios-lances) | placar 2V 1E 1D (62.5%)
+  [5/40] Siciliana Najdorf, nossa-C2 de brancas: 1/2-1/2 (tripla repeticao, 151 meios-lances) | placar 2V 2E 1D (60.0%)
+  [6/40] Siciliana Najdorf, nossa-C2 de pretas: 1-0 (xeque-mate, 87 meios-lances) | placar 2V 2E 2D (50.0%)
+  [7/40] Francesa, nossa-C2 de brancas: 1-0 (xeque-mate, 79 meios-lances) | placar 3V 2E 2D (57.1%)
+  [8/40] Francesa, nossa-C2 de pretas: 1-0 (xeque-mate, 145 meios-lances) | placar 3V 2E 3D (50.0%)
+  [9/40] Caro-Kann, nossa-C2 de brancas: 1-0 (xeque-mate, 47 meios-lances) | placar 4V 2E 3D (55.6%)
+  [10/40] Caro-Kann, nossa-C2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 4V 3E 3D (55.0%)
+  [11/40] Gambito da Dama recusado, nossa-C2 de brancas: 1-0 (xeque-mate, 75 meios-lances) | placar 5V 3E 3D (59.1%)
+  [12/40] Gambito da Dama recusado, nossa-C2 de pretas: 0-1 (xeque-mate, 68 meios-lances) | placar 6V 3E 3D (62.5%)
+  [13/40] India do Rei, nossa-C2 de brancas: 0-1 (xeque-mate, 116 meios-lances) | placar 6V 3E 4D (57.7%)
+  [14/40] India do Rei, nossa-C2 de pretas: 0-1 (xeque-mate, 140 meios-lances) | placar 7V 3E 4D (60.7%)
+  [15/40] Inglesa, nossa-C2 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 7V 4E 4D (60.0%)
+  [16/40] Inglesa, nossa-C2 de pretas: 0-1 (xeque-mate, 64 meios-lances) | placar 8V 4E 4D (62.5%)
+  [17/40] Londres, nossa-C2 de brancas: 0-1 (xeque-mate, 62 meios-lances) | placar 8V 4E 5D (58.8%)
+  [18/40] Londres, nossa-C2 de pretas: 0-1 (xeque-mate, 84 meios-lances) | placar 9V 4E 5D (61.1%)
+  [19/40] Italiana, nossa-C2 de brancas: 1-0 (xeque-mate, 55 meios-lances) | placar 10V 4E 5D (63.2%)
+  [20/40] Italiana, nossa-C2 de pretas: 0-1 (xeque-mate, 110 meios-lances) | placar 11V 4E 5D (65.0%)
+  [21/40] Escandinava, nossa-C2 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 11V 5E 5D (64.3%)
+  [22/40] Escandinava, nossa-C2 de pretas: 1-0 (xeque-mate, 119 meios-lances) | placar 11V 5E 6D (61.4%)
+  [23/40] Pirc, nossa-C2 de brancas: 1-0 (xeque-mate, 91 meios-lances) | placar 12V 5E 6D (63.0%)
+  [24/40] Pirc, nossa-C2 de pretas: 1-0 (xeque-mate, 113 meios-lances) | placar 12V 5E 7D (60.4%)
+  [25/40] Eslava, nossa-C2 de brancas: 1-0 (xeque-mate, 43 meios-lances) | placar 13V 5E 7D (62.0%)
+  [26/40] Eslava, nossa-C2 de pretas: 1-0 (xeque-mate, 131 meios-lances) | placar 13V 5E 8D (59.6%)
+  [27/40] Nimzo-India, nossa-C2 de brancas: 0-1 (xeque-mate, 96 meios-lances) | placar 13V 5E 9D (57.4%)
+  [28/40] Nimzo-India, nossa-C2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 13V 6E 9D (57.1%)
+  [29/40] Petroff, nossa-C2 de brancas: 0-1 (xeque-mate, 140 meios-lances) | placar 13V 6E 10D (55.2%)
+  [30/40] Petroff, nossa-C2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 13V 7E 10D (55.0%)
+  [31/40] Holandesa, nossa-C2 de brancas: 1-0 (xeque-mate, 105 meios-lances) | placar 14V 7E 10D (56.5%)
+  [32/40] Holandesa, nossa-C2 de pretas: 0-1 (xeque-mate, 48 meios-lances) | placar 15V 7E 10D (57.8%)
+  [33/40] Benoni, nossa-C2 de brancas: 0-1 (xeque-mate, 74 meios-lances) | placar 15V 7E 11D (56.1%)
+  [34/40] Benoni, nossa-C2 de pretas: 0-1 (xeque-mate, 44 meios-lances) | placar 16V 7E 11D (57.4%)
+  [35/40] Gambito do Rei aceito, nossa-C2 de brancas: 1-0 (xeque-mate, 77 meios-lances) | placar 17V 7E 11D (58.6%)
+  [36/40] Gambito do Rei aceito, nossa-C2 de pretas: 1-0 (xeque-mate, 75 meios-lances) | placar 17V 7E 12D (56.9%)
+  [37/40] Catala, nossa-C2 de brancas: 0-1 (xeque-mate, 134 meios-lances) | placar 17V 7E 13D (55.4%)
+  [38/40] Catala, nossa-C2 de pretas: 0-1 (xeque-mate, 80 meios-lances) | placar 18V 7E 13D (56.6%)
+  [39/40] Grunfeld, nossa-C2 de brancas: 1-0 (xeque-mate, 63 meios-lances) | placar 19V 7E 13D (57.7%)
+  [40/40] Grunfeld, nossa-C2 de pretas: 1-0 (xeque-mate, 95 meios-lances) | placar 19V 7E 14D (56.2%)
+
+== confronto: nossa-D2 x Stockfish1320 (40 partidas, 5000 nos/lance) ==
+  [1/40] inicial, nossa-D2 de brancas: 1-0 (xeque-mate, 65 meios-lances) | placar 1V 0E 0D (100.0%)
+  [2/40] inicial, nossa-D2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 1V 1E 0D (75.0%)
+  [3/40] Ruy Lopez, nossa-D2 de brancas: 1-0 (xeque-mate, 79 meios-lances) | placar 2V 1E 0D (83.3%)
+  [4/40] Ruy Lopez, nossa-D2 de pretas: 1-0 (xeque-mate, 43 meios-lances) | placar 2V 1E 1D (62.5%)
+  [5/40] Siciliana Najdorf, nossa-D2 de brancas: 1-0 (xeque-mate, 55 meios-lances) | placar 3V 1E 1D (70.0%)
+  [6/40] Siciliana Najdorf, nossa-D2 de pretas: 1/2-1/2 (material insuficiente, 141 meios-lances) | placar 3V 2E 1D (66.7%)
+  [7/40] Francesa, nossa-D2 de brancas: 1-0 (xeque-mate, 83 meios-lances) | placar 4V 2E 1D (71.4%)
+  [8/40] Francesa, nossa-D2 de pretas: 1-0 (xeque-mate, 81 meios-lances) | placar 4V 2E 2D (62.5%)
+  [9/40] Caro-Kann, nossa-D2 de brancas: 1-0 (xeque-mate, 57 meios-lances) | placar 5V 2E 2D (66.7%)
+  [10/40] Caro-Kann, nossa-D2 de pretas: 1-0 (xeque-mate, 75 meios-lances) | placar 5V 2E 3D (60.0%)
+  [11/40] Gambito da Dama recusado, nossa-D2 de brancas: 1-0 (xeque-mate, 93 meios-lances) | placar 6V 2E 3D (63.6%)
+  [12/40] Gambito da Dama recusado, nossa-D2 de pretas: 1-0 (xeque-mate, 57 meios-lances) | placar 6V 2E 4D (58.3%)
+  [13/40] India do Rei, nossa-D2 de brancas: 0-1 (xeque-mate, 112 meios-lances) | placar 6V 2E 5D (53.8%)
+  [14/40] India do Rei, nossa-D2 de pretas: 1-0 (xeque-mate, 191 meios-lances) | placar 6V 2E 6D (50.0%)
+  [15/40] Inglesa, nossa-D2 de brancas: 1-0 (xeque-mate, 37 meios-lances) | placar 7V 2E 6D (53.3%)
+  [16/40] Inglesa, nossa-D2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 7V 3E 6D (53.1%)
+  [17/40] Londres, nossa-D2 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 7V 4E 6D (52.9%)
+  [18/40] Londres, nossa-D2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 7V 5E 6D (52.8%)
+  [19/40] Italiana, nossa-D2 de brancas: 0-1 (xeque-mate, 152 meios-lances) | placar 7V 5E 7D (50.0%)
+  [20/40] Italiana, nossa-D2 de pretas: 0-1 (xeque-mate, 130 meios-lances) | placar 8V 5E 7D (52.5%)
+  [21/40] Escandinava, nossa-D2 de brancas: 1-0 (xeque-mate, 67 meios-lances) | placar 9V 5E 7D (54.8%)
+  [22/40] Escandinava, nossa-D2 de pretas: 0-1 (xeque-mate, 72 meios-lances) | placar 10V 5E 7D (56.8%)
+  [23/40] Pirc, nossa-D2 de brancas: 0-1 (xeque-mate, 60 meios-lances) | placar 10V 5E 8D (54.3%)
+  [24/40] Pirc, nossa-D2 de pretas: 0-1 (xeque-mate, 30 meios-lances) | placar 11V 5E 8D (56.2%)
+  [25/40] Eslava, nossa-D2 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 11V 6E 8D (56.0%)
+  [26/40] Eslava, nossa-D2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 11V 7E 8D (55.8%)
+  [27/40] Nimzo-India, nossa-D2 de brancas: 1-0 (xeque-mate, 63 meios-lances) | placar 12V 7E 8D (57.4%)
+  [28/40] Nimzo-India, nossa-D2 de pretas: 0-1 (xeque-mate, 88 meios-lances) | placar 13V 7E 8D (58.9%)
+  [29/40] Petroff, nossa-D2 de brancas: 1-0 (xeque-mate, 93 meios-lances) | placar 14V 7E 8D (60.3%)
+  [30/40] Petroff, nossa-D2 de pretas: 1-0 (xeque-mate, 187 meios-lances) | placar 14V 7E 9D (58.3%)
+  [31/40] Holandesa, nossa-D2 de brancas: 1-0 (xeque-mate, 69 meios-lances) | placar 15V 7E 9D (59.7%)
+  [32/40] Holandesa, nossa-D2 de pretas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 15V 8E 9D (59.4%)
+  [33/40] Benoni, nossa-D2 de brancas: 0-1 (xeque-mate, 40 meios-lances) | placar 15V 8E 10D (57.6%)
+  [34/40] Benoni, nossa-D2 de pretas: 0-1 (xeque-mate, 104 meios-lances) | placar 16V 8E 10D (58.8%)
+  [35/40] Gambito do Rei aceito, nossa-D2 de brancas: 0-1 (xeque-mate, 148 meios-lances) | placar 16V 8E 11D (57.1%)
+  [36/40] Gambito do Rei aceito, nossa-D2 de pretas: 0-1 (xeque-mate, 110 meios-lances) | placar 17V 8E 11D (58.3%)
+  [37/40] Catala, nossa-D2 de brancas: 1/2-1/2 (teto de 200 meios-lances, 200 meios-lances) | placar 17V 9E 11D (58.1%)
+  [38/40] Catala, nossa-D2 de pretas: 1-0 (xeque-mate, 85 meios-lances) | placar 17V 9E 12D (56.6%)
+  [39/40] Grunfeld, nossa-D2 de brancas: 1-0 (xeque-mate, 79 meios-lances) | placar 18V 9E 12D (57.7%)
+  [40/40] Grunfeld, nossa-D2 de pretas: 1-0 (xeque-mate, 95 meios-lances) | placar 18V 9E 13D (56.2%)
+
+== tabela partidas fase 3 (placar da nossa) ==
+| confronto | V/E/D | pontos | Elo estimado |
+|---|---|---|---|
+| nossa-C3 x Stockfish1320 | 14V 4E 22D | 16.0/40 (40.0%) | Elo -69 (intervalo aprox. -185 a +30) |
+| nossa-C2 x Stockfish1320 | 19V 7E 14D | 22.5/40 (56.2%) | Elo +43 (intervalo aprox. -54 a +149) |
+| nossa-D2 x Stockfish1320 | 18V 9E 13D | 22.5/40 (56.2%) | Elo +43 (intervalo aprox. -51 a +145) |
+lances ilegais: 0; travamentos: 0
+exit=0

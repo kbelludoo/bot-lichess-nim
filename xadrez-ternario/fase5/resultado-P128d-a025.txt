@@ -1,0 +1,1 @@
+P128d alpha=0.25 seed+0: H=128 teste fase4 MAE 109.3 cp sinal 85.2% (n=35094), 21239 bytes, 190463. aval/s, treino 85.s, melhor epoca 24 (val 106.4 cp)

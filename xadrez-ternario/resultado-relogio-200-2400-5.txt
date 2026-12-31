@@ -1,0 +1,13 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[6] Gambito da Dama recusado nossa de brancas: 1-0 (xeque-mate, 71 meios) | 1V 0E 0D
+[6] Gambito da Dama recusado nossa de pretas: 1-0 (xeque-mate, 69 meios) | 1V 0E 1D
+[7] India do Rei nossa de brancas: 0-1 (xeque-mate, 132 meios) | 1V 0E 2D
+[7] India do Rei nossa de pretas: 1-0 (xeque-mate, 175 meios) | 1V 0E 3D
+[8] Inglesa nossa de brancas: 0-1 (xeque-mate, 72 meios) | 1V 0E 4D
+[8] Inglesa nossa de pretas: 1-0 (xeque-mate, 135 meios) | 1V 0E 5D
+[9] Londres nossa de brancas: 0-1 (xeque-mate, 76 meios) | 1V 0E 6D
+[9] Londres nossa de pretas: 1-0 (xeque-mate, 75 meios) | 1V 0E 7D
+[10] Italiana nossa de brancas: 0-1 (xeque-mate, 70 meios) | 1V 0E 8D
+[10] Italiana nossa de pretas: 1-0 (xeque-mate, 49 meios) | 1V 0E 9D
+RESUMO movetimeMs=200 sfElo=2400 aberturas=5..9 jogos=10 V=1 E=0 D=9 pct=10.0 nossaLances=460 nossaTempoS=91.85 nossaMsPorLance=199.7 nossaProfMedia=9.85 nossaProfMediana=9 nossaNosPorLance=229864 nossaNosPorSegundo=1151222 sfLances=464 sfTempoS=89.18 sfMsPorLance=192.2 sfProfMedia=29.27 sfProfMediana=15 sfNosPorLance=254883 sfNosPorSegundo=1326128 paredeS=181.1 ilegais=0
+exit=0

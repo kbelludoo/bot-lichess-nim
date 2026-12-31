@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[7] India do Rei nossa de brancas: 0-1 (xeque-mate, 64 meios) | 0V 0E 1D
+[7] India do Rei nossa de pretas: 1-0 (xeque-mate, 57 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=6..6 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=60 nossaTempoS=60.04 nossaMsPorLance=1000.6 nossaProfMedia=10.98 nossaProfMediana=10 nossaNosPorLance=1366528 nossaNosPorSegundo=1365648 sfLances=61 sfTempoS=55.11 sfMsPorLance=903.4 sfProfMedia=51.98 sfProfMediana=23 sfNosPorLance=1445288 sfNosPorSegundo=1599874 paredeS=115.2 ilegais=0
+exit=0

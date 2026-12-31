@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[1] inicial nossa de brancas: 0-1 (xeque-mate, 84 meios) | 0V 0E 1D
+[1] inicial nossa de pretas: 1-0 (xeque-mate, 115 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=0..0 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=99 nossaTempoS=99.10 nossaMsPorLance=1001.0 nossaProfMedia=11.48 nossaProfMediana=11 nossaNosPorLance=1084405 nossaNosPorSegundo=1083321 sfLances=100 sfTempoS=93.73 sfMsPorLance=937.3 sfProfMedia=44.08 sfProfMediana=23 sfNosPorLance=1118361 sfNosPorSegundo=1193178 paredeS=192.9 ilegais=0
+exit=0

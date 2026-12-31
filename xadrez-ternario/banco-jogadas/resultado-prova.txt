@@ -1,0 +1,128 @@
+== banco de melhores jogadas: prova ==
+criterio previo em CRITERIO.md
+chess.mbvmdb: 4240 sequencias ECO, 3335 rejogadas inteiras, 905 quebradas, 4925 posicoes indexadas, carga em 6.59 s
+  cobertura inicial: banco joga e2e4 (1834 linhas)
+  cobertura Ruy Lopez: banco joga b5a4 (122 linhas)
+  cobertura Siciliana Najdorf: banco joga c1g5 (14 linhas)
+  cobertura Francesa: sem lance de banco, rede decide
+  cobertura Caro-Kann: banco joga e4g3 (7 linhas)
+  cobertura Gambito da Dama recusado: banco joga e2e3 (14 linhas)
+  cobertura India do Rei: banco joga g1f3 (30 linhas)
+  cobertura Inglesa: sem lance de banco, rede decide
+  cobertura Londres: sem lance de banco, rede decide
+  cobertura Italiana: banco joga d2d4 (18 linhas)
+  cobertura Escandinava: banco joga g1f3 (3 linhas)
+  cobertura Pirc: banco joga f1e2 (4 linhas)
+  cobertura Eslava: banco joga a2a4 (17 linhas)
+  cobertura Nimzo-India: banco joga f1d3 (15 linhas)
+  cobertura Petroff: banco joga d2d4 (16 linhas)
+  cobertura Holandesa: sem lance de banco, rede decide
+  cobertura Benoni: banco joga e2e4 (14 linhas)
+  cobertura Gambito do Rei aceito: banco joga f3e5 (19 linhas)
+  cobertura Catala: banco joga g1f3 (5 linhas)
+  cobertura Grunfeld: sem lance de banco, rede decide
+cobertura: 15/20 aberturas
+consulta ao banco: 21.2 us media (100 mil consultas, sink 12200000)
+seguindo so o banco desde o inicio: 23 meios-lances sem pensar
+limpeza: teto 100, apos 500 registros restam 100 posicoes, arquivo 2405 bytes
+
+== sem banco nem cache (40 partidas x Stockfish 1600) ==
+  [base] inicial de brancas: 0-1 (88 meios-lances) placar 0V 0E 1D
+  [base] inicial de pretas: 1/2-1/2 (200 meios-lances) placar 0V 1E 1D
+  [base] Ruy Lopez de brancas: 0-1 (190 meios-lances) placar 0V 1E 2D
+  [base] Ruy Lopez de pretas: 0-1 (108 meios-lances) placar 1V 1E 2D
+  [base] Siciliana Najdorf de brancas: 0-1 (184 meios-lances) placar 1V 1E 3D
+  [base] Siciliana Najdorf de pretas: 1/2-1/2 (200 meios-lances) placar 1V 2E 3D
+  [base] Francesa de brancas: 0-1 (48 meios-lances) placar 1V 2E 4D
+  [base] Francesa de pretas: 1/2-1/2 (200 meios-lances) placar 1V 3E 4D
+  [base] Caro-Kann de brancas: 1-0 (71 meios-lances) placar 2V 3E 4D
+  [base] Caro-Kann de pretas: 0-1 (48 meios-lances) placar 3V 3E 4D
+  [base] Gambito da Dama recusado de brancas: 1-0 (107 meios-lances) placar 4V 3E 4D
+  [base] Gambito da Dama recusado de pretas: 1/2-1/2 (200 meios-lances) placar 4V 4E 4D
+  [base] India do Rei de brancas: 1-0 (69 meios-lances) placar 5V 4E 4D
+  [base] India do Rei de pretas: 0-1 (118 meios-lances) placar 6V 4E 4D
+  [base] Inglesa de brancas: 1-0 (79 meios-lances) placar 7V 4E 4D
+  [base] Inglesa de pretas: 1/2-1/2 (200 meios-lances) placar 7V 5E 4D
+  [base] Londres de brancas: 0-1 (132 meios-lances) placar 7V 5E 5D
+  [base] Londres de pretas: 0-1 (98 meios-lances) placar 8V 5E 5D
+  [base] Italiana de brancas: 1-0 (79 meios-lances) placar 9V 5E 5D
+  [base] Italiana de pretas: 1/2-1/2 (176 meios-lances) placar 9V 6E 5D
+  [base] Escandinava de brancas: 0-1 (190 meios-lances) placar 9V 6E 6D
+  [base] Escandinava de pretas: 1-0 (33 meios-lances) placar 9V 6E 7D
+  [base] Pirc de brancas: 0-1 (42 meios-lances) placar 9V 6E 8D
+  [base] Pirc de pretas: 1-0 (141 meios-lances) placar 9V 6E 9D
+  [base] Eslava de brancas: 0-1 (68 meios-lances) placar 9V 6E 10D
+  [base] Eslava de pretas: 1/2-1/2 (200 meios-lances) placar 9V 7E 10D
+  [base] Nimzo-India de brancas: 1-0 (63 meios-lances) placar 10V 7E 10D
+  [base] Nimzo-India de pretas: 0-1 (72 meios-lances) placar 11V 7E 10D
+  [base] Petroff de brancas: 1-0 (73 meios-lances) placar 12V 7E 10D
+  [base] Petroff de pretas: 1-0 (81 meios-lances) placar 12V 7E 11D
+  [base] Holandesa de brancas: 1-0 (91 meios-lances) placar 13V 7E 11D
+  [base] Holandesa de pretas: 1-0 (67 meios-lances) placar 13V 7E 12D
+  [base] Benoni de brancas: 1-0 (107 meios-lances) placar 14V 7E 12D
+  [base] Benoni de pretas: 0-1 (54 meios-lances) placar 15V 7E 12D
+  [base] Gambito do Rei aceito de brancas: 0-1 (28 meios-lances) placar 15V 7E 13D
+  [base] Gambito do Rei aceito de pretas: 0-1 (112 meios-lances) placar 16V 7E 13D
+  [base] Catala de brancas: 1/2-1/2 (131 meios-lances) placar 16V 8E 13D
+  [base] Catala de pretas: 0-1 (90 meios-lances) placar 17V 8E 13D
+  [base] Grunfeld de brancas: 1-0 (65 meios-lances) placar 18V 8E 13D
+  [base] Grunfeld de pretas: 1-0 (71 meios-lances) placar 18V 8E 14D
+base: 18V 8E 14D = 55.0% | pensamento nosso 442.9 s em 2190 buscas
+
+== com banco + cache aprendendo (cache comeca vazio) ==
+  [aprende] inicial de brancas: 1-0 (115 meios-lances) placar 1V 0E 0D
+  [aprende] inicial de pretas: 0-1 (90 meios-lances) placar 2V 0E 0D
+  [aprende] Ruy Lopez de brancas: 1-0 (75 meios-lances) placar 3V 0E 0D
+  [aprende] Ruy Lopez de pretas: 0-1 (60 meios-lances) placar 4V 0E 0D
+  [aprende] Siciliana Najdorf de brancas: 1-0 (95 meios-lances) placar 5V 0E 0D
+  [aprende] Siciliana Najdorf de pretas: 1/2-1/2 (200 meios-lances) placar 5V 1E 0D
+  [aprende] Francesa de brancas: 1-0 (59 meios-lances) placar 6V 1E 0D
+  [aprende] Francesa de pretas: 1-0 (45 meios-lances) placar 6V 1E 1D
+  [aprende] Caro-Kann de brancas: 0-1 (48 meios-lances) placar 6V 1E 2D
+  [aprende] Caro-Kann de pretas: 0-1 (68 meios-lances) placar 7V 1E 2D
+  [aprende] Gambito da Dama recusado de brancas: 0-1 (32 meios-lances) placar 7V 1E 3D
+  [aprende] Gambito da Dama recusado de pretas: 1-0 (53 meios-lances) placar 7V 1E 4D
+  [aprende] India do Rei de brancas: 1-0 (51 meios-lances) placar 8V 1E 4D
+  [aprende] India do Rei de pretas: 1/2-1/2 (200 meios-lances) placar 8V 2E 4D
+  [aprende] Inglesa de brancas: 1-0 (63 meios-lances) placar 9V 2E 4D
+  [aprende] Inglesa de pretas: 1-0 (45 meios-lances) placar 9V 2E 5D
+  [aprende] Londres de brancas: 1/2-1/2 (200 meios-lances) placar 9V 3E 5D
+  [aprende] Londres de pretas: 1-0 (97 meios-lances) placar 9V 3E 6D
+  [aprende] Italiana de brancas: 1-0 (45 meios-lances) placar 10V 3E 6D
+  [aprende] Italiana de pretas: 1/2-1/2 (200 meios-lances) placar 10V 4E 6D
+  [aprende] Escandinava de brancas: 1-0 (63 meios-lances) placar 11V 4E 6D
+  [aprende] Escandinava de pretas: 1/2-1/2 (200 meios-lances) placar 11V 5E 6D
+  [aprende] Pirc de brancas: 1/2-1/2 (200 meios-lances) placar 11V 6E 6D
+  [aprende] Pirc de pretas: 0-1 (74 meios-lances) placar 12V 6E 6D
+  [aprende] Eslava de brancas: 1/2-1/2 (54 meios-lances) placar 12V 7E 6D
+  [aprende] Eslava de pretas: 1/2-1/2 (200 meios-lances) placar 12V 8E 6D
+  [aprende] Nimzo-India de brancas: 0-1 (42 meios-lances) placar 12V 8E 7D
+  [aprende] Nimzo-India de pretas: 1-0 (95 meios-lances) placar 12V 8E 8D
+  [aprende] Petroff de brancas: 1-0 (83 meios-lances) placar 13V 8E 8D
+  [aprende] Petroff de pretas: 1-0 (195 meios-lances) placar 13V 8E 9D
+  [aprende] Holandesa de brancas: 1-0 (73 meios-lances) placar 14V 8E 9D
+  [aprende] Holandesa de pretas: 0-1 (80 meios-lances) placar 15V 8E 9D
+  [aprende] Benoni de brancas: 0-1 (66 meios-lances) placar 15V 8E 10D
+  [aprende] Benoni de pretas: 0-1 (86 meios-lances) placar 16V 8E 10D
+  [aprende] Gambito do Rei aceito de brancas: 1/2-1/2 (200 meios-lances) placar 16V 9E 10D
+  [aprende] Gambito do Rei aceito de pretas: 0-1 (72 meios-lances) placar 17V 9E 10D
+  [aprende] Catala de brancas: 1-0 (59 meios-lances) placar 18V 9E 10D
+  [aprende] Catala de pretas: 0-1 (74 meios-lances) placar 19V 9E 10D
+  [aprende] Grunfeld de brancas: 0-1 (54 meios-lances) placar 19V 9E 11D
+  [aprende] Grunfeld de pretas: 1/2-1/2 (200 meios-lances) placar 19V 10E 11D
+aprende: 19V 10E 11D = 60.0% | pensamento 367.4 s | banco 34 lances, cache 25 lances, buscas 1949
+cache apos aprender: 1948 posicoes, arquivo 46781 bytes
+
+== repeticao das mesmas aberturas, cache quente ==
+  [quente] inicial de brancas: 1-0 (41 meios-lances) placar 1V 0E 0D
+  [quente] inicial de pretas: 0-1 (78 meios-lances) placar 2V 0E 0D
+  [quente] Ruy Lopez de brancas: 1-0 (49 meios-lances) placar 3V 0E 0D
+  [quente] Ruy Lopez de pretas: 1-0 (85 meios-lances) placar 3V 0E 1D
+  [quente] Siciliana Najdorf de brancas: 0-1 (194 meios-lances) placar 3V 0E 2D
+  [quente] Siciliana Najdorf de pretas: 1-0 (95 meios-lances) placar 3V 0E 3D
+  [quente] Francesa de brancas: 1-0 (51 meios-lances) placar 4V 0E 3D
+  [quente] Francesa de pretas: 0-1 (126 meios-lances) placar 5V 0E 3D
+  [quente] Caro-Kann de brancas: 1-0 (73 meios-lances) placar 6V 0E 3D
+  [quente] Caro-Kann de pretas: 0-1 (24 meios-lances) placar 7V 0E 3D
+  [quente] Gambito da Dama recusado de brancas: 1-0 (87 meios-lances) placar 8V 0E 3D
+  [quente] Gambito da Dama recusado de pretas: 0-1 (102 meios-lances) placar 9V 0E 3D

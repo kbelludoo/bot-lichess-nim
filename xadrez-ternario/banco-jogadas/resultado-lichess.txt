@@ -1,0 +1,26 @@
+== explorador Lichess offline x nossa busca (20 aberturas) ==
+inicial: nossa d2d4 (82 cp) | mestres c2c4 55.5% em 206316 partidas | jogadores sem amostra | nuvem e2e4 19 cp
+Ruy Lopez: nossa b5c6 (22 cp) | mestres b5a4 55.3% em 112756 partidas | jogadores sem amostra | nuvem b5a4 21 cp
+Siciliana Najdorf: nossa d4f5 (49 cp) | mestres f1d3 54.3% em 1621 partidas | jogadores sem amostra | nuvem c1e3 25 cp
+Francesa: nossa e5f6 (225 cp) | mestres sem amostra | jogadores sem amostra | nuvem sem avaliacao
+Caro-Kann: nossa e4g3 (144 cp) | mestres e4c5 55.6% em 689 partidas | jogadores sem amostra | nuvem sem avaliacao
+Gambito da Dama recusado: nossa c4d5 (70 cp) | mestres e2e3 57.1% em 4132 partidas | jogadores sem amostra | nuvem sem avaliacao
+India do Rei: nossa a2a3 (59 cp) | mestres h2h3 59.8% em 6545 partidas | jogadores sem amostra | nuvem h2h3 55 cp
+Inglesa: nossa c4d5 (18 cp) | mestres c4d5 52.5% em 4338 partidas | jogadores sem amostra | nuvem sem avaliacao
+Londres: nossa f1b5 (22 cp) | mestres b1d2 56.1% em 1106 partidas | jogadores sem amostra | nuvem sem avaliacao
+Italiana: nossa d2d4 (101 cp) | mestres d2d3 53.3% em 10710 partidas | jogadores sem amostra | nuvem sem avaliacao
+Escandinava: nossa g1f3 (79 cp) | mestres c1d2 58.8% em 311 partidas | jogadores sem amostra | nuvem sem avaliacao
+Pirc: nossa a2a3 (70 cp) | mestres c1e3 58.5% em 983 partidas | jogadores sem amostra | nuvem sem avaliacao
+Eslava: nossa f3e5 (69 cp) | mestres a2a4 57.6% em 17638 partidas | jogadores sem amostra | nuvem sem avaliacao
+Nimzo-India: nossa g1e2 (61 cp) | mestres c1d2 53.8% em 1754 partidas | jogadores sem amostra | nuvem sem avaliacao
+Petroff: nossa d2d4 (73 cp) | mestres f1d3 63.0% em 677 partidas | jogadores sem amostra | nuvem sem avaliacao
+Holandesa: nossa c4d5 (59 cp) | mestres d1c2 71.9% em 80 partidas | jogadores sem amostra | nuvem c1f4 46 cp
+Benoni: nossa e2e4 (109 cp) | mestres c1f4 60.9% em 32 partidas | jogadores sem amostra | nuvem sem avaliacao
+Gambito do Rei aceito: nossa f3e5 (40 cp) | mestres f3g5 50.0% em 21 partidas | jogadores sem amostra | nuvem sem avaliacao
+Catala: nossa c4d5 (78 cp) | mestres g1f3 57.3% em 4321 partidas | jogadores sem amostra | nuvem sem avaliacao
+Grunfeld: nossa g1f3 (208 cp) | mestres sem amostra | jogadores sem amostra | nuvem sem avaliacao
+
+cobertura mestres: 18/20 | jogadores: 0/20 | nuvem: 5/20
+nosso lance = melhor dos mestres: 1/20
+nota nossa x nuvem: diferenca media 21. cp, mesmo sinal em 5/5
+uso: so offline, construindo o livro; ao vivo em partida valendo seria assistencia externa, fora do desenho

@@ -1,0 +1,45 @@
+== fase 5: grande no Daytona, pequena destilada para a Oracle ==
+criterio previo: pequena destilada so e candidata se erro < 106.6 cp
+  no teste fase 4 E placar contra Stockfish 1600 > 36.2% (C4v fase 4),
+  5000 nos/lance, 20 aberturas pareadas.
+receita: votos int8, 25 epocas, lote 128, lr cosseno, checkpoint
+  pelo melhor val; dataset fase 4 intocado (840k treino/40k teste).
+ternario nasce ternario; destilacao e imitacao de nota, sem
+  converter peso.
+
+grandes treinadas no Daytona (2 sementes cada tamanho tentadas):
+G512 seed+0: MAE 99.1 cp, sinal 88.1%, 84907 bytes, 119481 aval/s
+  (medido na caixinha), treino 152s, melhor epoca 25 (val 97.4)
+G512 seed+1: MAE 101.3 cp, sinal 86.7%, 84907 bytes, 101817 aval/s,
+  treino 196s, melhor epoca 24 (val 98.8)
+G1024 25 epocas: 3 tentativas morreram por conexao da caixinha
+  fechada aos ~5 min (limite conhecido do exec); com 15 epocas
+  coube: MAE 100.7 cp, sinal 87.8%, 169796 bytes, 52297 aval/s,
+  treino 224s, melhor epoca 12 (val 98.3). Receita de 15 epocas
+  declarada, nao comparavel 1:1 com as de 25.
+melhor grande pela validacao: G512 seed+0 (val 97.4 cp).
+
+destilacao da G512 para a pequena 128 (mistura no ajuste:
+  alpha*nota da grande + (1-alpha)*rotulo NNUE; val/teste so NNUE):
+alpha=0.25 seed+0: MAE 109.3 cp, sinal 85.2%, val 106.4 (Daytona)
+alpha=0.50 seed+0: MAE 110.2 cp, sinal 85.4%, val 106.9 (local)
+alpha=0.50 seed+1: MAE 110.1 cp, sinal 85.8%, val 107.1 (Daytona)
+alpha=1.00 seed+0: MAE 111.0 cp, sinal 85.4%, val 108.6 (Daytona)
+escolhida pela validacao: alpha=0.25 (pesos_P128d.bin).
+
+partidas contra Stockfish 1600, 5000 nos/lance, 40 partidas cada:
+| C4v atual (128)  | 11V 8E 21D | 15.0/40 (37.5%) |
+| G512 grande      | 21V 4E 15D | 23.0/40 (57.5%) |
+| P128d destilada  | 10V 5E 25D | 12.5/40 (31.2%) |
+lances ilegais: 0; travamentos: 0.
+(C4v na fase 4 tinha feito 36.2%; refeita aqui, 37.5%.)
+
+veredito: criterio NAO passou. A destilada erra mais (109.3 > 106.6)
+  e pontua menos (31.2% < 36.2%) que a C4v. Encolher da grande
+  para 128 por imitacao de nota, nesta receita, perdeu o ganho.
+  A grande G512 em si e a rede mais forte ate aqui: erro 99.1 cp
+  e 57.5% contra o 1600, com 85 KB e ~119 mil aval/s na caixinha.
+  Nada foi promovido ao bot; decisao volta ao usuario, junto com
+  o teste de profundidade em paralelo. Opcao natural: a propria
+  G512 na Oracle (85 KB, avaliacao ~3x mais lenta que a 128, mas
+  ainda leve) em vez da destilada.

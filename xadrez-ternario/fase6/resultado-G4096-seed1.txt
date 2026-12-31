@@ -1,0 +1,1 @@
+G4096 seed+1: H=4096 teste fase4 MAE 99.9 cp sinal 88.0% (n=35094), 679134 bytes, 15427. aval/s, treino 1090.s, melhor epoca 25 (val 98.2 cp)

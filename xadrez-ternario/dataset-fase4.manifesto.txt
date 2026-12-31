@@ -1,0 +1,22 @@
+dataset fase 4 (jogos reais do Lichess + sparring local)
+professor: NNUE pura do Stockfish 16 (eval, sem busca; xeque fora)
+rotulagem em massa: 4 caixinhas Daytona em paralelo, Stockfish
+  embutido no binario nosso, prazo de auto-apagar em todas
+semente: 20261231
+treino: 840000 posicoes de 32603 partidas
+teste: 40000 posicoes de 1561 partidas (outras)
+fontes no dataset:
+  sparring: 1309 posicoes
+  banco: 682969 posicoes
+  bot: 96471 posicoes
+  publico: 99251 posicoes
+nota media absoluta do professor: 219. cp (corte +-1500)
+origem: bot kbelludoo 3970 partidas publicas terminadas via API,
+  amostra publica maia1 6000 partidas, banco publico mensal
+  2026-11 amostra parcial de 96 MB com filtro rating medio >= 1500
+  e ritmo >= 180s, sparring local ternaria x ternaria 40 partidas
+extracao: a partir do meio-lance 12 (sparring: 6), a cada 2, teto
+  40 posicoes/partida, fora de xeque, deduplicado por id da partida
+formato dataset-fase4.bin: magic XDT3, professor(-1=NNUE)/treino/teste
+  int32, depois por posicao: partida int32, split int8 (0/1),
+  rotulo int16 cp brancas, nfeat uint8, feats int16[n]

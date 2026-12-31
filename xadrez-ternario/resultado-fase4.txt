@@ -1,0 +1,46 @@
+== fase 4: ternaria com jogos reais do Lichess + sparring ==
+pedido: PEDIDO-FASE4.md, corretor-cego 98/100, exit 0
+dataset: 880000 posicoes (840000 treino de 32603 partidas,
+  40000 teste de 1561 partidas), split por partida conferido 100%
+fontes: banco publico 682969, bot kbelludoo 96471, publico maia1
+  99251, sparring ternaria x ternaria 1309
+extraidas no total: 1019987 posicoes de 39964 partidas
+rotulagem: NNUE pura, 4 caixinhas Daytona em paralelo, 220000
+  posicoes cada em 47-63s dentro da caixinha, cerca de 2 min de
+  parede por lote com subida e descida; piloto local 585 pos/s
+profundo: 3000 posicoes do teste, busca profundidade 16 em 4
+  caixinhas Daytona, diferenca media contra NNUE pura 89.3 cp
+
+| variante | MAE teste fase4 | sinal fase4 | MAE teste fase3 | sinal fase3 | bytes |
+|---|---|---|---|---|---|
+| C4 (BitLinear/QAT, 25 ep local) | 143.3 | 77.4% | 189.9 | 85.2% | 21239 |
+| C4v seed0 (votos) | 106.6 | 86.3% | 162.4 | 89.3% | 21239 |
+| C4v seed1 (votos) | 109.6 | 85.3% | 172.1 | 88.4% | 21239 |
+| C2 fase3 (votos) | 136.5 | 78.1% | 138.1 | 90.8% | 21239 |
+| C3 fase3 (BitLinear) | 172.8 | 70.5% | 159.4 | 87.6% | 21239 |
+| D2 fase3 (larga) | 136.7 | 78.5% | 134.1 | 91.4% | 84907 |
+
+curva de aprendizado C4v, mesma receita e semente, teste intocado:
+| dados de ajuste | MAE teste fase4 | sinal | ganho do salto |
+|---|---|---|---|
+| 100000 | 120.0 | 84.1% | - |
+| 300000 | 110.7 | 85.3% | -9.3 cp |
+| 600000 | 110.7 | 85.0% | 0.0 cp |
+| 755503 (840000 treino) | 106.6 | 86.3% | -4.1 cp |
+sparring curva: fatia 100k x completa 12V 5E 23D, 36.2% para a menor
+
+partidas, 5000 nos/lance, 20 aberturas pareadas:
+| nossa-C4v x Stockfish1320 | 25V 5E 10D | 27.5/40 (68.8%) |
+| nossa-C4v x Stockfish1600 (escada) | 10V 9E 21D | 14.5/40 (36.2%) |
+| nossa-C4v x nossa-C2 (sparring) | 25V 4E 11D | 27.0/40 (67.5%) |
+| nossa-C2 x nossa-C3 (sparring inicial) | 24V 7E 9D | 27.5/40 (68.8%) |
+lances ilegais: 0; travamentos: 0
+escada parou em 1600 pela regra previa de subir so com >=40%;
+2000 nao foi tentado, sem promessa de alcancar o maximo
+
+criterio previo: C4 bater 159.4 cp no teste da fase3 e >=50%
+  contra Stockfish 1320. C4v fez 162.4 cp no teste fase3 (nao
+  bateu por 3.0 cp) e 68.8% contra 1320 (passou com folga).
+  Leitura: dado real mudou a distribuicao; no teste real a C4v
+  erra 106.6 contra 136.5 da C2, e em partida ela e a mais forte
+  das ternarias ate aqui.

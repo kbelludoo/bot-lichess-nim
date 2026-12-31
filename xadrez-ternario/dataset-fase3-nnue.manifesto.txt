@@ -1,0 +1,12 @@
+dataset fase 3 (destilacao Stockfish 16, UCI)
+professor: NNUE pura (eval, sem busca; ordem do usuario)
+semente: 20261230
+origem: auto-jogo nosso (juizas A/C/D, 400 nos, 10% aleatorio) das 20
+  aberturas da fase 2 com variacao inicial + partidas contra
+  Stockfish Elo 1320 (1000 nos); teto 44 posicoes/partida
+treino: 300000 posicoes de 7290 partidas
+teste: 30000 posicoes de 726 partidas (outras)
+nota media absoluta do professor: 420. cp (corte +-1500)
+formato dataset-fase3-nnue.bin: magic XDT3, professor(-1=NNUE)/treino/teste
+  int32, depois por posicao: partida int32, split int8 (0/1),
+  rotulo int16 cp brancas, nfeat uint8, feats int16[n]

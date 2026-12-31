@@ -1,0 +1,15 @@
+== fase 3: treino ternario (professor NNUE pura, eval; float cortada por ordem do usuario) ==
+C3 ativacao int8: MAE 159.5 cp, sinal 87.6%, 80578. aval/s
+C2 ativacao int8: MAE 138.1 cp, sinal 90.8%, 55917. aval/s
+D2 ativacao int8: MAE 134.1 cp, sinal 91.4%, 13051. aval/s
+
+| variante | MAE teste (cp) | sinal | arquivo (bytes) | aval/s | treino (s) | melhor epoca (val) |
+|---|---|---|---|---|---|---|
+| C3 | 159.4 | 87.6% (n=28837) | 21239 | 81948. | 1076. | 8 (165.0 cp) |
+| C2 | 138.1 | 90.8% (n=28837) | 21239 | 56440. | 163. | 28 (142.2 cp) |
+| D2 | 134.1 | 91.4% (n=28837) | 84907 | 20332. | 687. | 36 (139.2 cp) |
+
+float A2 cortada por ordem do usuario; criterio de erro contra float nao se aplica mais
+criterio previo (metodo): C3 pelo menos 10% abaixo de C2 (124.3 cp): C3=159.4 -> NAO PASSA
+D2 larga contra C2: D2=134.1 cp, C2=138.1 cp
+C3 e C2 entram nas partidas contra Stockfish 1320 (regua fase 2: C fez 62.5%)

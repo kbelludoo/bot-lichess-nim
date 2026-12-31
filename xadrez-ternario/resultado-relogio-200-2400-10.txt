@@ -1,0 +1,13 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[11] Escandinava nossa de brancas: 0-1 (xeque-mate, 96 meios) | 0V 0E 1D
+[11] Escandinava nossa de pretas: 1-0 (xeque-mate, 49 meios) | 0V 0E 2D
+[12] Pirc nossa de brancas: 0-1 (xeque-mate, 184 meios) | 0V 0E 3D
+[12] Pirc nossa de pretas: 1-0 (xeque-mate, 69 meios) | 0V 0E 4D
+[13] Eslava nossa de brancas: 0-1 (xeque-mate, 62 meios) | 0V 0E 5D
+[13] Eslava nossa de pretas: 1-0 (xeque-mate, 191 meios) | 0V 0E 6D
+[14] Nimzo-India nossa de brancas: 0-1 (xeque-mate, 38 meios) | 0V 0E 7D
+[14] Nimzo-India nossa de pretas: 1-0 (xeque-mate, 129 meios) | 0V 0E 8D
+[15] Petroff nossa de brancas: 1-0 (xeque-mate, 135 meios) | 1V 0E 8D
+[15] Petroff nossa de pretas: 1-0 (xeque-mate, 121 meios) | 1V 0E 9D
+RESUMO movetimeMs=200 sfElo=2400 aberturas=10..14 jogos=10 V=1 E=0 D=9 pct=10.0 nossaLances=535 nossaTempoS=106.15 nossaMsPorLance=198.4 nossaProfMedia=9.93 nossaProfMediana=9 nossaNosPorLance=286958 nossaNosPorSegundo=1446279 sfLances=539 sfTempoS=105.00 sfMsPorLance=194.8 sfProfMedia=26.12 sfProfMediana=15 sfNosPorLance=307245 sfNosPorSegundo=1577228 paredeS=211.2 ilegais=0
+exit=0

@@ -1,0 +1,83 @@
+== banco de melhores jogadas: prova ==
+criterio previo em CRITERIO.md
+chess.mbvmdb: 4240 sequencias ECO, 3335 rejogadas inteiras, 905 quebradas, 4925 posicoes indexadas, carga em 10.16 s
+  cobertura inicial: banco joga e2e4 (1834 linhas)
+  cobertura Ruy Lopez: banco joga b5a4 (122 linhas)
+  cobertura Siciliana Najdorf: banco joga c1g5 (14 linhas)
+  cobertura Francesa: sem lance de banco, rede decide
+  cobertura Caro-Kann: banco joga e4g3 (7 linhas)
+  cobertura Gambito da Dama recusado: banco joga e2e3 (14 linhas)
+  cobertura India do Rei: banco joga g1f3 (30 linhas)
+  cobertura Inglesa: sem lance de banco, rede decide
+  cobertura Londres: sem lance de banco, rede decide
+  cobertura Italiana: banco joga d2d4 (18 linhas)
+  cobertura Escandinava: banco joga g1f3 (3 linhas)
+  cobertura Pirc: banco joga f1e2 (4 linhas)
+  cobertura Eslava: banco joga a2a4 (17 linhas)
+  cobertura Nimzo-India: banco joga f1d3 (15 linhas)
+  cobertura Petroff: banco joga d2d4 (16 linhas)
+  cobertura Holandesa: sem lance de banco, rede decide
+  cobertura Benoni: banco joga e2e4 (14 linhas)
+  cobertura Gambito do Rei aceito: banco joga f3e5 (19 linhas)
+  cobertura Catala: banco joga g1f3 (5 linhas)
+  cobertura Grunfeld: sem lance de banco, rede decide
+cobertura: 15/20 aberturas
+consulta ao banco: 17.9 us media (100 mil consultas, sink 12200000)
+seguindo so o banco desde o inicio: 23 meios-lances sem pensar
+limpeza: teto 100, apos 500 registros restam 100 posicoes, arquivo 2405 bytes
+
+== sem banco nem cache (40 partidas x Stockfish 1600) ==
+base: 18V 8E 14D = 55.0% | pensamento nosso 442.9 s em 2190 buscas
+
+== com banco + cache aprendendo (cache comeca vazio) ==
+aprende: 19V 10E 11D = 60.0% | pensamento 367.4 s | banco 34 lances, cache 25 lances, buscas 1949
+cache apos aprender: 2515 posicoes, arquivo 60389 bytes
+
+== repeticao das mesmas aberturas, cache quente ==
+  [quente] inicial de brancas: 0-1 (102 meios-lances) placar 0V 0E 1D
+  [quente] inicial de pretas: 1/2-1/2 (200 meios-lances) placar 0V 1E 1D
+  [quente] Ruy Lopez de brancas: 0-1 (148 meios-lances) placar 0V 1E 2D
+  [quente] Ruy Lopez de pretas: 1-0 (73 meios-lances) placar 0V 1E 3D
+  [quente] Siciliana Najdorf de brancas: 1-0 (83 meios-lances) placar 1V 1E 3D
+  [quente] Siciliana Najdorf de pretas: 1-0 (105 meios-lances) placar 1V 1E 4D
+  [quente] Francesa de brancas: 0-1 (96 meios-lances) placar 1V 1E 5D
+  [quente] Francesa de pretas: 0-1 (156 meios-lances) placar 2V 1E 5D
+  [quente] Caro-Kann de brancas: 1-0 (75 meios-lances) placar 3V 1E 5D
+  [quente] Caro-Kann de pretas: 0-1 (104 meios-lances) placar 4V 1E 5D
+  [quente] Gambito da Dama recusado de brancas: 0-1 (196 meios-lances) placar 4V 1E 6D
+  [quente] Gambito da Dama recusado de pretas: 0-1 (68 meios-lances) placar 5V 1E 6D
+  [quente] India do Rei de brancas: 1/2-1/2 (157 meios-lances) placar 5V 2E 6D
+  [quente] India do Rei de pretas: 0-1 (92 meios-lances) placar 6V 2E 6D
+  [quente] Inglesa de brancas: 1-0 (99 meios-lances) placar 7V 2E 6D
+  [quente] Inglesa de pretas: 0-1 (160 meios-lances) placar 8V 2E 6D
+  [quente] Londres de brancas: 0-1 (100 meios-lances) placar 8V 2E 7D
+  [quente] Londres de pretas: 1-0 (33 meios-lances) placar 8V 2E 8D
+  [quente] Italiana de brancas: 0-1 (98 meios-lances) placar 8V 2E 9D
+  [quente] Italiana de pretas: 0-1 (34 meios-lances) placar 9V 2E 9D
+  [quente] Escandinava de brancas: 1-0 (71 meios-lances) placar 10V 2E 9D
+  [quente] Escandinava de pretas: 0-1 (56 meios-lances) placar 11V 2E 9D
+  [quente] Pirc de brancas: 1/2-1/2 (200 meios-lances) placar 11V 3E 9D
+  [quente] Pirc de pretas: 1-0 (115 meios-lances) placar 11V 3E 10D
+  [quente] Eslava de brancas: 0-1 (192 meios-lances) placar 11V 3E 11D
+  [quente] Eslava de pretas: 0-1 (74 meios-lances) placar 12V 3E 11D
+  [quente] Nimzo-India de brancas: 1-0 (57 meios-lances) placar 13V 3E 11D
+  [quente] Nimzo-India de pretas: 1-0 (87 meios-lances) placar 13V 3E 12D
+  [quente] Petroff de brancas: 1-0 (75 meios-lances) placar 14V 3E 12D
+  [quente] Petroff de pretas: 0-1 (70 meios-lances) placar 15V 3E 12D
+  [quente] Holandesa de brancas: 0-1 (54 meios-lances) placar 15V 3E 13D
+  [quente] Holandesa de pretas: 0-1 (54 meios-lances) placar 16V 3E 13D
+  [quente] Benoni de brancas: 1/2-1/2 (200 meios-lances) placar 16V 4E 13D
+  [quente] Benoni de pretas: 0-1 (74 meios-lances) placar 17V 4E 13D
+  [quente] Gambito do Rei aceito de brancas: 1-0 (61 meios-lances) placar 18V 4E 13D
+  [quente] Gambito do Rei aceito de pretas: 0-1 (82 meios-lances) placar 19V 4E 13D
+  [quente] Catala de brancas: 1/2-1/2 (200 meios-lances) placar 19V 5E 13D
+  [quente] Catala de pretas: 1-0 (175 meios-lances) placar 19V 5E 14D
+  [quente] Grunfeld de brancas: 1-0 (105 meios-lances) placar 20V 5E 14D
+  [quente] Grunfeld de pretas: 1-0 (61 meios-lances) placar 20V 5E 15D
+quente: 20V 5E 15D = 56.2% | pensamento 415.0 s | banco 27 lances, cache 26 lances, buscas 2069
+
+== veredito contra o criterio previo ==
+cobertura 15/20 (meta >= 15): PASSA
+tempo quente 415.0 s contra base 442.9 s, economia 6.3% (meta >= 30%): NAO PASSA
+placar quente 56.2% contra base 55.0% (meta: nao pior que 10 pp): PASSA
+lances ilegais/falhas: 0

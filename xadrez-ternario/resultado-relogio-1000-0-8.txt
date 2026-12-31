@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[9] Londres nossa de brancas: 0-1 (xeque-mate, 42 meios) | 0V 0E 1D
+[9] Londres nossa de pretas: 1-0 (xeque-mate, 75 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=8..8 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=58 nossaTempoS=58.07 nossaMsPorLance=1001.2 nossaProfMedia=10.00 nossaProfMediana=9 nossaNosPorLance=691994 nossaNosPorSegundo=691164 sfLances=59 sfTempoS=53.39 sfMsPorLance=905.0 sfProfMedia=53.29 sfProfMediana=21 sfNosPorLance=651554 sfNosPorSegundo=719949 paredeS=111.5 ilegais=0
+exit=0

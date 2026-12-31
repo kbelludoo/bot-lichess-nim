@@ -1,0 +1,1 @@
+G512 seed+1: H=512 teste fase4 MAE 101.3 cp sinal 86.7% (n=35094), 84907 bytes, 101817. aval/s, treino 196.s, melhor epoca 24 (val 98.8 cp)

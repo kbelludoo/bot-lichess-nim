@@ -1,0 +1,36 @@
+# Pesos, datasets e bancos ficam fora do Git (regeneráveis pelo código)
+*.bin
+*.mbvmdb
+*.ndjson
+*.pgn
+*.zst
+*.part
+*.log
+*.tar.gz
+memoria-*.txt
+memoria-*.log
+# Binários compilados
+experimento
+fase3
+fase4
+fase4-daytona
+motor
+relogio
+relogio-daytona
+profundidade
+fase5/fase5
+fase5/fase5d
+fase6/fase6
+banco-jogadas/banco
+banco-jogadas/lichess
+banco-jogadas/livro_mestres
+banco-jogadas/motor_livro
+conector-lichess/bin/lichess_connector
+otimizacao/bancada_*
+otimizacao/motor_base
+otimizacao/motor_forte
+otimizacao/motor_ponder
+otimizacao/motor_rapido
+otimizacao/genbench
+troca-lichess/xadrez-ternario
+nimcache/

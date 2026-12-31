@@ -1,0 +1,5 @@
+aberturas: 20 posicoes validadas (reis, lances legais, rei adversario fora de xeque)
+[10] Italiana nossa de brancas: 0-1 (xeque-mate, 106 meios) | 0V 0E 1D
+[10] Italiana nossa de pretas: 1-0 (xeque-mate, 51 meios) | 0V 0E 2D
+RESUMO movetimeMs=1000 sfElo=0 aberturas=9..9 jogos=2 V=0 E=0 D=2 pct=0.0 nossaLances=78 nossaTempoS=78.08 nossaMsPorLance=1001.1 nossaProfMedia=10.77 nossaProfMediana=11 nossaNosPorLance=1123222 nossaNosPorSegundo=1122028 sfLances=79 sfTempoS=72.66 sfMsPorLance=919.8 sfProfMedia=45.91 sfProfMediana=22 sfNosPorLance=1066578 sfNosPorSegundo=1159602 paredeS=150.8 ilegais=0
+exit=0
