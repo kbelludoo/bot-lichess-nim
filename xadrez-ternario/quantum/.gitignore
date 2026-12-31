@@ -1,0 +1,14 @@
+/core_windows.nim
+/*.exe
+/*.bin
+/*.key
+/*.pem
+/apikey.json
+/.env*
+/positions.json
+/custom_positions.json
+/nim_ibm_status.json
+/nimcache/
+/tmp/
+/*.lock
+/nim_ibm_metrics.json
