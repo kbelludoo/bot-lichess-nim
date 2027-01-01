@@ -785,6 +785,86 @@ proc isCaptureMove(st: State, m: Move): bool =
   st.board[m.toSq] != 0 or
     (abs(st.board[m.fromSq]) == 1 and m.toSq == st.epSq)
 
+proc hasLegalMove(st: State): bool =
+  ## Existe algum lance legal? Varredura com saida no primeiro
+  ## candidato legal (gerar todos os pseudo-lances em todo no de
+  ## quietude derrubava o NPS); usado so onde uma poda/stand-pat
+  ## devolveria nota sem enumerar lances, para nao pontuar
+  ## afogamento como avaliacao estatica. Se a varredura nao achar
+  ## nada, cai para a enumeracao completa (cobre roque como unico
+  ## lance e posicoes com tudo cravado, casos raros).
+  proc legal(st: State, m: Move): bool =
+    let child = makeMove(st, m)
+    not isAttacked(child.board,
+                   int(if st.white: child.wk else: child.bk),
+                   not st.white)
+  for pass in 0 .. 1:
+   for sq in 0 ..< 64:
+    let p = st.board[sq]
+    if p == 0 or (p > 0) != st.white: continue
+    # peoes primeiro: avanco de peao e o lance legal mais comum
+    if (pass == 0) != (abs(p) == 1): continue
+    let f = sq mod 8
+    let r = sq div 8
+    case abs(p)
+    of 1:  # peao: avanco, avanco duplo, capturas (incl. ep)
+      let dir = if st.white: 8 else: -8
+      let startRank = if st.white: 1 else: 6
+      let promoRank = if st.white: 7 else: 0
+      let one = sq + dir
+      if one in 0 .. 63 and st.board[one] == 0:
+        let promo = if one div 8 == promoRank: 5'i8 else: 0'i8
+        if legal(st, Move(fromSq: int16(sq), toSq: int16(one),
+                          promo: promo)): return true
+        let two = sq + 2 * dir
+        if r == startRank and st.board[two] == 0 and
+           legal(st, Move(fromSq: int16(sq), toSq: int16(two),
+                          promo: 0)): return true
+      for df in [-1, 1]:
+        let nf = f + df
+        if nf < 0 or nf > 7: continue
+        let to = sq + dir + df
+        if to < 0 or to > 63: continue
+        let t = st.board[to]
+        if (t != 0 and (t > 0) != st.white) or to == int(st.epSq):
+          let promo = if to div 8 == promoRank: 5'i8 else: 0'i8
+          if legal(st, Move(fromSq: int16(sq), toSq: int16(to),
+                            promo: promo)): return true
+    of 2, 6:  # cavalo e rei: saltos
+      let offs = if abs(p) == 2:
+                   [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2),
+                    (2, -1), (-1, -2), (-2, -1)]
+                 else:
+                   [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1),
+                    (1, -1), (-1, 1), (-1, -1)]
+      for (df, dr) in offs:
+        let nf = f + df
+        let nr = r + dr
+        if nf < 0 or nf > 7 or nr < 0 or nr > 7: continue
+        let to = nr * 8 + nf
+        let t = st.board[to]
+        if t != 0 and (t > 0) == st.white: continue
+        if legal(st, Move(fromSq: int16(sq), toSq: int16(to),
+                          promo: 0)): return true
+    else:  # deslizantes
+      for (df, dr) in [(1, 1), (1, -1), (-1, 1), (-1, -1),
+                       (1, 0), (-1, 0), (0, 1), (0, -1)]:
+        let diag = df != 0 and dr != 0
+        if diag and abs(p) == 4: continue
+        if not diag and abs(p) == 3: continue
+        var nf = f + df
+        var nr = r + dr
+        while nf in 0 .. 7 and nr in 0 .. 7:
+          let to = nr * 8 + nf
+          let t = st.board[to]
+          if t != 0 and (t > 0) == st.white: break
+          if legal(st, Move(fromSq: int16(sq), toSq: int16(to),
+                            promo: 0)): return true
+          if t != 0: break
+          nf += df
+          nr += dr
+  legalMoves(st).len > 0
+
 proc isDrawish(s: var Searcher, st: State): bool =
   if st.halfmove >= 100: return true
   if insufficientMaterial(st): return true
@@ -844,6 +924,7 @@ proc negamax(s: var Searcher, st: State, depthIn, alphaIn, betaIn,
     haveStatic = true
     # poda reversa de futilidade: posicao boa demais para este beta
     if staticEval - 90 * depth >= beta:
+      if beta > 0 and not hasLegalMove(st): return 0
       return staticEval
     # razoring: posicao ruim demais, confirma na quietude
     if depth <= 2 and staticEval + 300 * depth < alpha:
@@ -876,6 +957,7 @@ proc negamax(s: var Searcher, st: State, depthIn, alphaIn, betaIn,
       s.path.setLen(s.path.len - 1)
       if s.stop: return 0
       if sc >= beta:
+        if beta > 0 and not hasLegalMove(st): return 0
         return if sc > MateScore - 1000: beta else: sc
   var list: MoveList
   genPseudo(st, list)
@@ -987,7 +1069,12 @@ proc qsearch(s: var Searcher, st: State, alphaIn, beta, ply: int): int =
   else:
     if ply > 0 and isDrawish(s, st): return 0
     best = evalStm(s, st, ply)
-    if best >= beta: return best
+    if best >= beta:
+      # stand-pat nao vale em afogamento: empate exato e 0. Com
+      # beta <= 0 o corte continua valido como limite; com beta
+      # positivo confirma que existe lance antes de cortar.
+      if beta <= 0 or hasLegalMove(st): return best
+      return 0
     if best > alpha: alpha = best
   var list: MoveList
   genPseudo(st, list, capturesOnly = not checked)
@@ -1018,8 +1105,11 @@ proc qsearch(s: var Searcher, st: State, alphaIn, beta, ply: int): int =
     if score > alpha: alpha = score
     if alpha >= beta: break
   s.path.setLen(s.path.len - 1)
-  if checked and legal == 0:
-    return -MateScore + ply
+  if legal == 0:
+    if checked: return -MateScore + ply
+    # nenhuma captura legal enumerada: pode ser afogamento (empate)
+    # ou so lances quietos/poda delta; confirma antes do stand-pat
+    if not hasLegalMove(st): return 0
   best
 
 proc searchRoot(s: var Searcher, st: State, nodeLimit: int,
@@ -1107,8 +1197,31 @@ type
     score, depth, nodes: int32
 
 proc chaveBanco(st: State): uint64 =
+  ## Chave legada do livro dos mestres: o arquivo publicado foi
+  ## construido cancelando o en passant, entao ela NAO muda aqui.
   result = st.hash
   if st.epSq >= 0: result = result xor ZEp[int(st.epSq) mod 8]
+
+const CacheRulesRev = 1'u64
+  ## Revisao das regras/busca que geram o cache de melhores jogadas.
+  ## Subir quando uma correcao mudar a nota/lance esperado (ex.:
+  ## terminal na fronteira), para nao reaproveitar registro obsoleto.
+
+proc chaveCache(st: State, pesosFingerprint: uint64): uint64 =
+  ## Chave propria do cache: hash completo (en passant incluido,
+  ## posicao com ep nunca colide com a mesma sem ep) amarrado a
+  ## impressao dos pesos e a revisao das regras.
+  st.hash xor pesosFingerprint xor
+    (CacheRulesRev * 0x9E3779B97F4A7C15'u64)
+
+proc impressaoPesos(path: string): uint64 =
+  ## FNV-1a dos bytes do arquivo de pesos; 0 se nao der para ler.
+  try:
+    result = 14695981039346656037'u64
+    for ch in readFile(path):
+      result = (result xor uint64(ord(ch))) * 1099511628211'u64
+  except CatchableError:
+    result = 0
 
 proc lerU64(buf: string, pos: int): uint64 =
   for i in 0 ..< 8:
@@ -1167,15 +1280,25 @@ proc lanceLivro(livro: Table[uint64, seq[LivroRec]], st: State):
                            promo: int8(r.promo)), r)
 
 const CacheCap = 50000
-proc carregarCache(): Table[uint64, CacheRec] =
+const CacheFileVersion = 4
+  ## v4: chave com en passant + fingerprint dos pesos + revisao.
+  ## Arquivo v3 (chave legada sem ep) e invalidado na carga.
+proc caminhoCache(path: string): string =
+  if path.len > 0: path
+  else: getAppDir() / "melhores-jogadas.mbvmdb"
+
+proc carregarCache(path = ""): Table[uint64, CacheRec] =
   result = initTable[uint64, CacheRec]()
   try:
-    let path = getAppDir() / "melhores-jogadas.mbvmdb"
+    let path = caminhoCache(path)
     if not fileExists(path):
-      writeFile(path, "MBVM" & chr(3))
+      writeFile(path, "MBVM" & chr(CacheFileVersion))
       return
     let data = readFile(path)
-    if data.len < 5 or data[0 .. 3] != "MBVM": return
+    if data.len < 5 or data[0 .. 3] != "MBVM" or
+       ord(data[4]) != CacheFileVersion:
+      writeFile(path, "MBVM" & chr(CacheFileVersion))
+      return
     var pos = 5
     while pos + 24 <= data.len:
       let r = CacheRec(
@@ -1193,9 +1316,11 @@ proc carregarCache(): Table[uint64, CacheRec] =
     discard
 
 proc gravarCache(cache: var Table[uint64, CacheRec], st: State,
-                 m: Move, score, depth, nodes, phase: int) =
+                 m: Move, score, depth, nodes, phase: int,
+                 pesosFingerprint: uint64, path = "") =
   try:
-    let r = CacheRec(hash: chaveBanco(st), fromSq: uint8(m.fromSq),
+    let r = CacheRec(hash: chaveCache(st, pesosFingerprint),
+                     fromSq: uint8(m.fromSq),
                      toSq: uint8(m.toSq), promo: uint8(m.promo),
                      phase: uint8(phase), score: int32(score),
                      depth: int32(depth), nodes: int32(nodes))
@@ -1211,7 +1336,7 @@ proc gravarCache(cache: var Table[uint64, CacheRec], st: State,
                      (20, cast[uint32](r.nodes))]:
       for i in 0 ..< 4:
         buf[pos + i] = chr(int((v shr (8 * i)) and 0xff))
-    let path = getAppDir() / "melhores-jogadas.mbvmdb"
+    let path = caminhoCache(path)
     if cache.len > CacheCap:
       # limpeza: ficam os mais profundos, arquivo reescrito
       var recs = toSeq(cache.values)
@@ -1220,7 +1345,7 @@ proc gravarCache(cache: var Table[uint64, CacheRec], st: State,
         else: cmp(b.nodes, a.nodes))
       recs.setLen(CacheCap)
       cache = initTable[uint64, CacheRec]()
-      var outBuf = "MBVM" & chr(3)
+      var outBuf = "MBVM" & chr(CacheFileVersion)
       for rr in recs:
         cache[rr.hash] = rr
         var b2 = newString(24)
@@ -1283,11 +1408,13 @@ proc registrarMemoria(st: State, lance: string, score, depth: int) =
 # ------------------------------------------------------------- motor UCI
 proc runEngine(juiza: string, pesosPath: string) =
   let nets = loadNets(pesosPath)
+  let pesosFingerprint = impressaoPesos(pesosPath)
   let livro = carregarLivro()
   var cache = carregarCache()
   var st = parseFen(StartFen)
   var history: seq[uint64] = @[st.hash]
   var tt = newSeq[TTEntry](1 shl 18)
+  var nodesOption = 50000
   var line: string
   while stdin.readLine(line):
     let parts = line.splitWhitespace()
@@ -1303,8 +1430,17 @@ proc runEngine(juiza: string, pesosPath: string) =
     of "ucinewgame":
       st = parseFen(StartFen)
       history = @[st.hash]
+      # TT nao atravessa jogo: nota guardada pode depender do
+      # historico/repeticao da partida anterior
+      for i in 0 ..< tt.len: tt[i] = TTEntry()
     of "setoption":
-      discard
+      # option name Nodes value N (declarada no uci)
+      for i in 1 ..< parts.len - 1:
+        if parts[i] == "Nodes" and parts[i + 1] == "value" and
+           i + 2 < parts.len:
+          try: nodesOption = clamp(parseInt(parts[i + 2]), 100,
+                                   10000000)
+          except CatchableError: discard
     of "position":
       var i = 1
       if parts.len > 1 and parts[1] == "startpos":
@@ -1323,7 +1459,7 @@ proc runEngine(juiza: string, pesosPath: string) =
       # guarda de relogio. movetime vira prazo (nao multiplicador):
       # em bullet o prazo curto corta a busca antes de estourar o
       # relogio; com tempo folgado, quem manda e o teto de 50000 nos.
-      var nodes = 50000
+      var nodes = nodesOption
       var deadline = 0.0
       var movetimeMs = 0
       var clockMs = 0
@@ -1382,7 +1518,7 @@ proc runEngine(juiza: string, pesosPath: string) =
             registrarMemoria(st, moveToUci(mv), cp, 0)
             jogou = true
         if not jogou:
-          let key = chaveBanco(st)
+          let key = chaveCache(st, pesosFingerprint)
           let minDepth = if fase == 2: 6 else: 4
           if key in cache and int(cache[key].depth) >= minDepth:
             let cr = cache[key]
@@ -1407,7 +1543,8 @@ proc runEngine(juiza: string, pesosPath: string) =
           echo &"info depth {r.depth} score cp {r.score} nodes {r.nodes}"
           echo "bestmove " & moveToUci(r.move)
           registrarMemoria(st, moveToUci(r.move), r.score, r.depth)
-          gravarCache(cache, st, r.move, r.score, r.depth, r.nodes, fase)
+          gravarCache(cache, st, r.move, r.score, r.depth, r.nodes,
+                      fase, pesosFingerprint)
     of "quit":
       break
     else:
@@ -1415,6 +1552,84 @@ proc runEngine(juiza: string, pesosPath: string) =
     stdout.flushFile()
 
 # ------------------------------------------------------------ checagens
+proc runTerminalEpChecks(): bool =
+  ## Fixture sintetica da issue #20: rede ternaria H=1, contrib zero,
+  ## b2=0.2 (nota +100 brancas). Sem pesos reais nem treino.
+  var tudoOk = true
+  proc check(name: string, ok: bool) =
+    echo &"terminal/ep {name}: " & (if ok: "OK" else: "FALHA")
+    if not ok: tudoOk = false
+  var net = Net(kind: 2, H: 1, t1: newSeq[int8](Nin), t2: @[0'i8],
+                s1: @[0'f32], s2: @[0'f32], b1: @[0'f32], b2: 0.2'f32,
+                contrib: newSeq[float32](65))
+  var s = Searcher(nets: @[net], nodeLimit: 1000000)
+  s.ttMask = 0
+  computeAcc(s.nets[0], parseFen(StartFen), s.accStack[0][0])
+  # afogamento na fronteira: pretas sem lance legal, sem xeque
+  let stale = parseFen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")
+  check("afogamento legal=0", legalMoves(stale).len == 0)
+  check("afogamento sem xeque", not inCheck(stale, stale.white))
+  check("afogamento qsearch=0",
+        qsearch(s, stale, -1000, 1000, 1) == 0)
+  check("afogamento qsearch beta=0",
+        qsearch(s, stale, -1000, 0, 1) == 0)
+  check("afogamento negamax d1=0",
+        negamax(s, stale, 1, -1000, 1000, 1) == 0)
+  check("afogamento negamax d3=0",
+        negamax(s, stale, 3, -1000, 1000, 1) == 0)
+  # mate na fronteira continua mate, nao empate
+  let mate = parseFen(
+    "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")
+  check("mate legal=0", legalMoves(mate).len == 0)
+  check("mate em xeque", inCheck(mate, mate.white))
+  check("mate qsearch", qsearch(s, mate, -1000, 1000, 1) ==
+        -MateScore + 1)
+  check("mate negamax d2", negamax(s, mate, 2, -1000, 1000, 1) ==
+        -MateScore + 1)
+  # empate por 50 lances e repeticao no caminho/historico
+  var fifty = parseFen(StartFen)
+  fifty.halfmove = 100
+  check("50 lances drawish", isDrawish(s, fifty))
+  var sRep = Searcher(nets: @[net], nodeLimit: 1000000,
+                      history: @[stale.hash])
+  check("repeticao historico drawish", isDrawish(sRep, stale))
+  # en passant: posicao com ep tem um lance a mais que sem ep
+  var epSt = parseFen(StartFen)
+  for uci in ["e2e4", "a7a6", "e4e5", "d7d5"]:
+    epSt = makeMove(epSt, findLegal(epSt, uci))
+  var noEp = epSt
+  noEp.epSq = -1
+  noEp.hash = zobrist(noEp)
+  check("ep legal 31 vs 30", legalMoves(epSt).len == 31 and
+        legalMoves(noEp).len == 30)
+  check("ep hash difere", epSt.hash != noEp.hash)
+  check("ep livro legado igual", chaveBanco(epSt) == chaveBanco(noEp))
+  check("ep cache difere", chaveCache(epSt, 12345'u64) !=
+        chaveCache(noEp, 12345'u64))
+  check("cache fingerprint difere", chaveCache(epSt, 1'u64) !=
+        chaveCache(epSt, 2'u64))
+  # cache v4 em arquivo temporario: v3 legado e invalidado, ep nao
+  # colide e fingerprint diferente nao reaproveita registro
+  let dir = getTempDir() / "xadrez-cache-ep-teste"
+  createDir(dir)
+  let path = dir / "cache.mbvmdb"
+  writeFile(path, "MBVM" & chr(3) & newString(24))
+  var cache = carregarCache(path)
+  check("cache v3 invalidado", cache.len == 0 and
+        readFile(path) == "MBVM" & chr(4))
+  let mv = findLegal(epSt, "e5d6")
+  gravarCache(cache, epSt, mv, 42, 7, 1000, 1, 999'u64, path)
+  var cache2 = carregarCache(path)
+  check("cache v4 roundtrip ep",
+        chaveCache(epSt, 999'u64) in cache2)
+  check("cache v4 sem colisao sem-ep",
+        chaveCache(noEp, 999'u64) notin cache2)
+  check("cache v4 fingerprint isola",
+        chaveCache(epSt, 1000'u64) notin cache2)
+  removeFile(path)
+  removeDir(dir)
+  tudoOk
+
 proc runPerftChecks(): bool =
   ## Posicoes conhecidas cobrindo roque, en passant e promocao.
   let cases = [
@@ -1883,6 +2098,10 @@ when isMainModule and not defined(fase3Include):
   case args[0]
   of "perft":
     quit(if runPerftChecks(): 0 else: 1)
+  of "testes":
+    let okT = runTerminalEpChecks()
+    let okP = runPerftChecks()
+    quit(if okT and okP: 0 else: 1)
   of "engine":
     var juiza = "C"
     var pesos = ""
