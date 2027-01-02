@@ -924,7 +924,9 @@ proc negamax(s: var Searcher, st: State, depthIn, alphaIn, betaIn,
     haveStatic = true
     # poda reversa de futilidade: posicao boa demais para este beta
     if staticEval - 90 * depth >= beta:
-      if beta > 0 and not hasLegalMove(st): return 0
+      # Limite positivo nao e lower bound valido de afogamento
+      # (valor exato 0), mesmo com beta <= 0: confirma lance legal.
+      if staticEval > 0 and not hasLegalMove(st): return 0
       return staticEval
     # razoring: posicao ruim demais, confirma na quietude
     if depth <= 2 and staticEval + 300 * depth < alpha:
@@ -957,8 +959,10 @@ proc negamax(s: var Searcher, st: State, depthIn, alphaIn, betaIn,
       s.path.setLen(s.path.len - 1)
       if s.stop: return 0
       if sc >= beta:
-        if beta > 0 and not hasLegalMove(st): return 0
-        return if sc > MateScore - 1000: beta else: sc
+        let bound = if sc > MateScore - 1000: beta else: sc
+        # Idem RFP: bound positivo nao vale para afogamento (0).
+        if bound > 0 and not hasLegalMove(st): return 0
+        return bound
   var list: MoveList
   genPseudo(st, list)
   var picker = initPicker(s, st, list, ply, ttMove, prevMove = prevMove)
@@ -1070,11 +1074,11 @@ proc qsearch(s: var Searcher, st: State, alphaIn, beta, ply: int): int =
     if ply > 0 and isDrawish(s, st): return 0
     best = evalStm(s, st, ply)
     if best >= beta:
-      # stand-pat nao vale em afogamento: empate exato e 0. Com
-      # beta <= 0 o corte continua valido como limite; com beta
-      # positivo confirma que existe lance antes de cortar.
-      if beta <= 0 or hasLegalMove(st): return best
-      return 0
+      # Stand-pat positivo nao e lower bound valido de
+      # afogamento (empate exato 0), mesmo com beta <= 0.
+      # Bound <= 0 continua valido sem confirmar lance legal.
+      if best > 0 and not hasLegalMove(st): return 0
+      return best
     if best > alpha: alpha = best
   var list: MoveList
   genPseudo(st, list, capturesOnly = not checked)
@@ -1577,6 +1581,43 @@ proc runTerminalEpChecks(): bool =
         negamax(s, stale, 1, -1000, 1000, 1) == 0)
   check("afogamento negamax d3=0",
         negamax(s, stale, 3, -1000, 1000, 1) == 0)
+  # Contraexemplo fail-soft: b2=-0.2 da +100 ao lado a mover
+  # (pretas). Bound positivo nao pode sair de afogamento (0),
+  # nem com beta <= 0, em stand-pat, RFP ou lance nulo.
+  var netNeg = net
+  netNeg.b2 = -0.2'f32
+  var sNeg = Searcher(nets: @[netNeg], nodeLimit: 1000000)
+  sNeg.ttMask = 0
+  computeAcc(sNeg.nets[0], stale, sNeg.accStack[0][0])
+  for beta in [-1000, -50, 0, 50]:
+    check("afogamento qsearch b2<0 beta=" & $beta,
+          qsearch(sNeg, stale, -10000, beta, 1) == 0)
+  for beta in [0, -50]:
+    check("afogamento RFP b2<0 beta=" & $beta,
+          negamax(sNeg, stale, 1, beta - 1, beta, 1) == 0)
+  # Afogamento com peca cravada: exercita a poda de lance nulo
+  # (cavalo g7 cravado pela dama a1 contra o rei h8).
+  let stalePiece = parseFen("7k/5Pn1/6K1/8/8/8/8/Q7 b - - 0 1")
+  check("afogamento peca legal=0", legalMoves(stalePiece).len == 0)
+  check("afogamento peca sem xeque",
+        not inCheck(stalePiece, stalePiece.white))
+  for beta in [0, -50]:
+    check("afogamento nulo b2<0 beta=" & $beta,
+          negamax(sNeg, stalePiece, 3, beta - 1, beta, 1) == 0)
+  # Sinal oposto: bound <= 0 continua valido sem virar exato
+  # forcado; janela acima dele resolve o empate exato.
+  let boundNeg = qsearch(s, stale, -10000, -1000, 1)
+  check("afogamento qsearch bound<=0",
+        boundNeg <= 0 and boundNeg >= -1000)
+  check("afogamento qsearch b2>0 beta=-50",
+        qsearch(s, stale, -10000, -50, 1) == 0)
+  # Espelho: brancas afogadas com avaliacao +100 (b2=0.2).
+  let staleWhite = parseFen("8/8/8/8/8/6k1/5q2/7K w - - 0 1")
+  check("afogamento brancas legal=0",
+        legalMoves(staleWhite).len == 0)
+  for beta in [-1000, -50, 0]:
+    check("afogamento brancas qsearch beta=" & $beta,
+          qsearch(s, staleWhite, -10000, beta, 1) == 0)
   # mate na fronteira continua mate, nao empate
   let mate = parseFen(
     "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")
@@ -2116,3 +2157,4 @@ when isMainModule and not defined(fase3Include):
   else:
     echo "modo desconhecido: " & args[0]
     quit(1)
+
