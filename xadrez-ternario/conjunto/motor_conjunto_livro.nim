@@ -16,8 +16,12 @@
 ##   ./motor partidas                   piloto + confrontos oficiais
 ## Reproduzir a fase 2 inteira: ./rodar-fase2.sh
 
-import std/[algorithm, bitops, math, os, osproc, posix, sequtils, strformat,
+import std/[algorithm, bitops, math, os, osproc, sequtils, strformat,
             sets, strutils, tables, times]
+when defined(windows):
+  import std/winlean
+else:
+  import std/posix
 
 # ------------------------------------------------------------------ base
 # Casa: 0=a1 ... 63=h8. Peca: +1..+6 brancas (P N B R Q K), -1..-6 pretas.
@@ -1746,8 +1750,16 @@ proc sendLine(e: var UciEngine, line: string) =
   let data = line & "\n"
   var sent = 0
   while sent < data.len:
-    let n = posix.write(e.p.inputHandle, unsafeAddr data[sent],
-                        data.len - sent)
+    when defined(windows):
+      var written: int32
+      let count = min(data.len - sent, int(high(int32))).int32
+      if winlean.writeFile(e.p.inputHandle.Handle, unsafeAddr data[sent],
+                               count, addr written, nil) == 0:
+        raise newException(IOError, e.spec.name & ": escrita falhou")
+      let n = int(written)
+    else:
+      let n = posix.write(e.p.inputHandle, unsafeAddr data[sent],
+                          data.len - sent)
     if n <= 0: raise newException(IOError, e.spec.name & ": escrita falhou")
     sent += n
 
@@ -1762,19 +1774,35 @@ proc readLineTimeout(e: var UciEngine, timeoutMs: int): string =
     let remainMs = int((deadline - epochTime()) * 1000)
     if remainMs <= 0:
       raise newException(IOError, e.spec.name & ": timeout esperando resposta")
-    var rfds: TFdSet
-    FD_ZERO(rfds)
-    FD_SET(e.p.outputHandle, rfds)
-    var tv: Timeval
-    tv.tv_sec = posix.Time(remainMs div 1000)
-    tv.tv_usec = Suseconds((remainMs mod 1000) * 1000)
-    let ready = posix.select(e.p.outputHandle + 1, addr rfds, nil, nil,
-                             addr tv)
-    if ready < 0:
-      raise newException(IOError, e.spec.name & ": select falhou")
-    if ready == 0: continue
     var chunk: array[4096, char]
-    let n = posix.read(e.p.outputHandle, addr chunk[0], chunk.len)
+    when defined(windows):
+      # Anonymous process pipes are not sockets; select cannot wait on them.
+      var available: int32
+      if not winlean.peekNamedPipe(e.p.outputHandle.Handle,
+                                  lpTotalBytesAvail = addr available):
+        raise newException(IOError, e.spec.name & ": processo encerrou")
+      if available <= 0:
+        sleep(min(10, remainMs))
+        continue
+      var received: int32
+      if winlean.readFile(e.p.outputHandle.Handle, addr chunk[0],
+                              min(available, chunk.len.int32),
+                              addr received, nil) == 0:
+        raise newException(IOError, e.spec.name & ": processo encerrou")
+      let n = int(received)
+    else:
+      var rfds: TFdSet
+      FD_ZERO(rfds)
+      FD_SET(e.p.outputHandle, rfds)
+      var tv: Timeval
+      tv.tv_sec = posix.Time(remainMs div 1000)
+      tv.tv_usec = Suseconds((remainMs mod 1000) * 1000)
+      let ready = posix.select(e.p.outputHandle + 1, addr rfds, nil, nil,
+                               addr tv)
+      if ready < 0:
+        raise newException(IOError, e.spec.name & ": select falhou")
+      if ready == 0: continue
+      let n = posix.read(e.p.outputHandle, addr chunk[0], chunk.len)
     if n <= 0:
       raise newException(IOError, e.spec.name & ": processo encerrou")
     for i in 0 ..< n: e.buf.add chunk[i]
